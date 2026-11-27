@@ -816,6 +816,7 @@ function navHTML() {
     <button class="burger" data-act="menu-open" aria-expanded="false" aria-controls="mmenu" aria-label="${esc(T('Open menu'))}"><span></span></button>
   </div></div></header>
   <div class="mmenu" id="mmenu" hidden role="dialog" aria-modal="true" aria-label="${esc(T('Menu'))}">
+    ${langHTML('lang-menu')}
     <button class="mmenu-close" data-act="menu-close">${esc(T('Close'))}</button>
     <nav aria-label="Mobile">${items.map((it, i) => `<a href="#${esc(it.target)}" data-act="go" data-target="${esc(it.target)}">${esc(it.label)}</a>`).join('')}</nav>
     <button class="btn btn-primary" data-act="go" data-target="${esc(N.cta.target)}" style="height:56px">${esc(N.cta.label)} ${I.arrow}</button>

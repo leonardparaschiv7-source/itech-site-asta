@@ -1439,7 +1439,10 @@ select.input option{background:#161319}
 .nav-models:hover{filter:brightness(1.06);transform:translateY(-2px)}
 .nav-in .nav-models{margin-left:auto}
 .nav-models+.nav-soc{margin-left:0}   /* the button sits right next to the contact icons */
-@media (max-width:980px){.nav-in .nav-models{display:none}}
+/* phones and tablets: Models sits beside the logo, the languages move into the menu */
+.lang-menu{display:none}
+@media (max-width:980px){.nav-in .lang-nav{display:none}.nav-in .nav-models{margin:0 auto 0 12px}.nav-in .nav-models~.burger{margin-left:8px}.lang-menu{display:inline-flex;position:absolute;top:calc(22px + env(safe-area-inset-top,0px));left:var(--g)}}
+@media (max-width:360px){.nav-in .nav-models{margin-left:8px;padding-inline:10px}}
 .nav-soc{display:flex;gap:2px;align-items:center;margin-left:auto}
 .nav-soc a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--a1);transition:background .3s,transform .3s}
 .nav-soc a:hover,.nav-soc a:focus-visible{background:rgba(255,111,177,.14);transform:translateY(-1px)}
