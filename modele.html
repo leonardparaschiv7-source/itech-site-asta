@@ -30,8 +30,19 @@ main.md{max-width:none;margin:0;padding:0 20px 64px}   /* full width: the window
 .md-screen{position:relative;overflow:hidden;aspect-ratio:1440/900}
 .md-screen iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
 @media (max-width:700px){#mdList{grid-template-columns:minmax(0,1fr)}.md-screen{aspect-ratio:390/600}}
-/* touch screens: the live sites ignore the finger, so a swipe over a window scrolls this page */
-@media (pointer:coarse){.md-screen iframe{pointer-events:none}}
+/* touch screens: a swipe over a window scrolls this page; one tap hands the finger to that site, "Done" gives it back */
+.md-tap{display:none}
+@media (pointer:coarse){
+  .md-screen iframe{pointer-events:none}
+  .md-win{position:relative}
+  .md-tap{display:flex;position:absolute;inset:26px 0 0;z-index:2;align-items:flex-end;justify-content:center;width:100%;padding:0 0 12px;border:0;background:none;cursor:pointer}
+  .md-tap span{padding:10px 18px;border-radius:999px;background:linear-gradient(100deg,#FF8EC2,#C58BFF);color:#1A0912;font:700 13px 'Geist',sans-serif;box-shadow:0 10px 26px -8px rgba(0,0,0,.7)}
+  .md-item.live iframe{pointer-events:auto}
+  .md-item.live .md-bar{padding-block:14px}
+  .md-item.live .md-tap{inset:2px 6px auto auto;width:auto;height:33px;align-items:center;padding:0}
+  .md-item.live .md-tap span{padding:7px 14px;font-size:12px;box-shadow:none}
+  .md-item.live .md-frame{box-shadow:0 0 0 3px #FF6FB1,0 0 40px -6px rgba(255,111,177,.8)}
+}
 .md-rail{display:none}
 @media (max-width:700px){
   #mdList{padding-right:34px;row-gap:56px}
@@ -80,7 +91,7 @@ main.md{max-width:none;margin:0;padding:0 20px 64px}   /* full width: the window
 <div class="md-rail" aria-hidden="true"><i id="mdThumb"></i></div>
 <script src="intro.js?v=1"></script>
 <script src="config.js?v=20261135"></script>
-<script src="i18n.js?v=20261140"></script>
+<script src="i18n.js?v=20261198"></script>
 <script>
 (function () {
   const T = window.ITECH_T, I = window.ITECH_I18N, $ = id => document.getElementById(id);
@@ -103,10 +114,10 @@ main.md{max-width:none;margin:0;padding:0 20px 64px}   /* full width: the window
   ].filter(Boolean).map(([n, h, d]) => `<a href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></a>`).join('');
   $('mdLang').innerHTML = ['en', 'ro', 'de'].map(l => `<a href="?lang=${l}"${l === I.lang ? ' aria-current="true"' : ''}>${l}</a>`).join('');
   $('mdTitle').innerHTML = `${T('Website')} <em>${T('models.')}</em>`;
-  $('mdIntro').textContent = T('Live sites. Move the mouse over a window to browse it.');
+  $('mdIntro').textContent = T(matchMedia('(pointer: coarse)').matches ? 'Live sites. Tap a window to explore it.' : 'Live sites. Move the mouse over a window to browse it.');
   $('mdList').innerHTML = MODELS.map(m => `<article class="md-item">
     <div class="md-frame"><div class="md-win"><div class="md-bar" aria-hidden="true"><i></i><i></i><i></i><span>${m.name}</span></div>
-      <div class="md-screen"><iframe data-src="${m.url}" title="${m.name}"></iframe></div></div></div></article>`).join('');
+      <div class="md-screen"><iframe data-src="${m.url}" title="${m.name}"></iframe></div><button type="button" class="md-tap" aria-pressed="false"><span>${T('Tap to explore')}</span></button></div></div></article>`).join('');
 
   /* the windows start loading only after the intro, so they do not make its film stutter */
   let waiting = [];
@@ -127,8 +138,12 @@ main.md{max-width:none;margin:0;padding:0 20px 64px}   /* full width: the window
       frame.style.width = base + 'px'; frame.style.height = Math.ceil(screen.clientHeight / k) + 'px'; frame.style.transform = `scale(${k})`;
     }).observe(screen);
     let seen = false, hover = false, y = 0, last = 0, wait = 1500;
+    const tap = item.querySelector('.md-tap');
+    const explore = on => { item.classList.toggle('live', on); tap.setAttribute('aria-pressed', String(on)); tap.firstChild.textContent = on ? '✓ ' + T('Done') : T('Tap to explore'); };
+    tap.onclick = () => { const on = !item.classList.contains('live'); document.querySelectorAll('.md-item.live .md-tap').forEach(b => b !== tap && b.click()); explore(on); };
     new IntersectionObserver(es => {
       seen = es[es.length - 1].isIntersecting;
+      if (!seen) explore(false);   // scrolled away: the page gets the finger back
       if (seen) afterIntro(() => { if (!frame.getAttribute('src')) frame.src = frame.dataset.src; });   // loads only when its window is on screen
     }, { threshold: .2 }).observe(screen);
     /* always start at the top (the browser would otherwise restore an old position) */
@@ -139,7 +154,7 @@ main.md{max-width:none;margin:0;padding:0 20px 64px}   /* full width: the window
     const step = now => {
       const dt = Math.min(now - (last || now), 50); last = now;
       const win = frame.contentWindow, doc = frame.contentDocument;
-      if (seen && !hover && doc && doc.querySelector('section, main') && doc.readyState === 'complete' && !doc.body.classList.contains('locked')) {
+      if (seen && !hover && !item.classList.contains('live') && doc && doc.querySelector('section, main') && doc.readyState === 'complete' && !doc.body.classList.contains('locked')) {
         const max = doc.documentElement.scrollHeight - win.innerHeight;
         if (Math.abs(win.scrollY - y) > 4) y = win.scrollY;   // the visitor scrolled it: carry on from there
         if (wait > 0) wait -= dt;
