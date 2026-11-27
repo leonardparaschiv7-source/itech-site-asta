@@ -24,6 +24,17 @@ const ROWS = [
   ['Your vision. Our creation.', 'Viziunea ta. Creația noastră.', 'Deine Vision. Unsere Umsetzung.'],
   ['Premium websites for businesses, brands and entrepreneurs.', 'Site-uri premium pentru afaceri, branduri și antreprenori.', 'Premium-Websites für Unternehmen, Marken und Selbstständige.'],
 
+  ['Models', 'Modele', 'Vorlagen'],
+  ['Website models', 'Modele de site-uri', 'Website-Vorlagen'],
+  ['Back to the site', 'Înapoi la site', 'Zurück zur Website'],
+
+  ['Website', 'Modele de', 'Website-'],
+  ['models.', 'site-uri.', 'Vorlagen.'],
+  ['Live sites. Move the mouse over a window to browse it.', 'Site-uri live. Du mouse-ul peste o fereastră ca să o parcurgi.', 'Live-Seiten. Fahr mit der Maus über ein Fenster, um darin zu stöbern.'],
+  ['preparing your package', 'pregătim pachetul', 'dein Paket wird vorbereitet'],
+  ['counting the extras', 'adunăm detaliile', 'Details werden gesammelt'],
+  ['opening the cart', 'deschidem coșul', 'Warenkorb wird geöffnet'],
+  ['ready', 'gata', 'fertig'],
   // ── hero ──
   ['Web design & development studio', 'Studio de web design și dezvoltare', 'Studio für Webdesign & Entwicklung'],
   ['We build\nwebsites\nthat sell.', 'Construim\nsite-uri\ncare vând.', 'Wir bauen\nWebsites,\ndie verkaufen.'],
@@ -598,6 +609,19 @@ const ROWS = [
   ['Menu', 'Meniu', 'Menü'],
   ['Language', 'Limbă', 'Sprache'],
   ['All rights reserved.', 'Toate drepturile rezervate.', 'Alle Rechte vorbehalten.'],
+  ['Trade Reg. No.', 'Nr. Reg. Com.', 'Handelsregister-Nr.'],
+  ['Registered office', 'Sediu social', 'Firmensitz'],
+  ['iTECH Assistant', 'Asistent iTECH', 'iTECH Assistent'],
+  ['Got a question?', 'Ai o întrebare?', 'Noch Fragen?'],
+  ['Instant answers about packages and prices', 'Răspunsuri rapide despre pachete și prețuri', 'Schnelle Antworten zu Paketen und Preisen'],
+  ['Write your question…', 'Scrie întrebarea ta…', 'Schreib deine Frage…'],
+  ['Test version: ready-made answers, no AI yet. Please do not write personal data.', 'Versiune de test: răspunsuri predefinite, încă fără AI. Te rugăm să nu scrii date personale.', 'Testversion: vorgefertigte Antworten, noch keine KI. Bitte keine persönlichen Daten eingeben.'],
+  ['Talk to us on WhatsApp', 'Vorbește cu noi pe WhatsApp', 'Schreib uns auf WhatsApp'],
+  ['Hi! Ask me about packages, prices or how a project works.', 'Salut! Întreabă-mă despre pachete, prețuri sau cum decurge un proiect.', 'Hallo! Frag mich zu Paketen, Preisen oder zum Ablauf eines Projekts.'],
+  ['I don\'t have an answer for that yet. Write to us on WhatsApp and a person will reply.', 'Încă nu am un răspuns pentru asta. Scrie-ne pe WhatsApp și îți răspunde un om.', 'Darauf habe ich noch keine Antwort. Schreib uns auf WhatsApp, dann antwortet dir ein Mensch.'],
+  ['Prices and packages', 'Prețuri și pachete', 'Preise und Pakete'],
+  ['How long does it take?', 'Cât durează?', 'Wie lange dauert es?'],
+  ['Send', 'Trimite', 'Senden'],
   ['(opens in a new tab)', '(se deschide într-un tab nou)', '(öffnet in neuem Tab)'],
   ['(opens your email app)', '(deschide aplicația de email)', '(öffnet dein E-Mail-Programm)']
 ];

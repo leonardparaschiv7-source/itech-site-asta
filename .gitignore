@@ -14,3 +14,4 @@ img/hero-video.mp4
 
 # hand-off exports (frames for the owner), not part of the site
 exports/
+meshy_output/

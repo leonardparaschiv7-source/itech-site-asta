@@ -17,15 +17,16 @@
 .syx-m span{display:block;margin-top:16px;color:rgba(255,255,255,.78);font-size:15px;letter-spacing:.02em;text-shadow:0 1px 12px rgba(0,0,0,.7)}
 @media (min-width:768px){.syx-grid3{grid-template-columns:repeat(3,1fr);gap:32px}}
 
-/* footer with a film */
-.syx-foot{position:relative;display:flex;flex-direction:column;background:#000;color:#fff;overflow:hidden;min-height:400px}
-.syx-fvid{position:relative;height:300px;background:#000}
-.syx-fvid .syx-vid{z-index:0}
+/* footer film: the iTECH hologram, centered. The film's ground is pure black, so object-fit:contain leaves no visible frame */
+.syx-foot{position:relative;background:#000;color:#fff;overflow:hidden}
+.syx-fvid{--hv:min(56.25vw,480px);position:relative;height:calc(var(--hv) * .76);overflow:hidden;background:#000;perspective:900px}   /* shorter than the film: its empty black top and bottom are trimmed */
+.syx-fvid .syx-vid{z-index:0;object-fit:contain;transition:transform .6s var(--ease)}   /* tilts with the mouse (synapse.js) */
+/* the film is only as big as its picture and its edges dissolve, so no rectangle can show even if a GPU lifts the video black */
+@media (min-width:761px){.syx-fvid .syx-vid{top:calc(var(--hv) * -.18);bottom:auto;height:var(--hv);right:0;margin:0 auto;width:auto;max-width:100%;aspect-ratio:16/9;-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent);mask-image:radial-gradient(closest-side,#000 74%,transparent)}}
 .syx-fcol{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:40px}
 .syx-fbrand{margin:0 0 32px;font-size:15px;font-weight:500;letter-spacing:-.01em;color:rgba(255,255,255,.85)}
 .syx-ftext{margin:0;max-width:24rem;color:rgba(255,255,255,.66);font-size:15px;line-height:1.6}
 .syx-fcopy{margin:48px 0 0;color:rgba(255,255,255,.5);font-size:12px}
-@media (min-width:768px){.syx-foot{flex-direction:row}.syx-fvid{width:50%;height:auto}.syx-fcol{width:50%;padding:64px}}
 
 /* 1b · brand block: the logo large over the film, contact as icons only */
 .syx-brand{min-height:100vh;min-height:100svh;display:grid;place-items:end center;padding:128px 24px clamp(104px,12vh,130px)}
@@ -45,10 +46,31 @@
 .syx-ico:active{transform:translateY(-1px) scale(.97)}
 @media (prefers-reduced-motion:reduce){.syx-us{animation:none}.syx-ico{transition:none}}
 
-/* footer film: the llama melts into the black page below (like the hero), the link footer after it is black too, and phones show the llama alone (no text column) */
-.syx-fvid::after{content:"";position:absolute;inset:auto 0 -1px 0;height:36%;z-index:1;pointer-events:none;background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.72) 38%,rgba(0,0,0,0) 100%)}
+/* the link footer and the section after the hologram are black too */
 .syx-foot+.foot,footer.foot{background:#000;border-top-color:transparent}
-@media (max-width:767px){.syx-fcol{display:none}.syx-foot{min-height:0}.syx-fvid{height:min(78vw,380px)}}
-.syx-foot+.sec,.syx-foot+.sec.sec-alt{background:#000}   /* the section right after the footer film is black too, so the llama melts into it */
-/* no text next to the llama on any screen; the llama keeps its original size and place (left half on desktop) */
+@media (max-width:760px){.syx-fvid{height:69vw}}   /* holo-m.mp4 is 828x572 */
+.syx-foot+.sec,.syx-foot+.sec.sec-alt{background:#000}
+.sec:has(+.syx-foot){padding-bottom:24px}
+.syx-foot+.sec{padding-top:40px}   /* less empty black around the hologram */
+/* no text next to the film */
 .syx-fcol{display:none}
+/* brand block over the still picture: the llama stays in the upper half, so the logo is smaller and sits below it; icons as on the Models page */
+.syx-brand .syx-still{inset:auto;left:0;top:0;background:none}
+.syx-still img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+/* twinkle and glow: only opacity and transform animate */
+.syx-star,.syx-cup{position:absolute;translate:-50% -50%;border-radius:50%;pointer-events:none}
+.syx-star{width:3px;height:3px;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.75),0 0 14px 4px rgba(197,139,255,.45);animation:syxTwinkle var(--t,3s) ease-in-out var(--w,0s) infinite}
+.syx-star.pink{background:#FFE3F2;box-shadow:0 0 6px 2px rgba(255,111,177,.9),0 0 16px 5px rgba(255,111,177,.45)}
+.syx-star.big{width:4px;height:4px}
+.syx-star.big::after{content:"";position:absolute;inset:-9px;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)) center/100% 1px no-repeat,linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)) center/1px 100% no-repeat;mask-image:radial-gradient(closest-side,#000,transparent)}
+@keyframes syxTwinkle{0%,100%{opacity:.08;transform:scale(.55)}50%{opacity:1;transform:scale(1.15)}}
+.syx-cup{width:1.5%;aspect-ratio:1/1.5;mix-blend-mode:screen;background:radial-gradient(closest-side,#fff 0,#FF9ACB 22%,rgba(255,63,160,.75) 48%,transparent 100%);animation:syxGlow 2.8s ease-in-out infinite}
+.syx-cup::before{content:"";position:absolute;inset:-130% -190%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,79,170,.55),rgba(197,139,255,.18) 55%,transparent)}
+.syx-still[data-ratio="0.62"] .syx-cup{width:4.2%}
+@keyframes syxGlow{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.2)}}
+.syx-off .syx-star,.syx-off .syx-cup{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.syx-star{animation:none;opacity:.6}.syx-cup{animation:none;opacity:.85}}
+.syx-brand:has(.syx-still) .syx-logo{font-size:clamp(72px,min(13vw,24svh),200px)}
+.syx-ico{border-color:rgba(255,255,255,.16);color:#FF6FB1;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s,border-color .3s}
+.syx-ico:hover,.syx-ico:focus-visible{transform:translateY(-4px) rotate(-6deg);background:linear-gradient(135deg,#FF8EC2,#C58BFF);border-color:transparent;color:#1A0912}
+@media (prefers-reduced-motion:reduce){.syx-ico{transition:none}}

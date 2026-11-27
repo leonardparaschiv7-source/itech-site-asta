@@ -74,7 +74,7 @@ window.ITECH_CONFIG = {
   /* cart page (cos.html): payLinks = online payment link per package id, e.g. { start: "https://…" }. Empty until a provider is chosen: the order then goes to WhatsApp. */
   cartConfig: { payLinks: { start: "", grow: "", premium: "" } },
 
-  welcomeConfig: { src: "media/llama-welcome.mp4?v=2", poster: "media/llama-welcome-poster.webp?v=2" },
+  welcomeConfig: { src: "media/llama-pitch-25.mp4?v=2", poster: "img/llama-pitch.webp?v=1", write: ["iTECH", "We build", "your website."] },   // write: what the drones laser-print beside the llama (English in every language, as the owner asked)   // previous film: media/llama-welcome.mp4?v=2
 
   sections: {
     order: ["hero", "work", "synapse", "builder", "experience", "trust", "services", "why", "websiteTypes", "packages", "welcome", "addons",
@@ -112,7 +112,7 @@ window.ITECH_CONFIG = {
     link: "#brief",
     dismissible: true
   },
-  loaderConfig: { enabled: false, durationMs: 700 },
+  loaderConfig: { enabled: true, minMs: 1800, maxMs: 3200 },   // intro with the hologram, once per visit: stays at least minMs, at most maxMs
   mobileStickyCta: { enabled: true, label: "Start a project" },
 
   /* ── NAVIGATION ────────────────────────────────────────────────────────── */
@@ -133,17 +133,17 @@ window.ITECH_CONFIG = {
      The numbers are facts about the site: 6 website types (builder), 7 process steps, 3 languages. */
   synapseConfig: {
     /* the big iTECH logo + contact icons (from finalContact) shown over the first film; set enabled:false to bring back the "At a glance" numbers below */
-    brandBlock: { enabled: true },
+    brandBlock: { enabled: true },   // film behind the logo = videos.metrics. For the still picture instead add: image: "img/llama-peak.webp?v=2", imageMobile: "img/llama-peak-m.webp?v=2"
     videos: {
       /* re-encoded 1080p copies (crf 20, SSIM 0.993-0.996 against the originals) with a keyframe every 2 s (the originals were 12-14 MB each and lagged in Chrome); originals:
          metrics https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_095810_ecea3dd2-fc5e-4e41-8696-4219290b6589.mp4
          foot    https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_080203_fd7f4f85-3a86-4837-8192-85e7bfe68e75.mp4 */
       metrics: "media/synapse-metrics.mp4?v=5",
-      foot: "media/synapse-foot.mp4?v=4"
+      foot: "media/holo.mp4?v=2"   // iTECH hologram; the previous llama film: media/synapse-foot.mp4?v=4 (+ -m and img/synapse-foot*.webp)
     },
-    videosMobile: { metrics: "media/synapse-metrics-m.mp4?v=5", foot: "media/synapse-foot-m.mp4?v=4" },   // phones (<= 760px): light encodes, about 0.5 MB and 0.3 MB
-    postersMobile: { metrics: "img/synapse-metrics-m.webp", foot: "img/synapse-foot-m.webp" },
-    posters: { metrics: "img/synapse-metrics.webp", foot: "img/synapse-foot.webp" },   // desktop: first frame, shown until the film plays (and on data saver / reduced motion)
+    videosMobile: { metrics: "media/synapse-metrics-m.mp4?v=5", foot: "media/holo-m.mp4?v=2" },   // phones (<= 760px): light encodes; holo-m is cropped closer so the logo stays large
+    postersMobile: { metrics: "img/synapse-metrics-m.webp", foot: "img/holo-m.webp?v=2" },
+    posters: { metrics: "img/synapse-metrics.webp", foot: "img/holo.webp?v=2" },   // desktop: first frame, shown until the film plays (and on data saver / reduced motion)
 
     metrics: { subtitle: "At a glance", items: [["6", "Website types"], ["7", "Steps from idea to launch"], ["3", "Languages: RO · EN · DE"]] },
     foot: { text: "" /* hidden by the owner; was: "Websites built to sell: custom-made, fast and ready for every screen." */, copy: "© 2026 iTECH Digital Studio. All rights reserved." }
@@ -1216,7 +1216,9 @@ window.ITECH_CONFIG = {
       { label: "FAQ", target: "faq" }
     ],
     studio: ["Romania · Available worldwide", "Custom websites, built to order"],
-    legal: [ { label: "Privacy", url: "/confidentialitate" }, { label: "Terms", url: "/termeni" } ],
+    legal: [ { label: "Privacy", url: "/confidentialitate" }, { label: "Terms", url: "/termeni" }, { label: "ANPC – SAL", url: "https://reclamatiisal.anpc.ro/" } ],   // no SOL link: the EU ODR platform closed on 20 July 2025
+    /* Company details shown in the footer; empty fields stay hidden. Fill in exactly as on the registration certificate. */
+    company: { name: "", cui: "", regCom: "", address: "" },
     copyrightName: "iTECH"
   }
 };

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Harborlux — Claim Your Summit</title>
+<meta name="description" content="Harborlux: harbour-view penthouses above a city that never sleeps. Claim your summit.">
+<link rel="preload" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#0D0A22;overflow:hidden}
+body{font-family:Inter,Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;background:#0D0A22;--u:min(calc(100vw / 1440),calc(100svh / 900))}
+.stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(max(100svh,520px) * 16 / 9));aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.layer{position:absolute;inset:0}
+.layer>img,.layer>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.back{transform-origin:50% 40%;transform:translateY(-1.5%)}
+.mid{transform-origin:50% 45%}
+.front{transform-origin:50% 100%}
+.back video{opacity:0;transition:opacity .7s linear}
+.back video.on{opacity:1}
+.shade{position:absolute;left:0;right:0;top:0;height:45%;background:linear-gradient(rgba(13,8,40,.45),rgba(13,8,40,0))}
+.glass{position:absolute;left:5.2%;right:4.1%;top:57.9%;height:25.4%;background:linear-gradient(rgba(190,200,255,.10),rgba(150,160,230,.05) 60%,rgba(120,130,210,.08));backdrop-filter:blur(1.2px) saturate(1.05);border-top:1px solid rgba(255,255,255,.18)}
+
+.head h1,.kicker{position:absolute;left:50%;line-height:1;white-space:nowrap}
+.head h1{transform:translateX(-50%);font-weight:700;letter-spacing:-.045em}
+.head h1 span{display:inline-block}
+.kicker{transform:translateX(-50%);font-weight:300;letter-spacing:-.01em}
+
+nav{position:absolute;z-index:5;left:0;right:0;top:calc(52 * var(--u));height:calc(48 * var(--u));padding:0 calc(125 * var(--u));display:flex;align-items:center;justify-content:space-between;font-size:calc(15 * var(--u))}
+.logo{font-weight:600;font-size:calc(17 * var(--u));letter-spacing:.28em}
+.pills{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%);display:flex;gap:calc(6 * var(--u));padding:calc(5 * var(--u));border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);white-space:nowrap}
+.pills a{display:flex;align-items:center;justify-content:center;height:calc(38 * var(--u));padding:0 calc(22 * var(--u));border-radius:999px;color:rgba(255,255,255,.88);transition:background .25s}
+.pills a:hover{background:rgba(255,255,255,.14)}
+.pills a[aria-current]{background:#fff;color:#180F3C;font-weight:600}
+.right{display:flex;align-items:center;gap:calc(30 * var(--u))}
+.lang{display:flex;align-items:center;gap:calc(9 * var(--u));color:rgba(255,255,255,.9)}
+.lang svg{width:calc(20 * var(--u));height:calc(20 * var(--u));fill:none;stroke:currentColor;stroke-width:1.5}
+.btn{display:flex;align-items:center;height:calc(44 * var(--u));padding:0 calc(27 * var(--u));border-radius:999px;background:#F2B8C0;color:#180F3C;font-weight:600;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-1px);background:#F7C9D0}
+a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+.opening,.doors{position:absolute;inset:0;pointer-events:none}
+.opening{z-index:6}
+.opening>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.opening video{opacity:0}
+.doors{z-index:7}
+.doors div{position:absolute;top:0;bottom:0;width:50%;background-size:200% 100%;background-position:0 50%}
+.doors div+div{left:50%;background-position:100% 50%}
+.done .opening,.done .doors{display:none}
+
+.intro nav,.intro .head h1 span,.intro .kicker{opacity:0}
+.intro .front{transform:translateY(66%)}
+
+@media (max-width:819px){
+.hero{--u:1px}
+nav{top:16px;height:auto;padding:0 18px;flex-wrap:wrap;row-gap:12px;font-size:13px}
+.logo{font-size:14px;letter-spacing:.22em}
+.right{gap:14px}.lang svg{width:16px;height:16px}
+.btn{height:36px;padding:0 16px}
+.pills{position:static;transform:none;order:3;width:100%;height:40px;padding:4px;font-size:12px}
+.pills a{flex:1;height:32px;padding:0 10px}
+}
+@media (max-width:360px){.pills a{font-size:11px;padding:0 6px}}
+@media (max-height:500px) and (orientation:landscape){
+.hero{--u:1px}
+nav{top:12px;height:34px;padding:0 24px;flex-wrap:nowrap;font-size:12px}
+.logo{font-size:13px}
+.btn{height:32px;padding:0 14px}
+.pills{position:absolute;left:50%;transform:translateX(-50%);width:auto;height:34px;padding:3px;font-size:12px}
+.pills a{flex:none;height:28px;padding:0 10px}
+}
+</style>
+</head>
+<body>
+<main class="hero intro">
+  <div class="stage">
+    <div class="layer back">
+      <img data-img="hf_20261117_063251_24fbd7cc-00df-49ec-8fbf-d8a0349b1e98" alt="">
+      <video class="rain" muted playsinline preload="none" aria-hidden="true"></video>
+      <video class="rain" muted playsinline preload="none" aria-hidden="true"></video>
+      <div class="shade"></div>
+    </div>
+    <div class="layer head">
+      <div class="kicker" aria-hidden="true">Claim Your</div>
+      <h1 aria-label="Claim Your Summit"><span aria-hidden="true">S</span><span aria-hidden="true">u</span><span aria-hidden="true">m</span><span aria-hidden="true">m</span><span aria-hidden="true">i</span><span aria-hidden="true">t</span></h1>
+    </div>
+    <div class="layer mid"><img data-img="hf_20261117_063252_b9f2fecf-9be0-485f-842f-3aa6bbc251f2" alt="A neon harbour skyline at night"></div>
+    <div class="layer front">
+      <div class="glass"></div>
+      <img data-img="hf_20261117_063151_7804d758-a2eb-4499-9b56-8f493edbb206" alt="A man in a long dark coat at a glass balcony railing, seen from behind">
+    </div>
+  </div>
+
+  <nav aria-label="Primary">
+    <a class="logo" href="#">HARBORLUX</a>
+    <div class="pills"><a href="#" aria-current="page">Home</a><a href="#">The Firm</a><a href="#">Skyline Homes</a><a href="#">Talk To Us</a></div>
+    <div class="right">
+      <span class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/></svg>Eng</span>
+      <a class="btn" href="#">Enquire</a>
+    </div>
+  </nav>
+
+  <div class="opening" aria-hidden="true">
+    <img data-img="hf_20261117_063055_ee1debcd-d200-484f-b94f-fad6dcffd4eb" alt="">
+    <video class="tilt" muted playsinline preload="none"></video>
+  </div>
+  <div class="doors" aria-hidden="true"><div></div><div></div></div>
+</main>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const hero = $('.hero'), stage = $('.stage'), h1 = $('h1'), kicker = $('.kicker'), nav = $('nav');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const HF = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+const W = Math.min(2000, Math.ceil(Math.max(innerWidth, innerHeight * 16 / 9) * devicePixelRatio / 100) * 100);
+const url = name => 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(HF + name + '.png') + '&w=' + W + '&q=85';
+const DOORS = url('hf_20261117_063048_97fd9a70-adbe-46bd-bfce-ec1004f6c7d8');
+$$('img[data-img]').forEach(i => { i.src = url(i.dataset.img); });
+$$('.doors div').forEach(d => { d.style.backgroundImage = `url("${DOORS}")`; });
+
+/* headline: size from the widest allowed, baseline at a fixed share of the stage height */
+function layout() {
+  const vw = hero.clientWidth, vh = hero.clientHeight, sw = stage.offsetWidth, sh = stage.offsetHeight;
+  h1.style.fontSize = '100px';
+  const perEm = h1.offsetWidth / 100;
+  const baseline = (vh > vw * 1.2 ? .362 : .43) * sh, stageTop = (vh - sh) / 2;
+  const room = stageTop + baseline - (nav.offsetTop + nav.offsetHeight + vh * .035);
+  const size = Math.min(.625 * sw / perEm, .92 * vw / perEm, room / .88);
+  h1.style.fontSize = size + 'px';
+  h1.style.top = baseline - .864 * size + 'px';   // Inter's baseline sits .864em below the top of a line-height 1 box
+  kicker.style.fontSize = .118 * size + 'px';
+  kicker.style.top = baseline - .747 * size + 'px';
+  kicker.style.marginLeft = -.1 * .118 * size + 'px';
+}
+layout();
+addEventListener('resize', layout);
+if (document.fonts) document.fonts.ready.then(layout);
+
+if (reduced) { hero.classList.remove('intro'); hero.classList.add('done'); return; }
+
+/* rain: two copies of the same clip crossfade so the seam never shows (only the first 3.6 s are used) */
+const rain = $$('.rain');
+let active = 0;
+rain.forEach(v => { v.src = HF + 'hf_20261117_063703_04e54df7-2236-4dff-b95b-a9a34c1f78ec.mp4'; v.preload = 'auto'; });
+const startRain = v => { v.currentTime = 0; v.classList.add('on'); v.play().catch(() => { }); };
+rain.forEach((v, i) => v.addEventListener('timeupdate', () => {
+  if (i !== active || v.currentTime < 3.6 - .75) return;
+  active = 1 - i;
+  startRain(rain[active]);
+  v.classList.remove('on');
+  setTimeout(() => { if (active !== i) v.pause(); }, 800);
+}));
+
+/* the intro: one 7.4 s clock drives every animation */
+const T = 7.4, tilt = $('.tilt');
+tilt.src = HF + 'hf_20261117_063355_a600befc-45d6-4a32-9db6-9d6565a89609.mp4'; tilt.preload = 'auto';
+const anims = [];
+const bz = (a, b, c, d) => `cubic-bezier(${a},${b},${c},${d})`;
+function track(el, keys) {   // keys: [time in s, properties, easing towards the next key]
+  const k = keys.slice();
+  if (k[0][0] > 0) k.unshift([0, k[0][1]]);
+  if (k[k.length - 1][0] < T) k.push([T, k[k.length - 1][1]]);
+  const a = el.animate(k.map(([t, p, e]) => ({ ...p, offset: t / T, easing: e || 'linear' })), { duration: T * 1000, fill: 'both' });
+  a.pause(); anims.push(a);
+}
+function build() {
+  const doors = $$('.doors div'), tx = v => ({ transform: v }), op = v => ({ opacity: v }), y = v => ({ transform: `translateY(${v})` });
+  track(doors[0], [[.02, tx('translateX(0)'), bz(.1, .2, .8, 1)], [1.13, tx('translateX(-101%)')]]);
+  track(doors[1], [[.02, tx('translateX(0)'), bz(.4, .6, .9, 1)], [1.24, tx('translateX(101%)')]]);
+  track(tilt, [[1.19, op(0), 'ease-in-out'], [1.47, op(1)]]);
+  track($('.opening'), [[2.45, op(1), bz(.45, 0, .55, 1)], [2.95, op(0)]]);
+  track(nav, [[2.45, { opacity: 0, translate: '0 -6px' }, 'ease-out'], [2.75, { opacity: 1, translate: '0 0' }]]);
+  const rise = bz(.2, .65, .3, 1);
+  track(kicker, [[2.45, { opacity: 0, translate: '0 .5em' }, rise], [3.10, { opacity: 1, translate: '0 0' }]]);
+  $$('h1 span').forEach((s, i) => track(s, [[2.45 + i * .054, { opacity: 0, transform: 'translateY(.14em)' }, rise], [3.15 + i * .054, { opacity: 1, transform: 'translateY(0)' }]]));
+  track($('.shade'), [[2.90, op(0), 'ease-in-out'], [3.70, op(1)]]);
+  track($('.back'), [[2.90, y('0%'), bz(.45, 0, .35, 1)], [4.30, y('-1.5%')]]);
+  track($('.mid'), [[2.90, y('0%'), bz(.45, 0, .3, 1)], [4.30, y('-4%')], [4.60, y('-4%'), bz(.45, 0, .55, 1)], [6.90, y('0%')]]);
+  track($('.head'), [[3.00, y('6%'), bz(.3, 0, .4, 1)], [4.80, y('0%')]]);
+  track($('.front'), [[3.35, y('66%'), bz(.2, .5, .2, 1)], [6.00, y('-2.5%'), bz(.45, 0, .55, 1)], [7.30, y('0%')]]);
+}
+
+let started = false;
+function start() {
+  if (started) return; started = true;
+  build();
+  const t0 = performance.now();
+  let tiltState = 0, raining = false;
+  const frame = now => {
+    const t = Math.min(T, (now - t0) / 1000);
+    anims.forEach(a => { a.currentTime = t * 1000; });
+    const len = tilt.duration || 5.04, base = len / 1.6;
+    if (t >= 1.25 && tiltState === 0) { tiltState = 1; tilt.playbackRate = base; tilt.play().catch(() => { }); }
+    if (tiltState === 1) {
+      if (t >= 2.85) { tiltState = 2; tilt.pause(); tilt.currentTime = len - .001; }
+      else {
+        const behind = (t - 1.25) / 1.6 * len - tilt.currentTime;
+        tilt.playbackRate = clamp(base * (1 + behind), base * .85, base * 1.2);
+      }
+    }
+    if (t >= 2.4 && !raining) { raining = true; startRain(rain[0]); }
+    if (t < T) requestAnimationFrame(frame);
+    else { hero.classList.remove('intro'); hero.classList.add('done'); }
+  };
+  requestAnimationFrame(frame);
+}
+const loaded = src => new Promise(ok => { const i = new Image(); i.onload = i.onerror = ok; i.src = src; });
+Promise.all([
+  loaded(DOORS),
+  ...$$('img[data-img]').map(i => loaded(i.src)),
+  new Promise(ok => tilt.addEventListener('canplaythrough', ok, { once: true }))
+]).then(() => setTimeout(start, 120));
+setTimeout(start, 5000);
+})();
+</script>
+</body>
+</html>

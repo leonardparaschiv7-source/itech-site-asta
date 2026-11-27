@@ -1,0 +1,141 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Modele — iTECH</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="fonts/fonts.css?v=20261126">
+<link rel="stylesheet" href="legal.css?v=20261110">
+<style>
+.md-top{display:flex;justify-content:space-between;gap:16px;padding:14px 20px;position:relative;z-index:1}
+.md-lang a{margin-left:12px;text-transform:uppercase;font-size:13px}
+.md-lang a[aria-current]{color:#fff}
+main.md{max-width:none;margin:0;padding:0 20px 64px}   /* full width: the windows start near the left edge of the screen */
+/* cover: the site's pink-violet glow behind a large title */
+.md-cover{text-align:center;padding:0 0 52px;position:relative}
+.md-cover::before{content:"";position:absolute;inset:-70px 0 -20px;pointer-events:none;background:radial-gradient(34% 60% at 38% 45%,rgba(255,111,177,.28),transparent 70%),radial-gradient(32% 58% at 63% 55%,rgba(197,139,255,.24),transparent 70%)}
+.md-cover>*{position:relative}
+.md-cover h1{font:600 clamp(2rem,4vw,3rem)/1.05 'Geist',sans-serif;letter-spacing:-.04em;margin:0}
+.md-cover h1 em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em;background:linear-gradient(100deg,#FF6FB1,#C58BFF);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.md-cover p{color:#A5A9B2;font-size:14px;margin:8px auto 0}
+/* two windows per row; the grid width follows the screen height */
+/* wide gaps: a free lane to scroll the page without the wheel being taken by a window */
+#mdList{--gap:clamp(32px,10vw,200px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);row-gap:clamp(48px,7vw,120px);max-width:calc(max(1128px,min(1568px,calc(160vh - 132px))) + var(--gap));margin:0 auto}
+/* pink gradient edge around a browser window that shows the live model */
+.md-frame{padding:1.5px;border-radius:16px;background:linear-gradient(135deg,rgba(255,111,177,.9),rgba(197,139,255,.45) 50%,rgba(255,142,194,.8));box-shadow:0 0 52px -18px rgba(255,111,177,.5),0 28px 60px -34px rgba(197,139,255,.55)}
+.md-win{border-radius:14.5px;overflow:hidden;background:#0d0b10}
+.md-bar{display:flex;align-items:center;gap:5px;padding:5px 10px}
+.md-bar i{width:7px;height:7px;border-radius:50%;background:#3a3140}
+.md-bar i:first-child{background:#FF6FB1}
+.md-bar span{margin:0 auto;font:11px/1.4 'Geist Mono',monospace;color:#8B90A0}
+.md-screen{position:relative;overflow:hidden;aspect-ratio:1440/900}
+.md-screen iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+@media (max-width:700px){#mdList{grid-template-columns:minmax(0,1fr)}.md-screen{aspect-ratio:390/600}}
+/* header: pill buttons + social icons; footer: the animated start button. Only transform / opacity animate. */
+.md-top{align-items:center;flex-wrap:wrap}
+.md-back{display:inline-flex;align-items:center;gap:10px;padding:10px 20px 10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;font-weight:600;font-size:14px;transition:border-color .3s,background .3s}
+.md-back i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(100deg,#FF8EC2,#C58BFF);color:#1A0912;font-style:normal;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.md-back:hover{border-color:#FF6FB1;background:rgba(255,111,177,.12);color:#fff}
+.md-back:hover i{transform:translateX(-4px)}
+.md-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.md-soc{display:flex;gap:8px}
+.md-soc a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.16);color:#FF6FB1;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s,border-color .3s;animation:md-in .6s cubic-bezier(.2,.8,.2,1) backwards}
+.md-soc a:nth-child(2){animation-delay:.08s}.md-soc a:nth-child(3){animation-delay:.16s}.md-soc a:nth-child(4){animation-delay:.24s}.md-soc a:nth-child(5){animation-delay:.32s}
+.md-soc a:hover,.md-soc a:focus-visible{transform:translateY(-4px) rotate(-6deg);background:linear-gradient(135deg,#FF8EC2,#C58BFF);border-color:transparent;color:#1A0912}
+.md-soc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.md-lang{display:flex;gap:2px;padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.md-lang a{margin:0;padding:5px 11px;border-radius:999px;text-decoration:none;font-weight:600;transition:background .3s,color .3s}
+.md-lang a:hover{background:rgba(255,111,177,.16);color:#fff}
+.md-lang a[aria-current]{background:#fff;color:#1A0912}
+.md-end{display:flex;justify-content:center;padding:64px 0 24px}
+.md-start{position:relative;display:inline-flex;align-items:center;gap:16px;padding:14px 14px 14px 34px;border-radius:999px;overflow:hidden;isolation:isolate;color:#1A0912;text-decoration:none;font:700 18px 'Geist',sans-serif;box-shadow:0 22px 60px -18px rgba(255,111,177,.75);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.md-start::before{content:"";position:absolute;inset:0 -100% 0 0;z-index:-1;background:linear-gradient(90deg,#FF8EC2,#C58BFF,#8FD3FF,#FFB3D6,#FF8EC2,#C58BFF,#8FD3FF,#FFB3D6,#FF8EC2);animation:md-flow 6s linear infinite}
+.md-start i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#1A0912;color:#fff;font-style:normal;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.md-start:hover,.md-start:focus-visible{transform:translateY(-4px) scale(1.04);color:#1A0912}
+.md-start:hover i{transform:rotate(-45deg)}
+@keyframes md-flow{to{transform:translateX(-50%)}}
+@keyframes md-in{from{opacity:0;transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.md-soc a,.md-start::before{animation:none}.md-soc a,.md-start,.md-start i,.md-back i{transition:none}}
+/* the same wordmark as the site menu (.logo in styles.css), only larger; a click or tap goes home */
+.md-logo{display:inline-flex;align-items:baseline;margin-bottom:18px;padding:6px 14px;font:700 clamp(34px,4.4vw,56px)/1.1 'Geist',sans-serif;letter-spacing:-.05em;color:#FAF7F8;text-decoration:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .3s}
+.md-us{color:#FF6FB1;margin-right:2px;animation:md-blink 2.4s ease-in-out infinite}
+.md-logo:hover,.md-logo:focus-visible{color:#FAF7F8;transform:scale(1.06);filter:drop-shadow(0 0 18px rgba(255,111,177,.6))}
+@keyframes md-blink{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.md-us{animation:none}.md-logo{transition:none}}
+</style>
+</head><body>
+<header class="md-top"><a class="md-back" href="index.html"><i aria-hidden="true">←</i><span id="mdBack"></span></a><div class="md-right"><div class="md-soc" id="mdSoc"></div><nav class="md-lang" id="mdLang" aria-label="Language"></nav></div></header>
+<main class="md">
+  <section class="md-cover"><a class="md-logo" href="index.html" aria-label="iTECH — home"><span class="md-us" aria-hidden="true">_</span><span class="lg-i" aria-hidden="true">i</span>TECH</a><h1 id="mdTitle"></h1><p id="mdIntro"></p></section>
+  <div id="mdList"></div>
+  <div class="md-end"><a class="md-start" href="index.html#packages"><span id="mdStart"></span><i aria-hidden="true">→</i></a></div>
+</main>
+<script src="intro.js?v=1"></script>
+<script src="config.js?v=20261135"></script>
+<script src="i18n.js?v=20261140"></script>
+<script>
+(function () {
+  const T = window.ITECH_T, I = window.ITECH_I18N, $ = id => document.getElementById(id);
+  /* one entry per site built from the owner's prompts (models/*.html; same origin, so this page can scroll it) */
+  const MODELS = [{ name: 'Flux Pay', kind: 'Fintech', url: 'models/flux-pay.html' }, { name: 'Novu London', kind: 'Fashion', url: 'models/novu.html', scroll: false }, { name: 'Ombry', kind: 'Portfolio', url: 'models/ombry.html', scroll: false }, { name: 'Vektor Lab', kind: 'Studio', url: 'models/vektor-lab.html', scroll: false }, { name: 'Kyne Aero.Vision', kind: 'Product', url: 'models/kyne.html', scroll: false }, { name: 'Stride', kind: 'Food', url: 'models/stride.html' }];
+  const SPEED = 110;   // auto-scroll, in the model's own pixels per second
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.lang = I.lang;
+  document.title = T('Website models') + ' — iTECH';
+  $('mdBack').textContent = T('Back to the site');
+  $('mdStart').textContent = T('Start a project');
+  /* social links: the confirmed channels of config.finalContact */
+  const K = window.ITECH_CONFIG.finalContact || {}, wa = String(K.whatsappNumber || '').replace(/D/g, '');
+  $('mdSoc').innerHTML = [
+    wa && ['WhatsApp', 'https://wa.me/' + wa, '<path d="M4.2 19.8l1.1-3.9A8.2 8.2 0 1 1 8.4 19z"/><path d="M9 8.6c0 3.4 3 6.4 6.4 6.4l.9-1.6-2.2-1-1 .9c-1.2-.5-2.1-1.4-2.6-2.6l.9-1-1-2.2z"/>'],
+    K.phone && [T('Call'), 'tel:' + String(K.phone).replace(/[^d+]/g, ''), '<path d="M6.6 4h3l1.4 4-2 1.3a10.5 10.5 0 0 0 5.7 5.7L16 13l4 1.4v3c0 .9-.7 1.6-1.6 1.6C10.4 19 5 13.6 5 5.6 5 4.7 5.7 4 6.6 4z"/>'],
+    K.instagram && ['Instagram', K.instagram, '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.9" cy="7.1" r=".6" fill="currentColor"/>'],
+    K.facebook && ['Facebook', K.facebook, '<path d="M14.5 8.5h2V5.2h-2.4c-2.3 0-3.6 1.4-3.6 3.7v2H8.5v3.2h2V20h3.3v-5.9h2.4l.4-3.2h-2.8V9.4c0-.6.3-.9.7-.9z"/>'],
+    K.email && ['Email', 'mailto:' + K.email, '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>']
+  ].filter(Boolean).map(([n, h, d]) => `<a href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></a>`).join('');
+  $('mdLang').innerHTML = ['en', 'ro', 'de'].map(l => `<a href="?lang=${l}"${l === I.lang ? ' aria-current="true"' : ''}>${l}</a>`).join('');
+  $('mdTitle').innerHTML = `${T('Website')} <em>${T('models.')}</em>`;
+  $('mdIntro').textContent = T('Live sites. Move the mouse over a window to browse it.');
+  $('mdList').innerHTML = MODELS.map(m => `<article class="md-item">
+    <div class="md-frame"><div class="md-win"><div class="md-bar" aria-hidden="true"><i></i><i></i><i></i><span>${m.name}</span></div>
+      <div class="md-screen"><iframe data-src="${m.url}" title="${m.name}"></iframe></div></div></div></article>`).join('');
+
+  /* the windows start loading only after the intro, so they do not make its film stutter */
+  let waiting = [];
+  const afterIntro = fn => (waiting ? waiting.push(fn) : fn());
+  filmIntro({ key: 'itechModelsIntro', name: 'llama-hack', steps: ['bypass firewall', 'decrypt design', 'unlock models', 'open()'], ready: 'access.granted',
+    done: () => { const w = waiting; waiting = null; w.forEach(f => f()); } });
+
+  document.querySelectorAll('.md-item').forEach((item, n) => {
+    const screen = item.querySelector('.md-screen'), frame = item.querySelector('iframe');
+    /* the model is laid out at a real desktop (or phone) width, then scaled into the window */
+    new ResizeObserver(() => {
+      const w = screen.clientWidth, base = innerWidth <= 700 ? 390 : 1440, k = w / base;
+      frame.style.width = base + 'px'; frame.style.height = Math.ceil(screen.clientHeight / k) + 'px'; frame.style.transform = `scale(${k})`;
+    }).observe(screen);
+    let seen = false, hover = false, y = 0, last = 0, wait = 1500;
+    new IntersectionObserver(es => {
+      seen = es[es.length - 1].isIntersecting;
+      if (seen) afterIntro(() => { if (!frame.getAttribute('src')) frame.src = frame.dataset.src; });   // loads only when its window is on screen
+    }, { threshold: .2 }).observe(screen);
+    /* always start at the top (the browser would otherwise restore an old position) */
+    frame.addEventListener('load', () => { const w = frame.contentWindow; w.history.scrollRestoration = 'manual'; w.scrollTo({ top: 0, behavior: 'instant' }); y = 0; wait = 1500; });
+    screen.addEventListener('pointerenter', () => { hover = true; });
+    screen.addEventListener('pointerleave', () => { hover = false; });
+    if (still || MODELS[n].scroll === false) return;   // scroll: false = the window stays put and the site's own film plays
+    const step = now => {
+      const dt = Math.min(now - (last || now), 50); last = now;
+      const win = frame.contentWindow, doc = frame.contentDocument;
+      if (seen && !hover && doc && doc.querySelector('section, main') && doc.readyState === 'complete' && !doc.body.classList.contains('locked')) {
+        const max = doc.documentElement.scrollHeight - win.innerHeight;
+        if (Math.abs(win.scrollY - y) > 4) y = win.scrollY;   // the visitor scrolled it: carry on from there
+        if (wait > 0) wait -= dt;
+        else if (y >= max - 1) { y = 0; wait = 1500; win.scrollTo({ top: 0, behavior: 'instant' }); }
+        else { y = Math.min(max, y + SPEED * dt / 1000); win.scrollTo({ top: y, behavior: 'instant' }); if (y >= max - 1) wait = 2000; }
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+})();
+</script>
+</body></html>

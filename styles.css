@@ -99,10 +99,13 @@ img{max-width:100%;display:block}
 .announce-x:hover{color:var(--text);background:rgba(255,255,255,.06)}
 
 /* ── Loader ── */
-.loader{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;transition:opacity .6s var(--ease),visibility .6s}
+.loader{position:fixed;inset:0;z-index:300;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s var(--ease),visibility .6s}
 .loader.done{opacity:0;visibility:hidden}
-.loader b{font-size:28px;font-weight:700;letter-spacing:-.05em}
-.loader b span{color:var(--a1);animation:blink 1s steps(1) infinite}
+.loader video{width:min(900px,100%);max-height:62vh;object-fit:contain}
+@media (min-width:761px){.loader video{-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent);mask-image:radial-gradient(closest-side,#000 74%,transparent);aspect-ratio:16/9;max-height:none;width:min(900px,100%,110vh)}}
+.loader-bar{width:min(320px,70vw);height:2px;background:rgba(255,255,255,.1);overflow:hidden}
+.loader-bar i{display:block;height:100%;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .2s linear}
+.loader-code{margin:0;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:#A5A9B2;white-space:pre;min-width:30ch}
 
 /* ── Nav ── */
 .nav{position:fixed;z-index:50;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;pointer-events:none}
@@ -734,7 +737,8 @@ select.input option{background:#161319}
 .foot-mark{margin-top:64px;font-size:clamp(5rem,24vw,24rem);font-weight:700;letter-spacing:-.035em;line-height:.8;margin-left:-.055em;padding-right:.04em;white-space:nowrap;background:linear-gradient(180deg,rgba(250,247,248,.12),rgba(250,247,248,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
 .foot-mark span{margin-right:.08em}
 .foot-legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-.foot-legal nav{display:flex;gap:18px}
+.foot-legal nav{display:flex;flex-wrap:wrap;gap:18px}
+.foot-co{margin:0 0 14px;color:var(--muted);font-size:13px}
 .foot-legal span[aria-disabled]{opacity:.6}
 @media (max-width:980px){.foot-top{grid-template-columns:repeat(3,minmax(0,1fr))}.foot-brand{grid-column:1/-1}}
 @media (max-width:600px){.foot-top{grid-template-columns:1fr 1fr;gap:36px 20px}.foot-studio{grid-column:1/-1}}
@@ -1427,11 +1431,66 @@ select.input option{background:#161319}
 .wlc-v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .wlc-snd{position:absolute;z-index:2;right:max(16px,3vw);bottom:max(20px,4vw);min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.55);color:#fff;font:500 14px/1 var(--f-body);cursor:pointer}
 .wlc-snd:hover,.wlc-snd:focus-visible{background:rgba(255,255,255,.16)}
-@media (max-width:760px){.wlc{height:min(78svh,640px)}.wlc-v{object-fit:cover;object-position:54% 50%}.wlc-snd{bottom:88px}}   /* phone: tall box, the film fills it; 54% slides the llama a little to the left of centre */
+@media (max-width:760px){.wlc{height:min(78svh,640px)}.wlc-v{object-fit:contain}.wlc-snd{bottom:88px}}   /* phone: tall box; the upright film is shown whole, ears to shoes */
 
 /* contact icons in the top bar: pink like the "i" of the logo */
+/* "Models" button: the same pink as the featured plan's button */
+.nav-models{background:linear-gradient(100deg,#FF8EC2 0%,#E49BFF 55%,#C58BFF 100%);color:#1A0912;border:0;font-weight:600;box-shadow:0 14px 32px -18px rgba(255,111,177,.8)}
+.nav-models:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.nav-in .nav-models{margin-left:auto}
+.nav-models+.nav-soc{margin-left:0}   /* the button sits right next to the contact icons */
+@media (max-width:980px){.nav-in .nav-models{display:none}}
 .nav-soc{display:flex;gap:2px;align-items:center;margin-left:auto}
 .nav-soc a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--a1);transition:background .3s,transform .3s}
 .nav-soc a:hover,.nav-soc a:focus-visible{background:rgba(255,111,177,.14);transform:translateY(-1px)}
 .nav-soc svg{width:20px;height:20px}
 @media (max-width:1180px){.nav-soc{display:none}}
+/* the llama leans with its elbow on the dot of the footer "i"; sizes are in em so it follows the giant word (elbow = dot height) */
+.foot-mark{padding-left:.4em;margin-top:max(64px,.46em)}
+.foot-mark .foot-llama{position:relative;display:inline-block;width:0;margin:0}
+.foot-llama img{position:absolute;left:-.292em;bottom:-.012em;height:1.183em;width:auto;max-width:none;mix-blend-mode:lighten;pointer-events:none}
+/* drones around the llama film: they fly (transform only), tilt, and sweep a scan beam; paused while the section is off screen */
+.wlc{container-type:size}
+.wlc-drones{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.drone{position:absolute;left:0;top:0;width:clamp(64px,8vw,132px);will-change:transform}
+.drone img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(255,111,177,.35)) drop-shadow(0 0 2px rgba(197,139,255,.55))}   /* the rim light keeps the black body readable */
+.drone.wing{width:clamp(110px,13vw,220px)}
+/* scan beam: soft cone + bright thin core + fine lines flowing down; it starts at the lens */
+.drone .beam{position:absolute;left:50%;top:52%;width:230%;height:42cqh;margin-left:-115%;transform-origin:50% 0;overflow:hidden;clip-path:polygon(49% 0,51% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(255,111,177,.42),rgba(197,139,255,.13) 55%,transparent);mix-blend-mode:screen;animation:droneBeam 3.4s ease-in-out infinite}
+.drone .beam::before{content:"";position:absolute;left:50%;top:0;bottom:12%;width:2px;margin-left:-1px;background:linear-gradient(#fff,#FF6FB1 35%,transparent);box-shadow:0 0 14px 4px rgba(255,111,177,.55)}
+.drone .beam::after{content:"";position:absolute;left:0;right:0;top:-36px;bottom:0;background:repeating-linear-gradient(180deg,transparent 0 16px,rgba(255,179,214,.34) 16px 17px,transparent 17px 18px);mask-image:linear-gradient(#000,transparent 92%);animation:droneFlow 1.1s linear infinite}
+.drone.wing .beam{left:70%;top:82%;width:130%;margin-left:-65%}
+.drone .eye{position:absolute;left:50%;top:52%;width:18%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,111,177,.75) 35%,transparent);mix-blend-mode:screen;animation:droneEye 2s ease-in-out infinite}
+.drone.wing .eye{left:70%;top:82%;width:9%}
+.d1{animation:droneA 17s ease-in-out infinite}.d2{animation:droneB 21s ease-in-out infinite}.d3{animation:droneC 25s ease-in-out infinite;width:clamp(38px,4.4vw,72px);opacity:.8}
+.d1 .beam{--aim:-38deg}.d2 .beam{--aim:36deg;animation-delay:-1.3s}.d3 .beam{--aim:8deg;height:30cqh;animation-delay:-2.2s}
+.scanline{position:absolute;left:50%;top:0;width:min(340px,70%);height:2px;margin-left:calc(min(340px,70%) / -2);background:linear-gradient(90deg,transparent,#FF6FB1 25%,#fff 50%,#C58BFF 75%,transparent);box-shadow:0 0 18px 3px rgba(255,111,177,.55);opacity:0;animation:droneScan 7s ease-in-out infinite}
+/* dot grid around the scan line, where the scan "hits" */
+.scanline::after{content:"";position:absolute;left:0;right:0;top:-34px;height:68px;background:radial-gradient(circle,rgba(255,196,224,.9) 1px,transparent 1.6px) 0 0/12px 12px;mask-image:radial-gradient(closest-side,#000,transparent)}
+@keyframes droneFlow{to{transform:translateY(18px)}}
+@keyframes droneEye{50%{opacity:.35;transform:scale(.75)}}
+@keyframes droneBeam{0%,100%{transform:rotate(calc(var(--aim) - 11deg));opacity:.45}50%{transform:rotate(calc(var(--aim) + 11deg));opacity:1}}
+@keyframes droneA{0%,100%{transform:translate(14cqw,18cqh) rotate(-4deg)}25%{transform:translate(27cqw,40cqh) rotate(7deg)}50%{transform:translate(9cqw,58cqh) rotate(-6deg)}75%{transform:translate(22cqw,30cqh) rotate(4deg)}}
+@keyframes droneB{0%,100%{transform:translate(78cqw,26cqh) rotate(5deg)}25%{transform:translate(64cqw,16cqh) rotate(-6deg)}50%{transform:translate(84cqw,52cqh) rotate(7deg)}75%{transform:translate(66cqw,40cqh) rotate(-4deg)}}
+@keyframes droneC{0%,100%{transform:translate(30cqw,7cqh) rotate(3deg)}25%{transform:translate(18cqw,12cqh) rotate(-8deg)}50%{transform:translate(8cqw,6cqh) rotate(-3deg)}75%{transform:translate(24cqw,17cqh) rotate(8deg)}}
+@keyframes droneScan{0%,8%{transform:translateY(14cqh);opacity:0}14%{opacity:.9}46%{opacity:.9}52%,100%{transform:translateY(86cqh);opacity:0}}
+.wlc:not(.live) .wlc-drones *,.wlc:not(.live) .wlc-drones .drone{animation-play-state:paused}
+@media (max-width:760px){.drone{width:60px}.drone.wing{width:104px}.d3{width:36px}.drone.d3 .beam{height:18cqh}.drone .beam{height:26cqh}.scanline{width:60%;margin-left:-30%}
+@keyframes droneA{0%,100%{transform:translate(2cqw,16cqh) rotate(-4deg)}50%{transform:translate(8cqw,52cqh) rotate(6deg)}}
+@keyframes droneB{0%,100%{transform:translate(70cqw,30cqh) rotate(5deg)}50%{transform:translate(68cqw,62cqh) rotate(-6deg)}}
+@keyframes droneC{0%,100%{transform:translate(4cqw,9cqh) rotate(3deg)}50%{transform:translate(14cqw,15cqh) rotate(-6deg)}}}
+@media (prefers-reduced-motion:reduce){.wlc-drones *{animation:none!important}.d1{transform:translate(14cqw,22cqh)}.d2{transform:translate(78cqw,28cqh)}.d3{transform:translate(64cqw,8cqh)}.scanline{display:none}}
+/* 3D sphere drones (drones3d.js): the canvas covers the section, the photo of a drone that has a 3D twin is hidden */
+.wlc-3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.drone.is3d img{opacity:0}
+.drone.is3d .eye{display:none}
+/* owner: no scan rays, smaller drones (delete these rules to bring them back) */
+.wlc-drones .beam,.wlc-drones .scanline{display:none}
+.wlc-drones .drone{width:clamp(46px,5.4vw,88px)}.wlc-drones .drone.wing{width:clamp(78px,9vw,148px)}.wlc-drones .drone.d3{width:clamp(28px,3vw,48px)}
+@media (max-width:760px){.wlc-drones .drone{width:42px}.wlc-drones .drone.wing{width:72px}.wlc-drones .drone.d3{width:26px}}
+/* the printed words as plain text: shown on phones / without 3D, read by screen readers when the 3D version draws them */
+.wlc-say{position:absolute;left:0;right:0;top:3%;z-index:1;text-align:center;line-height:1.1;pointer-events:none}
+.wlc-say b{display:flex;justify-content:center;font-size:34px;line-height:1;color:#fff}   /* same wordmark as the menu */
+.wlc-say>span{font:italic 400 24px 'Instrument Serif',Georgia,serif;color:#FFD8EC}
+.wlc.writing .wlc-say{opacity:0}
+@media (max-width:760px),(max-aspect-ratio:1/1){.wlc-say{top:12px}.wlc .wlc-v{box-sizing:border-box;padding-top:84px}}   /* no room beside the llama: the words get their own band above it */

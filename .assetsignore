@@ -4,3 +4,4 @@ wrangler.jsonc
 .git
 .wrangler
 node_modules
+meshy_output/

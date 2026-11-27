@@ -536,9 +536,14 @@ function addonPrice(a, cur) {
   if (a.priceType === 'monthly') return money(a.price, cur) + ' / month';
   return money(a.price, cur);
 }
+/* two decorative drones around the llama film (welcomeConfig.drones: false hides them) */
+const FLEET = [['orb', 420, 312], ['orb', 420, 312]];   // cut-out photo: img/drone-orb.webp
+const drones = () => `<div class="wlc-drones" aria-hidden="true">${FLEET.map(([k, w, h], i) => `<span class="drone d${i + 1} ${k}"><i class="beam"></i><img src="img/drone-${k}.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"><i class="eye"></i></span>`).join('')}<i class="scanline"></i></div>`;
 R.welcome = () => { const W = C.welcomeConfig;
   return `<section class="wlc" id="welcome" aria-label="iTECH"><video class="wlc-v" muted loop playsinline preload="none" poster="${esc(W.poster)}" data-src="${esc(W.src)}" aria-hidden="true"></video>
-    <button class="wlc-snd" type="button" data-act="wlc-sound" aria-pressed="false">${esc(T('Turn sound on'))}</button></section>`;
+    <button class="wlc-snd" type="button" data-act="wlc-sound" aria-pressed="false">${esc(T('Turn sound on'))}</button>
+    ${W.drones === false ? '' : drones()}
+    ${W.write ? `<p class="wlc-say"><b class="logo">${logoHTML()}</b><span>${esc(W.write.slice(1).join(' '))}</span></p>` : ''}</section>`;
 };
 R.addons = () => {
   const A = C.addonsConfig;
@@ -806,6 +811,7 @@ function navHTML() {
     <nav aria-label="Primary"><ul class="nav-links" id="navLinks">${items.map(it => `<li><a href="#${esc(it.target)}" data-act="go" data-target="${esc(it.target)}" data-nav="${esc(it.target)}">${esc(it.label)}</a></li>`).join('')}<li class="nav-ind" id="navInd" aria-hidden="true"></li></ul></nav>
     ${langHTML('lang-nav')}
     <button class="btn btn-primary btn-sm nav-cta" data-act="go" data-target="${esc(N.cta.target)}">${esc(N.cta.label)}</button>
+    <a class="btn btn-sm nav-models" href="modele.html">${esc(T('Models'))}</a>
     ${navSocial()}
     <button class="burger" data-act="menu-open" aria-expanded="false" aria-controls="mmenu" aria-label="${esc(T('Open menu'))}"><span></span></button>
   </div></div></header>
@@ -813,6 +819,7 @@ function navHTML() {
     <button class="mmenu-close" data-act="menu-close">${esc(T('Close'))}</button>
     <nav aria-label="Mobile">${items.map((it, i) => `<a href="#${esc(it.target)}" data-act="go" data-target="${esc(it.target)}">${esc(it.label)}</a>`).join('')}</nav>
     <button class="btn btn-primary" data-act="go" data-target="${esc(N.cta.target)}" style="height:56px">${esc(N.cta.label)} ${I.arrow}</button>
+    <a class="btn nav-models" href="modele.html" style="height:56px;margin-top:10px">${esc(T('Models'))} ${I.arrow}</a>
   </div>`;
 }
 function footerHTML() {
@@ -844,7 +851,8 @@ function footerHTML() {
       })()}</div>
       <div class="foot-col foot-studio"><span class="mono">${esc(T('Studio'))}</span>${C.finalCTAConfig.showAvailability && C.finalCTAConfig.availabilityText ? `<p class="foot-av"><b aria-hidden="true"></b>${esc(C.finalCTAConfig.availabilityText)}</p>` : ''}${(F.studio || []).map(t => `<p>${esc(t)}</p>`).join('')}</div>
     </div>
-    <p class="foot-mark" aria-hidden="true">${logoName(b.name)}</p>
+    <p class="foot-mark" aria-hidden="true"><span class="foot-llama"><img src="img/llama-lean.webp" alt="" width="422" height="1040" loading="lazy" decoding="async"></span>${logoName(b.name)}</p>
+    ${(c => c.length ? `<p class="foot-co">${c.map(esc).join(' · ')}</p>` : '')([F.company?.name, F.company?.cui && 'CUI: ' + F.company.cui, F.company?.regCom && T('Trade Reg. No.') + ': ' + F.company.regCom, F.company?.address && T('Registered office') + ': ' + F.company.address].filter(Boolean))}
     <div class="foot-legal"><span>&copy; ${new Date().getFullYear()} ${esc(F.copyrightName)}. ${esc(T('All rights reserved.'))}</span><nav aria-label="Legal">${F.legal.map(l => l.url ? `<a class="link" href="${esc(l.url)}">${esc(l.label)}</a>` : `<span aria-disabled="true">${esc(l.label)}</span>`).join('')}</nav></div>
   </div></footer>`;
 }
@@ -1378,9 +1386,12 @@ let syVid = null, syUserPaused = false, syUserPlay = false;   // survive re-rend
 /* Welcome film: plays muted while on screen; the button turns the sound on (browsers only allow sound after a tap) */
 function setupWelcome() {
   const sec = $('.wlc'), v = sec && $('video', sec), b = sec && $('.wlc-snd', sec); if (!v) return;
+  if (window.itechDrones3d) window.itechDrones3d(sec);
   v.src = v.dataset.src;
-  b.onclick = () => { v.muted = !v.muted; b.setAttribute('aria-pressed', String(!v.muted)); b.textContent = T(v.muted ? 'Turn sound on' : 'Turn sound off'); };
-  new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!reduced) v.play().catch(() => { }); } else { v.pause(); v.muted = true; b.setAttribute('aria-pressed', 'false'); b.textContent = T('Turn sound on'); } }, { threshold: .35 }).observe(sec);
+  const sound = on => { v.muted = !on; v.loop = !on; b.setAttribute('aria-pressed', String(on)); b.textContent = T(on ? 'Turn sound off' : 'Turn sound on'); };
+  b.onclick = () => { const on = v.muted; sound(on); if (on) { v.currentTime = 0; v.play().catch(() => { }); } };   // with sound the speech starts from the beginning
+  v.onended = () => { sound(false); if (!reduced) v.play().catch(() => { }); };   // spoken once, then back to the silent loop
+  new IntersectionObserver(es => { sec.classList.toggle('live', es[0].isIntersecting); if (es[0].isIntersecting) { if (!reduced) v.play().catch(() => { }); } else { v.pause(); sound(false); } }, { threshold: .35 }).observe(sec);
 }
 function setupHeroSynapse() {
   if (syCleanup) { syCleanup(); syCleanup = null; }
@@ -1590,7 +1601,7 @@ function setLite(on, reason) {
 let holdT = 0;
 function holdLoops() {   // freeze endless decorative CSS animations (entrances and hover effects still play)
   // kept alive in light mode: the first screen (hero + the scene below it) and the blinking logo line
-  const keep = t => t && t.closest && t.closest('#home,#experience,.logo-mark');
+  const keep = t => t && t.closest && t.closest('#home,#experience,.logo-mark,.syx-still,.wlc-drones');
   const hold = () => { if (!PERF.lite || !document.getAnimations) return; document.getAnimations().forEach(a => { try { if (a.playState === 'running' && a.effect && a.effect.getTiming().iterations === Infinity && !keep(a.effect.target)) a.pause(); } catch (e) { } }); };
   hold(); clearInterval(holdT); holdT = setInterval(hold, 1200);
 }
@@ -1616,9 +1627,38 @@ function setupPerf() {
   setTimeout(() => { last = performance.now(); raf = requestAnimationFrame(step); }, 1500);   // let the first paint and images settle
 }
 
+/* intro: the hologram + a code-like progress line, once per visit (loaderConfig). Leaves when the page has loaded (not before minMs),
+   at maxMs at the latest, or at once on a click / key press */
+function showIntro(L) {
+  try { if (sessionStorage.getItem('itechIntro')) return; sessionStorage.setItem('itechIntro', '1'); } catch (e) { }
+  const S = C.synapseConfig, small = matchMedia('(max-width:760px)').matches, saver = (navigator.connection || {}).saveData;
+  const src = (small ? S.videosMobile : S.videos).foot, poster = (small ? S.postersMobile : S.posters).foot;
+  const l = document.createElement('div'); l.className = 'loader'; l.setAttribute('aria-hidden', 'true');
+  l.innerHTML = `<video muted autoplay loop playsinline poster="${esc(poster)}"${saver ? '' : ` src="${esc(src)}"`}></video><div class="loader-bar"><i></i></div><p class="loader-code"></p>`;
+  document.body.appendChild(l);
+  const bar = l.querySelector('i'), code = l.querySelector('p'), steps = ['import design', 'build interface', 'render hologram', 'launch()'], t0 = performance.now();
+  let loaded = document.readyState === 'complete', done = false, pct = 0;
+  const onLoad = () => { loaded = true; };
+  addEventListener('load', onLoad, { once: true });
+  const close = () => {
+    if (done) return; done = true; clearInterval(timer);
+    bar.style.transform = 'scaleX(1)'; code.textContent = '> iTECH.ready()  100%';
+    removeEventListener('keydown', close); removeEventListener('load', onLoad);
+    l.classList.add('done'); setTimeout(() => l.remove(), 700);
+  };
+  const tick = () => {
+    const t = performance.now() - t0;
+    if (t >= L.maxMs || (loaded && t >= L.minMs)) return close();
+    pct = Math.max(pct, Math.min(99, Math.round(t / L.minMs * 90)));
+    bar.style.transform = `scaleX(${pct / 100})`;
+    code.textContent = `> iTECH.${steps[Math.min(steps.length - 1, pct / 25 | 0)]}  ${pct}%`;
+  };
+  const timer = setInterval(tick, 60); tick();
+  l.addEventListener('click', close); addEventListener('keydown', close);
+}
+
 function boot() {
-  const L = C.loaderConfig;
-  if (L.enabled && !reduced) { const l = document.createElement('div'); l.className = 'loader'; l.innerHTML = `<b><span>${esc(C.brandConfig.logoPrefix || '')}</span>${logoName(C.brandConfig.name)}</b>`; document.body.appendChild(l); setTimeout(() => { l.classList.add('done'); setTimeout(() => l.remove(), 700); }, L.durationMs); }
+  if (C.loaderConfig.enabled && !reduced) showIntro(C.loaderConfig);
   renderAll(); setupCursor(); setupPerf();
   fetch('content.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.fields && Object.keys(d.fields).length) { saved = d.fields; applyOverrides(saved); renderAll(); } }).catch(() => { });
   initEditor().then(ok => { if (!ok) addEventListener('load', () => initEditor(), { once: true }); });

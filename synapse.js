@@ -31,12 +31,24 @@ function contactLinks(K) {
   if (/^https:\/\/(www\.|m\.)?facebook\.com\/[^#]+/.test(K.facebook || '')) out.push(['facebook', 'Facebook', K.facebook]);
   return out;
 }
+/* the still picture with living light on it: twinkling stars exactly on the picture's own stars, and a glow on the two headphone cups.
+   Positions are % of the picture; on phones the picture is a centred crop (0.62 x its height), so x is remapped. */
+const STARS = [[79.47,24.48],[83.1,25.59],[18.97,21.61],[33.83,17.45],[30.96,19.79],[27.51,18.75],[36.88,23.83],[27.29,25.59],[22.57,39.32],[24.13,13.74],[21.95,25.2],[71.4,23.31],[24.09,32.49],[32.34,27.8],[24.49,19.86],[79.43,37.89],[44.59,19.21],[19.55,38.87],[26.27,36.59],[46.8,15.1],[86.01,34.44],[83.43,18.29],[42.26,16.15],[64.68,27.8],[16.53,40.1],[75.87,35.94],[58.32,16.02],[43.68,10.16],[78.85,16.93],[67.19,15.62],[37.68,11.59],[76.24,29.95],[74.93,21.61],[66.64,22.2],[70.02,17.38],[19.22,12.63],[72.78,15.62],[48.73,9.18],[9.16,34.18],[83.14,33.14],[51.82,17.58],[89.5,31.64],[17.7,30.99],[14.43,33.98],[63.74,22.72],[73.0,36.2]];
+const CUPS = [[49.13, 28.1], [50.94, 28.1]];
+const RATIO = { wide: 2752 / 1536, tall: .62 };
+function still(B, e) {
+  const tall = phone() && B.imageMobile, x = v => tall ? (v / 100 * RATIO.wide - (RATIO.wide - RATIO.tall) / 2) / RATIO.tall * 100 : v;
+  const at = (p, extra) => `left:${x(p[0]).toFixed(2)}%;top:${p[1]}%;${extra || ''}`;
+  return `<div class="syx-vid syx-still" data-ratio="${tall ? RATIO.tall : RATIO.wide}" aria-hidden="true"><img src="${e(tall ? B.imageMobile : B.image)}" alt="" loading="lazy" decoding="async">`
+    + STARS.filter(p => x(p[0]) > 1 && x(p[0]) < 99).map((p, i) => `<i class="syx-star${i % 4 === 1 ? ' pink' : ''}${i % 7 === 0 ? ' big' : ''}" style="${at(p, `--t:${(2.2 + (i * 37 % 29) / 10).toFixed(1)}s;--w:-${(i * 53 % 47) / 10}s`)}"></i>`).join('')
+    + CUPS.map(p => `<b class="syx-cup" style="${at(p)}"></b>`).join('') + '</div>';
+}
 /* synapseConfig.brandBlock: the big logo + contact icons that replace the numbers over the first film (the numbers stay in config) */
 function renderBrand(C, h) {
   const S = C.synapseConfig, e = h.esc, b = C.brandConfig, links = contactLinks(C.finalContact || {});
   return `<div data-ext="synapse" class="syx">
   <section class="syx-sec syx-brand" aria-label="${e(b.name)}">
-    ${vid('metrics', S)}
+    ${S.brandBlock.image ? still(S.brandBlock, e) : vid('metrics', S)}
     <div class="syx-inner">
       <p class="syx-logo syx-r" role="img" aria-label="${e(b.name)}">${b.logoPrefix ? '<span class="syx-us" aria-hidden="true"></span>' : ''}${h.logoName ? h.logoName(b.name) : e(b.name)}</p>
       <ul class="syx-ct" role="list">${links.map((l, i) => `<li class="syx-r" style="--d:${.18 + i * .08}s"><a class="syx-ico syx-ico-${l[0]}" href="${e(l[2])}" target="_blank" rel="noopener noreferrer" aria-label="${e(l[1])} ${e(T('(opens in a new tab)'))}">${ICO[l[0]]}</a></li>`).join('')}</ul>
@@ -114,6 +126,23 @@ function mount(el, C) {
     const pio = new IntersectionObserver(es => { on = es[es.length - 1].isIntersecting; if (on) onScroll(); }, { rootMargin: '10% 0px' });
     pio.observe(brand); addEventListener('scroll', onScroll, { passive: true });
     offs.push(() => { pio.disconnect(); removeEventListener('scroll', onScroll); });
+  }
+
+  /* the hologram stand turns a little towards the mouse, which gives the film depth (transform only) */
+  const stage = document.querySelector('.syx-fvid'), sv = stage && stage.querySelector('.syx-vid');
+  if (sv && !reducedMotion() && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    const move = ev => { const r = stage.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5; sv.style.transform = 'rotateX(' + (-y * 14).toFixed(2) + 'deg) rotateY(' + (x * 26).toFixed(2) + 'deg)'; };
+    const leave = () => { sv.style.transform = ''; };
+    stage.addEventListener('pointermove', move, { passive: true }); stage.addEventListener('pointerleave', leave);
+    offs.push(() => { stage.removeEventListener('pointermove', move); stage.removeEventListener('pointerleave', leave); });
+  }
+
+  /* size the picture like object-fit:cover (top 20%) so the overlays stay on their stars; pause them off screen */
+  const pic = brand && brand.querySelector('.syx-still');
+  if (pic) {
+    const fit = () => { const W = brand.clientWidth, H = brand.clientHeight, r = +pic.dataset.ratio, w = Math.max(W, H * r), h = w / r; Object.assign(pic.style, { width: w + 'px', height: h + 'px', left: (W - w) / 2 + 'px', top: (H - h) * .2 + 'px' }); };
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); ro.observe(brand); offs.push(() => ro.disconnect()); } else fit();
+    if ('IntersectionObserver' in window) { const vo = new IntersectionObserver(es => brand.classList.toggle('syx-off', !es[es.length - 1].isIntersecting)); vo.observe(brand); offs.push(() => vo.disconnect()); }
   }
 
   /* reveal on scroll */

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VEKTOR LAB — experiments hub</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--txt:#e7e4ee;--mute:rgba(231,228,238,.56);--base:#0f0e14;--ui:max(9px,.74vw)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--base)}
+body{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;color:var(--txt);text-transform:uppercase;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-transform:inherit}
+button:focus-visible{outline:1px solid var(--txt);outline-offset:3px}
+.ui{position:fixed;z-index:2;font-size:var(--ui);letter-spacing:.04em;white-space:nowrap}
+.link{position:fixed}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.link:hover::after{transform:scaleX(1);transform-origin:left}
+.n-lab{left:31.1%;top:1.7%}.n-grid{left:37.5%;top:4.5%}.n-about{left:61.6%;top:4.5%}.n-talk{left:66.4%;top:1.7%}
+.logo{left:50%;top:.6%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:max(8px,.62vw);letter-spacing:.12em}
+.logo svg{width:max(20px,2.2vw);height:auto;fill:none;stroke:#e7e4ee;stroke-width:1.6}
+.sfx{left:1.1%;bottom:2.1%;display:flex;align-items:center;gap:6px}
+.sfx svg{width:14px;height:12px;fill:none;stroke:currentColor;stroke-width:1.3}
+.sfx .waves{display:none}.sfx[aria-pressed="true"] .waves{display:inline}
+.f-hub{left:29.1%;bottom:2.1%}.f-name{left:50%;bottom:2.1%;transform:translateX(-50%)}.f-year{left:68.8%;bottom:2.1%}
+.palette{right:1%;bottom:2.1%;display:flex;flex-direction:column;align-items:flex-end;font-size:max(8px,.66vw);line-height:1.18}
+.palette button{opacity:.6;line-height:1.18}
+.palette button[aria-pressed="true"]{opacity:1}
+.palette button[aria-pressed="true"]::before{content:"▪ "}
+.fade{position:fixed;z-index:1}
+.title{left:29%;top:85.7%;transform:translateY(-50%);font-size:4.5vw;font-weight:400;letter-spacing:.02em;white-space:pre}
+.rule{left:57.1%;top:89.7%;width:13.8%;height:1px;background:rgba(231,228,238,.5)}
+.rule i{position:absolute;left:0;top:-3px;width:1px;height:7px;background:var(--txt);transition:left .6s cubic-bezier(.16,1,.3,1)}
+.cross{left:50%;top:76%;width:16vw;aspect-ratio:1912/1080;transform:translate(-50%,-50%);mix-blend-mode:screen;cursor:pointer;padding:0}
+.cross video{display:block;width:100%;height:100%;object-fit:cover}
+.labels{position:fixed;inset:0;pointer-events:none;z-index:1}
+.labels span{position:absolute;left:0;top:0;transform-origin:0 100%;font-size:var(--ui);letter-spacing:.04em;color:rgba(231,228,238,.62);white-space:nowrap}
+.toast{left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 18px;background:rgba(15,14,20,.92);border:1px solid rgba(231,228,238,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:6}
+.toast.on{opacity:1}
+.detail{position:fixed;inset:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:6vh 8vw;background:rgba(15,14,20,.92);clip-path:inset(50% 0 50% 0);visibility:hidden;transition:clip-path .7s cubic-bezier(.77,0,.18,1),visibility 0s .7s}
+.detail.on{clip-path:inset(0);visibility:visible;transition:clip-path .7s cubic-bezier(.77,0,.18,1)}
+.shot{position:relative;justify-self:end;height:70vh;aspect-ratio:.68;max-width:100%;border-radius:.6vw;overflow:hidden;background:#0d0d0d}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot .cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(7,1fr)}
+.shot .cells i{background:#0b0b0f}
+.info small{color:var(--mute);font-size:var(--ui)}
+.info h2{font-weight:400;font-size:4.5vw;margin:2vh 0}
+.info p{max-width:44ch;line-height:1.7;font-size:max(12px,.9vw);text-transform:none}
+.close{position:absolute;right:3vw;top:3vh;font-size:var(--ui)}
+@media (max-width:759px){
+.n-lab,.n-talk,.f-hub,.f-year{display:none}
+.n-grid{left:6%}.n-about{left:auto;right:6%}
+.title{left:6%;top:82%;font-size:10vw}
+.rule{left:6%;top:89%;width:50%}
+.cross{width:46vw;top:70%}
+.detail{grid-template-columns:1fr;align-content:center;gap:3vh;padding:8vh 6vw}
+.shot{justify-self:center;height:48vh}
+.info h2{font-size:9vw}
+}
+</style>
+</head>
+<body>
+<canvas tabindex="0" aria-label="Experiments strip: arrow keys move, Enter opens the centre card"></canvas>
+<div class="labels" aria-hidden="true"></div>
+
+<nav aria-label="Primary">
+  <button class="ui link n-lab" data-toast="LAB.EXP — 10 EXPERIMENTS">LAB.EXP</button>
+  <button class="ui link n-grid" aria-pressed="false">LIST/GRID</button>
+  <div class="ui logo" aria-label="VZX">
+    <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 3v33M10 9h20"/><circle cx="20" cy="22" r="7"/><circle cx="20" cy="22" r="2.4"/><path d="M6 22h7M27 22h7M20 36l-7 8M20 36l7 8"/></svg>
+    VZX
+  </div>
+  <button class="ui link n-about" data-toast="VEKTOR LAB · CREATIVE CODE STUDIO">ABOUT</button>
+  <button class="ui link n-talk" data-toast="HELLO@VEKTOR.LAB">LET'S TALK</button>
+</nav>
+
+<div class="fade title" aria-live="off">GLT PRFL</div>
+<div class="fade rule" aria-hidden="true"><i></i></div>
+<button class="fade cross" aria-label="Jump ahead"><video muted loop playsinline autoplay crossorigin="anonymous" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261119_115952_fb332608-6f05-451c-9416-bbba87baffce.mp4"></video></button>
+
+<footer>
+  <button class="ui sfx" aria-pressed="false"><svg viewBox="0 0 14 12" aria-hidden="true"><path d="M1 4h2.5L7 1v10L3.5 8H1z"/><path class="waves" d="M9 4q1.5 2 0 4M11 2.5q3 3.5 0 7"/></svg>SFX</button>
+  <span class="ui f-hub">EXPERIMENTS HUB</span><span class="ui f-name">VEKTOR</span><span class="ui f-year">©2026</span>
+  <div class="ui palette"></div>
+</footer>
+<div class="ui toast" role="status"></div>
+
+<div class="detail" role="dialog" aria-modal="true" aria-label="Experiment">
+  <button class="close">CLOSE</button>
+  <div class="shot"><img alt=""><div class="cells" aria-hidden="true"></div></div>
+  <div class="info"><small></small><h2></h2><p></p></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const E = [
+  ['115951_dfbb63e2-69b4-466d-9ad7-f4f7de9cd24c', 'GLT PRFL', 'A portrait torn apart by its own compression artifacts.'],
+  ['115952_fa09b8fe-2f53-4d81-9284-5d78071532bd', 'NBL BLB', 'A liquid metaball that reshapes itself around a tiny nebula.'],
+  ['115951_23ecfa34-c7f3-4075-8dcb-d8e0e502fcba', 'DTH FRM', 'Portraits rebuilt from ordered dither blocks.'],
+  ['115844_f4f7427a-8b16-4e63-aa5c-b27873498709', 'PXL GLPH', 'An 8-bit glyph engine that turns sound into a pixel sigil.'],
+  ['115845_9e7421de-5902-47f8-81a3-d02392c56fb0', 'CHR KNOT', 'An endless chrome knot, tied and re-tied in real time.'],
+  ['115844_481db69e-e141-4bb7-869c-4d56cd1a609a', 'TYP ARC', 'Condensed type reprinted through a virtual xerox loop.'],
+  ['115845_d2d9b7b9-4f9b-417d-92f4-3cac1fc68881', 'MSC CUBE', 'A low-res voxel cube glowing in a field of tiles.'],
+  ['115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb', 'MLT SPHR', 'A wireframe planet melting into a neon puddle.'],
+  ['115844_e3917370-94ca-4fde-b231-938c6630c739', 'HLO SILK', 'Iridescent fabric folding under a wind you steer.'],
+  ['115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac', 'HEX 7F', 'Hex numbers cut, glitched and halftoned.']
+];
+const url = (id, w) => 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261119_' + id + '.png') + '&w=' + w + '&q=85';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+const canvas = $('canvas'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const camera = new THREE.Camera(), scene = new THREE.Scene(), post = new THREE.Scene();
+const rt = new THREE.WebGLRenderTarget(1, 1);
+
+/* flat background */
+const base = new THREE.Vector3(.059, .055, .078), baseGoal = base.clone();
+const quad = new THREE.PlaneGeometry(2, 2);
+const QUAD_V = 'void main(){gl_Position=vec4(position.xy,0.,1.);}';
+const res = new THREE.Vector2();
+const bg = new THREE.Mesh(quad, new THREE.ShaderMaterial({
+  uniforms: { uBase: { value: base }, uRes: { value: res } }, depthTest: false, vertexShader: QUAD_V,
+  fragmentShader: `uniform vec3 uBase; uniform vec2 uRes;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec2 uv=gl_FragCoord.xy/uRes; vec3 c=uBase*(1.+.25*(1.-clamp(length(uv-.5)*1.414,0.,1.)));
+gl_FragColor=vec4(c+(h(gl_FragCoord.xy)-.5)*.012,1.);}`
+}));
+bg.renderOrder = -1; bg.frustumCulled = false; scene.add(bg);
+
+/* cards: 3 copies of the 10, placed in the vertex shader */
+const geometry = new THREE.PlaneGeometry(1, 1, 48, 1);
+const loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
+const view = new THREE.Vector2();   // CSS px
+const labels = $('.labels');
+const textures = E.map(e => {
+  const slot = { tex: new THREE.Texture(), aspect: .68, loaded: 0, users: [] };
+  loader.load(url(e[0], 800), t => { t.minFilter = THREE.LinearFilter; slot.aspect = t.image.width / t.image.height; slot.loaded = 1; slot.users.forEach(u => { u.uTex.value = t; u.uImg.value = slot.aspect; u.uLoaded.value = 1; }); });
+  return slot;
+});
+const cards = Array.from({ length: 30 }, (_, i) => {
+  const t = textures[i % 10];
+  const u = { uX: { value: 0 }, uRes: { value: view }, uS: { value: 1 }, uGrid: { value: 0 }, uGR: { value: new THREE.Vector4() }, uM: { value: 0 }, uW: { value: .174 },
+    uTex: { value: t.tex }, uImg: { value: t.aspect }, uLoaded: { value: 0 }, uSize: { value: new THREE.Vector2(1, 1) }, uRev: { value: 0 }, uSeed: { value: i * 7.13 }, uHover: { value: 0 }, uAlpha: { value: 1 } };
+  t.users.push(u);
+  const mesh = new THREE.Mesh(geometry, new THREE.ShaderMaterial({
+    uniforms: u, transparent: true, depthTest: false,
+    vertexShader: `uniform float uX,uS,uGrid,uM,uW; uniform vec2 uRes; uniform vec4 uGR; varying vec2 vUv;
+void main(){ float W=uRes.x,H=uRes.y; vec2 q=vec2(position.x+.5,.5-position.y); vUv=q;
+float x=W*.5+uX*W+position.x*uW*W; 
+float top=H*(mix(.217,.26,uM)-.03*smoothstep(.30,.45,abs((x-W*.5)/W)));
+float bot=H*(mix(.659,.60,uM)-.135*smoothstep(.12,.39,abs(uX)));
+vec2 c=vec2(W*.5+uX*W,(top+bot)*.5); vec2 p=c+(vec2(x,mix(top,bot,q.y))-c)*uS;
+vec2 gc=uGR.xy+uGR.zw*.5; vec2 g=gc+(uGR.xy+q*uGR.zw-gc)*uS; p=mix(p,g,uGrid);
+gl_Position=vec4(p.x/W*2.-1.,1.-p.y/H*2.,0.,1.); }`,
+    fragmentShader: `uniform sampler2D uTex; uniform float uImg,uLoaded,uRev,uSeed,uHover,uAlpha; uniform vec2 uSize; varying vec2 vUv;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+vec3 img(vec2 q){ float a=uSize.x/uSize.y; vec2 s=a>uImg?vec2(1.,uImg/a):vec2(a/uImg,1.); vec2 t=(q-.5)*s+.5; return texture2D(uTex,vec2(t.x,1.-t.y)).rgb; }
+void main(){ vec2 p=(vUv-.5)*uSize; float r=.048*uSize.x; vec2 d2=abs(p)-(uSize*.5-r);
+float d=length(max(d2,0.))+min(max(d2.x,d2.y),0.)-r; float a=1.-smoothstep(-.8,.8,d);
+vec2 grid=vec2(5.,7.), cell=floor(vUv*grid); float th=h(cell+uSeed)*.92+.04; vec3 dark=vec3(.043,.043,.058);
+vec3 col=uLoaded>.5?img(vUv):vec3(.05);
+if(th>uRev){ col = (th-uRev<.12 && uLoaded>.5) ? mix(dark,img((cell+.5)/grid)*.8,.85) : dark; }
+col*=1.+.08*uHover; gl_FragColor=vec4(col,a*uAlpha); }`
+  }));
+  mesh.frustumCulled = false; scene.add(mesh);
+  const label = document.createElement('span'); label.textContent = E[i % 10][1]; labels.appendChild(label);
+  return { i, id: i % 10, u, mesh, label, x: 0, vis: false, revAt: 0, hover: 0 };
+});
+
+/* glass rim: refraction, dispersion and three drifting light patches */
+const glass = new THREE.Mesh(quad, new THREE.ShaderMaterial({
+  uniforms: { uScene: { value: rt.texture }, uRes: { value: res }, uT: { value: 0 } }, depthTest: false, vertexShader: QUAD_V,
+  fragmentShader: `uniform sampler2D uScene; uniform vec2 uRes; uniform float uT;
+float sdf(vec2 f){ float r=.22*min(uRes.x,uRes.y); vec2 q=abs(f-uRes*.5)-(uRes*.5-r); return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
+void main(){ vec2 f=gl_FragCoord.xy, uv=f/uRes; float W=uRes.x,H=uRes.y,m=min(W,H);
+float d=-sdf(f); float rim=.17*m*(1.+.3*smoothstep(.25,0.,uv.y)); float t=clamp(1.-d/rim,0.,1.);
+vec2 n=vec2(sdf(f+vec2(1.,0.))-sdf(f-vec2(1.,0.)),sdf(f+vec2(0.,1.))-sdf(f-vec2(0.,1.))); n/=max(length(n),1e-4);
+vec2 o=n*t*t*rim*.46, tg=vec2(-n.y,n.x)*t*t*t*.003*m; vec3 col=vec3(0.);
+for(int i=-2;i<=2;i++){ vec2 s=tg*float(i)*.5;
+col.r+=texture2D(uScene,(f-o*1.06+s)/uRes).r; col.g+=texture2D(uScene,(f-o+s)/uRes).g; col.b+=texture2D(uScene,(f-o*.94+s)/uRes).b; }
+col/=5.;
+float a=atan((f.y-H*.5)/H,(f.x-W*.5)/W), T=uT;
+float lr=.5+.5*(.62*sin(2.*a+.55*T)+.38*sin(3.*a-.41*T+1.7));
+float lg=.5+.5*(.62*sin(2.*a-.47*T+2.3)+.38*sin(a-.33*T+4.1));
+float lb=.5+.5*(.62*sin(a+.38*T+4.6)+.38*sin(3.*a+.52*T+.9));
+vec3 L=smoothstep(.32,.9,vec3(lr,lg,lb)); L.g*=1.-.65*L.r;
+float k=clamp(min(min(min(f.x,W-f.x)/(.12*W),f.y/(.19*H)),(H-f.y)/(.09*H)),0.,1.); float mask=pow(1.-k,1.7);
+vec3 light=L+vec3(.16,.15,.34); light=mix(light,vec3(dot(light,vec3(.299,.587,.114))),.12);
+gl_FragColor=vec4(col+light*mask*.34,1.); }`
+}));
+glass.frustumCulled = false; post.add(glass);
+
+/* geometry (CPU mirror of the vertex shader) */
+let W = 0, H = 0, mobile = false, CW = .174, P = .1786;
+function resize() {
+  W = innerWidth; H = innerHeight; mobile = W < 760;
+  const k = mobile ? 1.6 : 1;   // the spec's mobile factor, applied to card width and pitch so cards stay readable on phones
+  CW = .174 * k; P = .1786 * k;
+  view.set(W, H);
+  renderer.setSize(W, H, false);
+  renderer.getDrawingBufferSize(res); rt.setSize(res.x, res.y);
+}
+resize(); addEventListener('resize', resize);
+let grid = 0, gridOn = false;
+const gridRect = id => {
+  const w = (mobile ? .17 : .13) * W, h = w / .68, gap = .012 * W, x0 = (W - 5 * w - 4 * gap) / 2, y0 = (H - 2 * h - 3 * gap) / 2;
+  return [x0 + (id % 5) * (w + gap), y0 + Math.floor(id / 5) * (h + 3 * gap), w, h];
+};
+function cardPt(c, u, v) {
+  const m = mobile ? 1 : 0, X = c.u.uX.value, s = c.u.uS.value;
+  const x = W / 2 + X * W + (u - .5) * CW * W;
+  const top = H * ((m ? .26 : .217) - .03 * smooth(.30, .45, Math.abs((x - W / 2) / W)));
+  const bot = H * ((m ? .60 : .659) - .135 * smooth(.12, .39, Math.abs(X)));
+  const cx = W / 2 + X * W, cy = (top + bot) / 2;
+  let px = cx + (x - cx) * s, py = cy + (top + (bot - top) * v - cy) * s;
+  const [gx, gy, gw, gh] = gridRect(c.id), g = c.u.uGrid.value;
+  return { x: px + (gx + gw / 2 + (u - .5) * gw * s - px) * g, y: py + (gy + gh / 2 + (v - .5) * gh * s - py) * g, h: (bot - top) };
+}
+
+/* sound */
+let audio = null, sfx = false;
+function blip(freq) {
+  if (!sfx) return;
+  audio = audio || new AudioContext();
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = 'square'; o.frequency.value = freq; g.gain.setValueAtTime(.04, audio.currentTime); g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .07);
+  o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + .08);
+}
+
+/* input: motion comes only from the visitor */
+let pos = 0, target = 0, drag = null, mouse = null, centre = -1;
+addEventListener('wheel', e => {
+  e.preventDefault();
+  if (detail.classList.contains('on')) return;
+  target += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * .00042 * (mobile ? 2 : 1);
+}, { passive: false });
+canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, start: target, moved: false }; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => {
+  mouse = { x: e.clientX, y: e.clientY };
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (Math.abs(dx) > 5 || Math.abs(e.clientY - drag.y) > 5) drag.moved = true;
+  if (drag.moved) target = drag.start - dx / W * 1.1;
+});
+canvas.addEventListener('pointerup', e => { if (drag && !drag.moved) { const c = pick(e.clientX, e.clientY); if (c) open(c.id); } drag = null; });
+canvas.addEventListener('pointercancel', () => { drag = null; });
+canvas.addEventListener('pointerleave', () => { mouse = null; });
+function pick(mx, my) {
+  return cards.find(c => {
+    if (!c.vis) return false;
+    const a = cardPt(c, 0, 0), b = cardPt(c, 1, 0), u = (mx - a.x) / (b.x - a.x);
+    return u >= 0 && u <= 1 && my >= cardPt(c, u, 0).y && my <= cardPt(c, u, 1).y;
+  });
+}
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') return close();
+  if (detail.classList.contains('on')) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') target = (Math.round(target / P) + 1) * P;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') target = (Math.round(target / P) - 1) * P;
+  if (e.key === 'Enter' && e.target === canvas && centre >= 0) open(centre);
+});
+
+/* overlay, toast, grid, palette */
+const detail = $('.detail'), cells = $('.shot .cells');
+cells.innerHTML = '<i></i>'.repeat(35);
+function open(id) {
+  $('.shot img').src = url(E[id][0], 1100); $('.shot img').alt = E[id][1];
+  $('.info small').textContent = 'EXPERIMENT ' + String(id + 1).padStart(2, '0');
+  $('.info h2').textContent = E[id][1]; $('.info p').textContent = E[id][2];
+  [...cells.children].forEach(c => { c.style.visibility = 'visible'; setTimeout(() => { c.style.visibility = 'hidden'; }, 300 + Math.random() * 700); });
+  detail.classList.add('on'); blip(440);
+  setTimeout(() => $('.close').focus(), 50);
+}
+function close() { detail.classList.remove('on'); }
+$('.close').addEventListener('click', close);
+const toast = $('.toast'); let toastTimer = 0;
+$$('[data-toast]').forEach(b => b.addEventListener('click', () => { toast.textContent = b.dataset.toast; toast.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), 1800); }));
+$('.n-grid').addEventListener('click', e => { gridOn = !gridOn; e.currentTarget.setAttribute('aria-pressed', gridOn); const now = performance.now(); cards.forEach(c => { c.revAt = now + Math.random() * 120; }); });
+$('.sfx').addEventListener('click', e => { sfx = !sfx; e.currentTarget.setAttribute('aria-pressed', sfx); blip(660); });
+const COLOURS = { BLACK: [.055, .055, .065], RED: [.085, .05, .06], GREEN: [.059, .055, .078], YELLOW: [.08, .075, .05], BLUE: [.05, .06, .09] };
+const palette = $('.palette');
+Object.keys(COLOURS).forEach(name => {
+  const b = document.createElement('button'); b.textContent = name; b.setAttribute('aria-pressed', name === 'GREEN');
+  b.addEventListener('click', () => { baseGoal.set(...COLOURS[name]); $$('.palette button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  palette.appendChild(b);
+});
+const video = $('.cross video');
+if (reduced) { video.removeAttribute('autoplay'); video.pause(); } else video.play().catch(() => { });
+$('.cross').addEventListener('click', () => { target += P * (3 + Math.floor(Math.random() * 4)); blip(220); });
+
+/* loop */
+const title = $('.title'), tick = $('.rule i'), fades = $$('.fade');
+const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+const rnd = n => Array.from({ length: n }, () => CHARS[Math.random() * 36 | 0]).join('');
+let last = 0, t0 = 0, frames = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!t0) t0 = now;
+  const dt = Math.min(.1, (now - (last || now)) / 1000), time = (now - t0) / 1000; last = now; frames++;
+  pos += (target - pos) * (1 - Math.pow(1 - .12, dt * 30));
+  grid += ((gridOn ? 1 : 0) - grid) * (1 - Math.pow(.88, dt * 60));
+  base.lerp(baseGoal, .05);
+  const span = 30 * P, hovered = mouse && !drag ? pick(mouse.x, mouse.y) : null;
+  canvas.style.cursor = hovered ? 'pointer' : 'default';
+  let best = null;
+  const inGrid = {};
+  cards.forEach(c => {
+    c.x = ((c.i * P - .49 * P - pos + span / 2) % span + span) % span - span / 2;
+    if (!inGrid[c.id] || Math.abs(c.x) < Math.abs(inGrid[c.id].x)) inGrid[c.id] = c;
+    if (!best || Math.abs(c.x) < Math.abs(best.x)) best = c;
+  });
+  cards.forEach(c => {
+    const gridCard = inGrid[c.id] === c;
+    const vis = (grid > .5 ? gridCard : Math.abs(c.x) < .62 * (mobile ? 1.3 : 1));
+    if (vis && !c.vis) c.revAt = now + Math.random() * 120;
+    c.vis = vis;
+    c.hover += ((hovered === c ? 1 : 0) - c.hover) * .2;
+    const u = c.u;
+    u.uX.value = c.x; u.uM.value = mobile ? 1 : 0; u.uW.value = CW; u.uHover.value = c.hover; u.uS.value = 1 + .015 * c.hover;
+    u.uGrid.value = gridCard ? grid : 0; u.uAlpha.value = gridCard ? 1 : 1 - grid; u.uGR.value.set(...gridRect(c.id));
+    // intro: staggered by distance from the centre; afterwards 750 ms each time a card comes into view
+    u.uRev.value = reduced ? 1 : time < 2 ? clamp((time - .2 - Math.abs(c.x) * .8) / .9) : vis ? clamp((now - c.revAt) / 750) : 0;
+    c.mesh.visible = (vis || (!gridCard && Math.abs(c.x) < .8)) && u.uAlpha.value > .01;
+    const a = cardPt(c, 0, 0), b = cardPt(c, 1, 0), bl = cardPt(c, 0, 1);
+    u.uSize.value.set(Math.hypot(b.x - a.x, b.y - a.y), bl.y - a.y);
+    const show = c.mesh.visible && a.x < W && b.x > 0;
+    c.label.style.display = show ? '' : 'none';
+    if (show) c.label.style.transform = `translate(${a.x + 2}px,calc(${a.y - .006 * H}px - 100%)) rotate(${Math.atan2(b.y - a.y, b.x - a.x)}rad)`;
+  });
+  if (best.id !== centre) { if (centre >= 0) blip(1400); centre = best.id; tick.style.left = centre / 9 * 100 + '%'; }
+  const speed = Math.abs(target - pos);
+  if (speed > .004) { if (frames % 3 === 0) title.textContent = rnd(2 + (Math.random() * 2 | 0)) + ' ' + rnd(3 + (Math.random() * 2 | 0)); }
+  else if (title.textContent !== E[centre][1]) title.textContent = E[centre][1];
+  video.playbackRate = clamp(1 + speed * 6, 1, 4);
+  fades.forEach(el => { el.style.opacity = 1 - grid; el.style.pointerEvents = grid > .5 ? 'none' : ''; });
+  glass.material.uniforms.uT.value = reduced ? 0 : now / 1000;
+  renderer.setRenderTarget(rt); renderer.render(scene, camera);
+  renderer.setRenderTarget(null); renderer.render(post, camera);
+}
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(frame));
+})();
+</script>
+</body>
+</html>
