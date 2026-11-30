@@ -74,3 +74,7 @@
 .syx-ico{border-color:rgba(255,255,255,.16);color:#FF6FB1;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s,border-color .3s}
 .syx-ico:hover,.syx-ico:focus-visible{transform:translateY(-4px) rotate(-6deg);background:linear-gradient(135deg,#FF8EC2,#C58BFF);border-color:transparent;color:#1A0912}
 @media (prefers-reduced-motion:reduce){.syx-ico{transition:none}}
+/* phones (owner, 2026-11-30): zoomed out; the 4:5 film (synapse-metrics-m2, cut from the desktop one) fills the width and melts into black */
+@media (max-width:760px){
+  .syx-brand .syx-vid{top:9svh;bottom:auto;height:auto;aspect-ratio:4/5;transform:none;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent)}
+}

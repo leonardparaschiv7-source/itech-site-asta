@@ -5,3 +5,5 @@ wrangler.jsonc
 .wrangler
 node_modules
 meshy_output/
+
+_reel-*/

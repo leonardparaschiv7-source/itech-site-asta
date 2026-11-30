@@ -138,6 +138,16 @@ function mount(root, C) {
     });
   });
   const list = root.querySelector('.bld-list');
+  // phones: the pictures are swiped; the one in the middle becomes the chosen type
+  let swipeT = 0;
+  rig.addEventListener('scroll', () => {
+    if (innerWidth > 760) return;
+    clearTimeout(swipeT); swipeT = setTimeout(() => {
+      const mid = rig.scrollLeft + rig.clientWidth / 2;
+      let best = 0; pvs.forEach((p, k) => { if (Math.abs(p.offsetLeft + p.offsetWidth / 2 - mid) < Math.abs(pvs[best].offsetLeft + pvs[best].offsetWidth / 2 - mid)) best = k; });
+      if (best !== shown) show(best, true);
+    }, 90);
+  }, { passive: true });
   list.addEventListener('pointerleave', () => { clearTimeout(hoverT); if (shown !== locked) hoverT = setTimeout(() => show(locked, false), 160); });
 
   // CTAs: preselect the project type in the brief, then scroll there
@@ -166,6 +176,7 @@ function mount(root, C) {
   const onResize = () => placeInd();
   addEventListener('resize', onResize, { passive: true });
   placeInd(); frame();
+  if (innerWidth <= 760 && pvs[shown]) rig.scrollLeft = pvs[shown].offsetLeft - (rig.clientWidth - pvs[shown].offsetWidth) / 2;
   inst = { destroy() { dead = true; cancelAnimationFrame(raf); removeEventListener('resize', onResize); inst = null; } };
 }
 

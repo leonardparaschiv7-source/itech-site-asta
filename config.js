@@ -141,8 +141,8 @@ window.ITECH_CONFIG = {
       metrics: "media/synapse-metrics.mp4?v=5",
       foot: "media/holo.mp4?v=2"   // iTECH hologram; the previous llama film: media/synapse-foot.mp4?v=4 (+ -m and img/synapse-foot*.webp)
     },
-    videosMobile: { metrics: "media/synapse-metrics-m.mp4?v=5", foot: "media/holo-m.mp4?v=2" },   // phones (<= 760px): light encodes; holo-m is cropped closer so the logo stays large
-    postersMobile: { metrics: "img/synapse-metrics-m.webp", foot: "img/holo-m.webp?v=2" },
+    videosMobile: { metrics: "media/synapse-metrics-m2.mp4?v=1", foot: "media/holo-m.mp4?v=2" },   // phones (<= 760px): light encodes; holo-m is cropped closer so the logo stays large
+    postersMobile: { metrics: "img/synapse-metrics-m2.webp?v=1", foot: "img/holo-m.webp?v=2" },
     posters: { metrics: "img/synapse-metrics.webp", foot: "img/holo.webp?v=2" },   // desktop: first frame, shown until the film plays (and on data saver / reduced motion)
 
     metrics: { subtitle: "At a glance", items: [["6", "Website types"], ["7", "Steps from idea to launch"], ["3", "Languages: RO · EN · DE"]] },
@@ -261,7 +261,7 @@ window.ITECH_CONFIG = {
      mini website; any other value falls back to a simple branded preview.   */
   portfolioShowcase: {
     header: { label: "Selected projects", title: "Different brands.\nDifferent worlds.", accent: "Different worlds.", intro: "" },   // intro hidden by the owner; was: "Built around your business.\nDesigned to feel unmistakably yours."
-    viewLabel: "View project",
+    viewLabel: "",   // "View project" button + project window, removed by the owner (put the text back to bring them back)
     closeLabel: "Close project",
     /* layout: "index" = one large screen playing the active project + a typographic list of all projects beside it (current);
        "carousel" = the 3D carousel (settings in portfolio3D). autoAdvance: seconds each project stays on screen once its page has loaded (0 = off). */

@@ -229,3 +229,13 @@
 
 /* phones: the project preview is a flat picture, no 3D */
 @media (max-width:760px){.bld-stage{perspective:none}.bld-rig,.bld-pv{transform-style:flat}}
+/* phones (owner, 2026-11-30): no type chips; the pictures sit side by side and are swiped, the text below follows */
+@media (max-width:760px){
+  .bld-list{display:none}
+  .bld-stage{padding-bottom:20px}
+  .bld-rig{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--g,20px) * -1);padding-inline:var(--g,20px);scroll-padding-inline:var(--g,20px)}
+  .bld-rig::-webkit-scrollbar{display:none}
+  .bld-pv,.bld-pv.is-on,.bld-pv.is-out{position:relative;flex:0 0 86%;scroll-snap-align:center;opacity:.45;transform:none;filter:none;pointer-events:auto;transition:opacity .4s}
+  .bld-pv.is-on{opacity:1}
+  .bld-foot{justify-content:center}
+}

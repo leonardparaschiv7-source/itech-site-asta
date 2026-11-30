@@ -1497,3 +1497,16 @@ select.input option{background:#161319}
 .wlc-say>span{font:italic 400 24px 'Instrument Serif',Georgia,serif;color:#FFD8EC}
 .wlc.writing .wlc-say{opacity:0}
 @media (max-width:760px),(max-aspect-ratio:1/1){.wlc-say{top:12px}.wlc .wlc-v{box-sizing:border-box;padding-top:84px}}   /* no room beside the llama: the words get their own band above it */
+/* phones: no drones around the llama film (owner, 2026-11-30) */
+@media (max-width:760px){.wlc-drones{display:none}}
+/* hero on phones (owner, 2026-11-30): film on top, then on black a small label and the headline, left-aligned, clear of the bottom bar */
+@media (max-width:760px){
+  .hero-synapse .sy-video{height:66svh}
+  .hero-synapse::after{background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 20%,transparent 44%,rgba(0,0,0,.8) 62%,#000 70%)}
+  .hero .sy-logo{display:none}
+  .hero-synapse .hero-grid{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+  .hero-synapse .eyebrow{display:inline-flex;align-self:flex-start;justify-self:start;font-size:10.5px;letter-spacing:.14em}
+  .hero-synapse .hero-copy>*+*{margin-top:16px}
+  .hero-synapse .hero-title{font-size:clamp(40px,12.4vw,52px);line-height:1;letter-spacing:-.035em}
+  .hero-synapse .hero-title .serif{font-size:1.12em}
+}

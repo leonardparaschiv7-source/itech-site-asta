@@ -269,7 +269,7 @@ function w3Info(i) {
   return `<div class="w3-left"><p class="w3-meta"><span class="ph-chip mono">${esc(p.label || T('Concept project'))}</span><span class="mono muted">${esc(p.industry)} · ${esc(p.year)}</span></p>
       <h3 class="w3-name"${ed(k + '.name')}>${esc(p.name)}</h3><p class="w3-type"${ed(k + '.type')}>${esc(p.type)}</p></div>
     <div class="w3-right"><p class="w3-desc"${ed(k + '.description')}>${esc(p.description)}</p><ul class="tags">${(p.services || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-      <button class="link w3-link" data-act="w3-open" data-i="${i}">${esc(C.portfolioShowcase.viewLabel)} ${I.arrow}</button></div>`;
+      ${C.portfolioShowcase.viewLabel ? `<button class="link w3-link" data-act="w3-open" data-i="${i}">${esc(C.portfolioShowcase.viewLabel)} ${I.arrow}</button>` : ''}</div>`;
 }
 /* portfolioShowcase.layout "index": one large screen playing the active project, a typographic index of every project beside it.
    The cards keep the .w3-card / .w3-live markup, so loading, pausing and the stills work exactly as in the 3D carousel. */
@@ -288,7 +288,7 @@ function workIndex(H, P) {
           <div class="wi-bar" aria-hidden="true"><span class="wi-live mono"><i></i>${esc(T('Live'))}</span><span class="wi-url mono" id="wiUrl">${esc(wiHost(P[a]))}</span><span class="wi-count mono" id="w3Count">${pad2(a + 1)} / ${pad2(P.length)}</span></div>
           <div class="wi-view">${P.map((p, i) => `<article class="w3-card wi-card${i === a ? ' is-active' : ''}" data-i="${i}" aria-hidden="${i === a ? 'false' : 'true'}">
             <div class="w3-site" data-act="w3-card" data-i="${i}" role="img" aria-label="${esc(p.name)} homepage preview">${desktopSite(p)}</div></article>`).join('')}
-            <button class="wi-open mono" data-act="w3-open" data-i="${a}" id="wiOpen">${esc(H.viewLabel)} ${I.arrow}</button>
+            ${H.viewLabel ? `<button class="wi-open mono" data-act="w3-open" data-i="${a}" id="wiOpen">${esc(H.viewLabel)} ${I.arrow}</button>` : ''}
           </div>
         </div>
         <p class="wi-cap" id="wiCap">${wiCaption(P[a])}</p>
@@ -312,7 +312,7 @@ R.work = () => {
       <div class="w3-frame${p.scene ? ' w3-scene' : ''}" data-act="w3-card" data-i="${i}">
         ${p.scene ? '' : `<div class="w3-chrome" aria-hidden="true"><i></i><span class="w3-url">${esc(p.slug)}.com</span></div>`}
         <div class="w3-site" role="img" aria-label="${esc(p.name)} homepage preview"${siteAspect(p)}>${desktopSite(p)}</div>
-        <button class="w3-view mono" data-act="w3-open" data-i="${i}" tabindex="-1">${esc(H.viewLabel)} ${I.arrow}</button>
+        ${H.viewLabel ? `<button class="w3-view mono" data-act="w3-open" data-i="${i}" tabindex="-1">${esc(H.viewLabel)} ${I.arrow}</button>` : ''}
       </div>${C.portfolio3D.reflectionEnabled ? '<div class="w3-reflect" aria-hidden="true"></div>' : ''}</article>`).join('')}</div>
     <div class="w3-floor" aria-hidden="true"></div>
   </div>
@@ -398,6 +398,7 @@ function w3Scroll() {
   if (Math.abs(sep - S.w3.sep) > .004) { S.w3.sep = sep; w3Layout(); }
 }
 function openShowcase(i) {
+  if (!C.portfolioShowcase.viewLabel) return;   // project window switched off
   const P = showcaseProjects(), p = P[i]; if (!p) return;
   const H = C.portfolioShowcase;
   showModal(`<div class="modal-card w3m">
