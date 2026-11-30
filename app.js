@@ -812,7 +812,7 @@ function navHTML() {
     <nav aria-label="Primary"><ul class="nav-links" id="navLinks">${items.map(it => `<li><a href="#${esc(it.target)}" data-act="go" data-target="${esc(it.target)}" data-nav="${esc(it.target)}">${esc(it.label)}</a></li>`).join('')}<li class="nav-ind" id="navInd" aria-hidden="true"></li></ul></nav>
     ${langHTML('lang-nav')}
     <button class="btn btn-primary btn-sm nav-cta" data-act="go" data-target="${esc(N.cta.target)}">${esc(N.cta.label)}</button>
-    <a class="btn btn-sm nav-models" href="modele.html">${esc(T('Models'))}</a>
+    <a class="btn btn-sm nav-models" href="modele.html">${esc(T('Services'))}</a>
     ${navSocial()}
     <button class="burger" data-act="menu-open" aria-expanded="false" aria-controls="mmenu" aria-label="${esc(T('Open menu'))}"><span></span></button>
   </div></div></header>
@@ -821,7 +821,7 @@ function navHTML() {
     <button class="mmenu-close" data-act="menu-close">${esc(T('Close'))}</button>
     <nav aria-label="Mobile">${items.map((it, i) => `<a href="#${esc(it.target)}" data-act="go" data-target="${esc(it.target)}">${esc(it.label)}</a>`).join('')}</nav>
     <button class="btn btn-primary" data-act="go" data-target="${esc(N.cta.target)}" style="height:56px">${esc(N.cta.label)} ${I.arrow}</button>
-    <a class="btn nav-models" href="modele.html" style="height:56px;margin-top:10px">${esc(T('Models'))} ${I.arrow}</a>
+    <a class="btn nav-models" href="modele.html" style="height:56px;margin-top:10px">${esc(T('Services'))} ${I.arrow}</a>
   </div>`;
 }
 function footerHTML() {
