@@ -102,10 +102,37 @@ main.md{max-width:none;margin:0;padding:0 20px 64px}   /* full width: the window
 .sv-card h3{margin:0 0 6px;font:600 17px/1.25 'Geist',sans-serif;letter-spacing:-.015em;color:#FAF7F8}
 .sv-card p{margin:0;color:#A5A9B2;font-size:14.5px;line-height:1.5}
 .sv-web #mdList{margin-top:6px}
+/* the owner's own videos: one cinematic row, all the same height (each card grows by its aspect ratio); swiped on phones */
+.sv-reels{display:flex;gap:14px;margin:0 0 18px;padding:0;list-style:none}
+.sv-reel{position:relative;flex:var(--r) 1 0;aspect-ratio:var(--r);border-radius:20px;overflow:hidden;background:#0d0a0f;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 60px -36px rgba(255,111,177,.55)}
+.sv-reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sv-reel::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}
+.sv-reel figcaption{position:absolute;left:16px;bottom:14px;z-index:1;color:#fff;font:600 16px/1.2 'Geist',sans-serif;letter-spacing:-.01em}
+.sv-reel figcaption small{display:block;margin-top:3px;font:500 10.5px 'Geist Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#FFB3D6}
+.sv-snd{position:absolute;right:12px;bottom:12px;z-index:2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,6,12,.55);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .3s,border-color .3s}
+.sv-snd:hover,.sv-snd:focus-visible{border-color:#FF6FB1;background:rgba(255,111,177,.3)}
+.sv-snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sv-snd .on,.sv-snd[aria-pressed="true"] .off{display:none}.sv-snd[aria-pressed="true"] .on{display:block}
+.sv-snd[aria-pressed="true"]{background:linear-gradient(135deg,#FF8EC2,#C58BFF);color:#1A0912;border-color:transparent}
+@media (max-width:700px){
+  .sv-reels{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding:0 20px 4px;align-items:center}
+  .sv-reels::-webkit-scrollbar{display:none}
+  .sv-reel{flex:0 0 auto;height:min(118vw,520px);scroll-snap-align:center}
+}
 @media (min-width:900px){.sv-g3{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:700px){.sv-head{align-items:flex-start}.sv-grid{grid-template-columns:1fr 1fr;gap:10px}.sv-card{padding:16px 15px 18px}.sv-ic{width:40px;height:40px;margin-bottom:14px}.sv-card h3{font-size:15px}.sv-card p{font-size:13px}.sv-web #mdList{padding-right:34px}}
 @media (max-width:380px){.sv-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.sv-card,.sv-ask,.sv-jump a{transition:none}}
+/* service cards (owner, 2026-11-30): pure black inside, a thin glowing pink-violet edge; icons drawn in code with the same gradient */
+.sv-card{border:1.5px solid transparent;border-radius:18px;background:linear-gradient(#000,#000) padding-box,linear-gradient(100deg,#FF6FB1,#C58BFF 55%,#FF8EC2) border-box;box-shadow:0 0 22px -6px rgba(255,111,177,.45)}
+.sv-card:hover{border-color:transparent;box-shadow:0 0 34px -4px rgba(255,111,177,.6)}
+.sv-ic{position:relative;display:grid;place-items:center;width:54px;height:54px;margin-bottom:18px;border-radius:15px;border:1px solid transparent;
+  background:radial-gradient(90% 90% at 30% 20%,rgba(255,142,194,.18),transparent 60%) padding-box,linear-gradient(#0B070D,#0B070D) padding-box,linear-gradient(140deg,rgba(255,142,194,.9),rgba(197,139,255,.35) 60%,rgba(255,142,194,.6)) border-box;
+  box-shadow:0 10px 24px -12px rgba(255,111,177,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+.sv-ic svg{width:26px;height:26px;fill:none;stroke:url(#svG);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(255,111,177,.55))}
+.sv-ic svg .f{fill:url(#svG);stroke:none}
+.sv-card:hover .sv-ic svg{filter:drop-shadow(0 0 8px rgba(255,111,177,.9))}
+@media (max-width:700px){.sv-grid{gap:16px}.sv-ic{width:48px;height:48px}.sv-ic svg{width:23px;height:23px}}
 </style>
 </head><body>
 <header class="md-top"><a class="md-back" href="index.html"><i aria-hidden="true">←</i><span id="mdBack"></span></a><div class="md-right"><div class="md-soc" id="mdSoc"></div><nav class="md-lang" id="mdLang" aria-label="Language"></nav></div></header>
@@ -116,9 +143,10 @@ main.md{max-width:none;margin:0;padding:0 20px 64px}   /* full width: the window
   <div id="svBottom"></div>
   <div class="md-end"><a class="md-start" href="index.html#packages"><span id="mdStart"></span><i aria-hidden="true">→</i></a></div>
 </main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="svG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB3D6"/><stop offset=".5" stop-color="#FF6FB1"/><stop offset="1" stop-color="#C58BFF"/></linearGradient></defs></svg>
 <div class="md-rail" aria-hidden="true"><i id="mdThumb"></i></div>
 <script src="config.js?v=20261206"></script>
-<script src="i18n.js?v=20261208"></script>
+<script src="i18n.js?v=20261210"></script>
 <script>
 (function () {
   const T = window.ITECH_T, I = window.ITECH_I18N, $ = id => document.getElementById(id);
@@ -144,38 +172,64 @@ main.md{max-width:none;margin:0;padding:0 20px 64px}   /* full width: the window
   $('mdIntro').textContent = T('Websites, maintenance, video, photo and AI, from one studio.');
 
   /* the service sections: [icon, title, line]; icons are small line drawings in the site's pink */
+  /* icons drawn in code (24px grid), stroked with the pink-violet gradient #svG */
   const IC = {
-    check: '<path d="M12 3l8 3v6c0 4.5-3.5 7.8-8 9-4.5-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>', backup: '<path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-    update: '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
-    bolt: '<path d="M13 3L5 13h6l-1 8 8-10h-6z"/>', chat: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
-    video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>', camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
-    sliders: '<path d="M5 4v16M12 4v16M19 4v16"/><circle cx="5" cy="9" r="2"/><circle cx="12" cy="15" r="2"/><circle cx="19" cy="8" r="2"/>', star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
-    reel: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/>', cut: '<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 18M8 15.5L20 6"/>',
-    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', wave: '<path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4M21 12h0"/>',
-    calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3"/>', form: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
-    text: '<path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 14l1.5 3.5L22 19l-3.5 1.5L17 24"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>' };
+    check: '<path d="M12 2.8l7.5 2.9v5.6c0 4.6-3.2 8.3-7.5 9.9-4.3-1.6-7.5-5.3-7.5-9.9V5.7z"/><path d="M8.6 12.2l2.4 2.4 4.6-4.9"/>',
+    backup: '<ellipse cx="12" cy="5.8" rx="7.2" ry="2.8"/><path d="M4.8 5.8v12.4c0 1.5 3.2 2.8 7.2 2.8s7.2-1.3 7.2-2.8V5.8"/><path d="M4.8 12c0 1.5 3.2 2.8 7.2 2.8s7.2-1.3 7.2-2.8"/>',
+    update: '<path d="M19.5 9A8 8 0 0 0 5.2 7.2"/><path d="M4.5 3.8v3.9h3.9"/><path d="M4.5 15a8 8 0 0 0 14.3 1.8"/><path d="M19.5 20.2v-3.9h-3.9"/>',
+    edit: '<path d="M14.6 4.9l4.5 4.5L8.6 19.9H4.1v-4.5z"/><path d="M12.4 7.1l4.5 4.5"/>',
+    bolt: '<path d="M13.4 2.6L5.2 13.3h6.1l-.9 8.1 8.3-10.8h-6.1z"/>',
+    chat: '<path d="M4 5.6c0-1 .8-1.8 1.8-1.8h12.4c1 0 1.8.8 1.8 1.8v8.6c0 1-.8 1.8-1.8 1.8H10l-4.6 3.8V16H5.8c-1 0-1.8-.8-1.8-1.8z"/>',
+    chatdots: '<path d="M4 5.6c0-1 .8-1.8 1.8-1.8h12.4c1 0 1.8.8 1.8 1.8v8.6c0 1-.8 1.8-1.8 1.8H10l-4.6 3.8V16H5.8c-1 0-1.8-.8-1.8-1.8z"/><circle class="f" cx="8.4" cy="10" r="1.1"/><circle class="f" cx="12" cy="10" r="1.1"/><circle class="f" cx="15.6" cy="10" r="1.1"/>',
+    video: '<rect x="2.8" y="6" width="12.6" height="12" rx="2.4"/><path d="M15.4 10.4l5.4-3.2v9.6l-5.4-3.2z"/>',
+    camera: '<path d="M3.4 8.6c0-1 .8-1.8 1.8-1.8h2.4l1.7-2.6h5.4l1.7 2.6h2.4c1 0 1.8.8 1.8 1.8v9.4c0 1-.8 1.8-1.8 1.8H5.2c-1 0-1.8-.8-1.8-1.8z"/><circle cx="12" cy="13" r="3.6"/>',
+    sliders: '<path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/>',
+    star: '<path d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.1 6-.8z"/>',
+    reel: '<rect x="6.6" y="2.6" width="10.8" height="18.8" rx="2.6"/><path d="M10.6 9.4v5.2l4.1-2.6z"/><path d="M10.6 18.4h2.8"/>',
+    cut: '<circle cx="6.5" cy="6.8" r="2.8"/><circle cx="6.5" cy="17.2" r="2.8"/><path d="M8.8 8.6L20 17.6M8.8 15.4L20 6.4"/>',
+    mic: '<rect x="9" y="2.8" width="6" height="11.4" rx="3"/><path d="M5.6 11.2a6.4 6.4 0 0 0 12.8 0M12 17.6v3.4M9 21h6"/>',
+    wave: '<path d="M3.5 12v0M6.8 9v6M10.1 5.5v13M13.4 8v8M16.7 4v16M20 10v4"/>',
+    calendar: '<rect x="3.6" y="5" width="16.8" height="15.4" rx="2.4"/><path d="M3.6 9.8h16.8M8 3v4M16 3v4"/><path d="M8 13.4h.01M12 13.4h.01M16 13.4h.01M8 16.8h.01M12 16.8h.01"/>',
+    form: '<rect x="4.4" y="3" width="15.2" height="18" rx="2.4"/><path d="M8.2 8h7.6M8.2 12h7.6M8.2 16h4.6"/>',
+    text: '<path d="M14 3H7a2.4 2.4 0 0 0-2.4 2.4v13.2A2.4 2.4 0 0 0 7 21h10a2.4 2.4 0 0 0 2.4-2.4V8.4z"/><path d="M14 3v5.4h5.4"/><path d="M11.6 11.2l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/>',
+    globe: '<circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6M12 3.2c2.4 2.4 3.6 5.4 3.6 8.8s-1.2 6.4-3.6 8.8c-2.4-2.4-3.6-5.4-3.6-8.8s1.2-6.4 3.6-8.8z"/>' };
   const SECTIONS = [
     { id: 'mentenanta', k: 'Maintenance', h: ['Your website,', 'always in shape.'], intro: 'A monthly plan that keeps your site fast, safe and up to date, so you can focus on your business.', ask: 'Ask for maintenance', where: 'svTop',
       items: [['check', 'Regular checks', 'We check that pages, links and forms work.'], ['backup', 'Backups', 'Regular copies of your site, where the hosting allows it.'], ['update', 'Updates and security', 'Minor updates and security fixes, applied on time.'],
         ['edit', 'Small changes', 'New texts, photos or prices, without waiting.'], ['bolt', 'Speed', 'We keep the pages light so they load fast.'], ['chat', 'Basic support', 'A quick answer on WhatsApp or by email.']] },
-    { id: 'video-foto', k: 'Video & photo', h: ['Content that', 'gets noticed.'], intro: 'Video and photo made for your brand and your social media, from the idea to the final edit.', ask: 'Ask for a video quote', where: 'svTop',
+    { id: 'video-foto', k: 'Video & photo', reels: [['bmw', 'BMW', 'Brand film', .5625], ['laptop', 'Laptop', 'Product video', .5625], ['mercedes', 'Mercedes', 'Brand film', .5625], ['porsche', 'Porsche', 'Ad spot', 1.579]], h: ['Content that', 'gets noticed.'], intro: 'Video and photo made for your brand and your social media, from the idea to the final edit.', ask: 'Ask for a video quote', where: 'svTop',
       items: [['video', 'Video production', 'Short videos for your website, ads and launches.'], ['camera', 'Photography', 'Product, team and location photos.'], ['sliders', 'Photo and video editing', 'Colour, retouching and clean cuts.'],
         ['star', 'Brand videos', "A video built around your brand's story and style."], ['reel', 'Social media reels', 'Vertical reels for Instagram, TikTok and Facebook.'], ['cut', 'Video editing', 'We turn your raw footage into a finished video.'],
         ['mic', 'Voice-over and sound', 'Narration, music and sound, mixed to sound professional.']] },
     { id: 'site-uri', k: 'Websites', h: ['Website', 'models.'], intro: matchMedia('(pointer: coarse)').matches ? 'Live sites. Tap a window to explore it.' : 'Live sites. Move the mouse over a window to browse it.', ask: 'Ask for a website' },
     { id: 'ai', k: 'AI integration', h: ['AI that works', 'for you.'], intro: 'Simple AI tools added to your website, to answer clients and save you time.', ask: 'Ask about AI', where: 'svBottom',
-      items: [['chat', 'AI chatbot', "Answers your clients' questions on the site, day and night."], ['wave', 'Voice bot', 'A voice assistant that talks to clients and takes requests.'], ['calendar', 'Automatic bookings', 'Clients pick a time; confirmations and reminders go out by themselves.'],
+      items: [['chatdots', 'AI chatbot', "Answers your clients' questions on the site, day and night."], ['wave', 'Voice bot', 'A voice assistant that talks to clients and takes requests.'], ['calendar', 'Automatic bookings', 'Clients pick a time; confirmations and reminders go out by themselves.'],
         ['form', 'Smart enquiry forms', 'Every request reaches you summed up, by email or on WhatsApp.'], ['text', 'AI texts and SEO', 'Product descriptions and page texts written faster, ready for Google.'], ['globe', 'Automatic translation', 'Your website in more languages, without starting over.']] }];
   const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ask = S => `https://wa.me/${wa}?text=${encodeURIComponent(T('Hi! I would like a quote for:') + ' ' + T(S.k))}`;
   const head = (S, n) => `<div><p class="sv-k">${String(n + 1).padStart(2, '0')} · ${esc(T(S.k))}</p><h2>${esc(T(S.h[0]))} <em>${esc(T(S.h[1]))}</em></h2><p class="sv-intro">${esc(T(S.intro))}</p></div>`
     + (wa ? `<a class="sv-ask" href="${ask(S)}" target="_blank" rel="noopener">${esc(T(S.ask))}<i aria-hidden="true">→</i></a>` : '');
+  /* the videos: they load and play (muted) only while on screen; one sound button at a time, restarting that video with sound */
+  const playIn = v => { if (!v.getAttribute('src')) v.src = v.dataset.src; if (!still) v.play().catch(() => { }); };
+  const setupReels = () => document.querySelectorAll('.sv-reel').forEach(li => {
+    const v = li.querySelector('video'), b = li.querySelector('.sv-snd');
+    new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting) playIn(v); else { v.pause(); if (!v.muted) b.click(); } }, { threshold: .35 }).observe(li);
+    b.onclick = () => {
+      const on = v.muted;
+      document.querySelectorAll('.sv-snd[aria-pressed="true"]').forEach(x => { if (x !== b) x.click(); });
+      v.muted = !on; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', T(on ? 'Turn sound off' : 'Turn sound on'));
+      if (on) { v.currentTime = 0; playIn(v); }
+    };
+  });
   $('svJump').innerHTML = SECTIONS.map(S => `<a href="#${S.id}">${esc(T(S.k))}</a>`).join('');
   SECTIONS.forEach((S, n) => {
     if (!S.items) { $('svWebHead').innerHTML = head(S, n); return; }
     $(S.where).insertAdjacentHTML('beforeend', `<section class="sv" id="${S.id}" aria-labelledby="${S.id}-t"><div class="sv-head">${head(S, n).replace('<h2>', `<h2 id="${S.id}-t">`)}</div>
+      ${S.reels ? `<ul class="sv-reels" aria-label="${esc(T('Recent work'))}">${S.reels.map(([f, name, kind, r]) => `<li class="sv-reel" style="--r:${r}"><video muted loop playsinline preload="none" poster="img/work-${f}.webp" data-src="media/work/${f}.mp4" aria-label="${esc(name)}"></video>
+        <figcaption>${esc(name)}<small>${esc(T(kind))}</small></figcaption><button type="button" class="sv-snd" aria-pressed="false" aria-label="${esc(T('Turn sound on'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></li>`).join('')}</ul>` : ''}
       <ul class="sv-grid${S.items.length === 6 ? ' sv-g3' : ''}">${S.items.map(([ic, t, d]) => `<li class="sv-card"><span class="sv-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${IC[ic]}</svg></span><h3>${esc(T(t))}</h3><p>${esc(T(d))}</p></li>`).join('')}</ul></section>`);
   });
+  setupReels();
   $('mdList').innerHTML = MODELS.map(m => `<article class="md-item">
     <div class="md-frame"><div class="md-win"><div class="md-bar" aria-hidden="true"><i></i><i></i><i></i><span>${m.name}</span></div>
       <div class="md-screen"><iframe data-src="${m.url}" title="${m.name}"></iframe></div><button type="button" class="md-tap" aria-pressed="false"><span>${T('Tap to explore')}</span></button></div></div></article>`).join('');
