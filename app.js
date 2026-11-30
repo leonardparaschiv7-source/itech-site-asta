@@ -541,7 +541,7 @@ function addonPrice(a, cur) {
 const FLEET = [['orb', 420, 312], ['orb', 420, 312]];   // cut-out photo: img/drone-orb.webp
 const drones = () => `<div class="wlc-drones" aria-hidden="true">${FLEET.map(([k, w, h], i) => `<span class="drone d${i + 1} ${k}"><i class="beam"></i><img src="img/drone-${k}.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"><i class="eye"></i></span>`).join('')}<i class="scanline"></i></div>`;
 R.welcome = () => { const W = C.welcomeConfig;
-  return `<section class="wlc" id="welcome" aria-label="iTECH"><video class="wlc-v" muted loop playsinline preload="none" poster="${esc(W.poster)}" data-src="${esc(W.src)}" aria-hidden="true"></video>
+  return `<section class="wlc" id="welcome" aria-label="iTECH"><video class="wlc-v" muted loop playsinline preload="none" poster="${esc(W.poster)}" data-src="${esc(small() && W.srcMobile || W.src)}" aria-hidden="true"></video>
     <button class="wlc-snd" type="button" data-act="wlc-sound" aria-pressed="false">${esc(T('Turn sound on'))}</button>
     ${W.drones === false ? '' : drones()}
     ${W.write ? `<p class="wlc-say"><b class="logo">${logoHTML()}</b><span>${esc(W.write.slice(1).join(' '))}</span></p>` : ''}</section>`;
@@ -1603,7 +1603,7 @@ function setLite(on, reason) {
 let holdT = 0;
 function holdLoops() {   // freeze endless decorative CSS animations (entrances and hover effects still play)
   // kept alive in light mode: the first screen (hero + the scene below it) and the blinking logo line
-  const keep = t => t && t.closest && t.closest('#home,#experience,.logo-mark,.syx-still,.wlc-drones');
+  const keep = t => t && t.closest && t.closest('#home,#experience,.logo-mark,.syx-still,.wlc-drones,.loader');
   const hold = () => { if (!PERF.lite || !document.getAnimations) return; document.getAnimations().forEach(a => { try { if (a.playState === 'running' && a.effect && a.effect.getTiming().iterations === Infinity && !keep(a.effect.target)) a.pause(); } catch (e) { } }); };
   hold(); clearInterval(holdT); holdT = setInterval(hold, 1200);
 }
@@ -1636,15 +1636,42 @@ function showIntro(L) {
   const S = C.synapseConfig, small = matchMedia('(max-width:760px)').matches, saver = (navigator.connection || {}).saveData;
   const src = (small ? S.videosMobile : S.videos).foot, poster = (small ? S.postersMobile : S.posters).foot;
   const l = document.createElement('div'); l.className = 'loader'; l.setAttribute('aria-hidden', 'true');
-  l.innerHTML = `<video muted autoplay loop playsinline poster="${esc(poster)}"${saver ? '' : ` src="${esc(src)}"`}></video><div class="loader-bar"><i></i></div><p class="loader-code"></p>`;
+  const coded = L.style === 'code';
+  const steps = coded ? ['import(design)', 'compile(styles)', 'build(interface)', 'optimize(speed)', 'launch()'] : ['import design', 'build interface', 'render hologram', 'launch()'];
+  // only code (like the owner's reference picture): blocks of HTML / CSS float at different depths and are typed in step with the progress
+  const BLOCKS = [
+    { cls: 'b1', lines: ['<!doctype html>', '<html lang="ro">', '<head>', '  <title>Your brand</title>', '</head>', '<body>', '  <header class="nav">', '  <main class="hero">', '</body>', '</html>'] },
+    { cls: 'b2', lines: ['<div class="header">', '  <nav>', '    <a href="#work">Work</a>', '  </nav>', '</div>', '', '.header {', '  color: #ff6fb1;', '}'] },
+    { cls: 'b3', lines: ['.hero {', '  min-height: 100svh;', '  display: grid;', '}', '', '.button {', '  background: var(--grad);', '  border-radius: 999px;', '}'] },
+    { cls: 'b4', lines: ['const site = createSite({', '  responsive: true,', '  seo: true', '});', 'site.launch();'] }];
+  const HL = /("[^"]*")|(<\/?[a-z!]+)|(\b[a-z-]+(?==))|(^\s*\.[a-z-]+)|(^\s+[a-z-]+(?=:))|(#[0-9a-f]{3,6}\b|var\(--[a-z]+\)|\b(?:true|const)\b)/g;
+  const hl = line => {   // one pass of light syntax colours: quoted text, tags, attributes, CSS selectors, properties, values
+    let out = '', i = 0, m; HL.lastIndex = 0;
+    while ((m = HL.exec(line))) { out += esc(line.slice(i, m.index)) + `<i class="${m[1] ? 'q' : m[2] || m[4] ? 't' : m[3] || m[5] ? 'a' : 'v'}">${esc(m[0])}</i>`; i = HL.lastIndex; }
+    return out + esc(line.slice(i));
+  };
+  if (coded) {
+    l.className = 'loader ld-code';
+    l.innerHTML = `${BLOCKS.map(B => `<pre class="ld-b ${B.cls}">${B.lines.map(x => `<span class="ld-l" data-n="${x.length}"><span class="ld-t">${hl(x)}</span></span>`).join('')}</pre>`).join('')}
+      <div class="ld-mid"><div class="loader-bar"><i></i></div><p class="loader-code"></p></div>`;
+  }
+  const type = pct => {   // every block writes its lines at the same pace; the caret sits where the last one is writing
+    l.querySelectorAll('.ld-b').forEach(b => {
+      const ls = [...b.children], total = ls.reduce((n, x) => n + +x.dataset.n, 0);
+      let left = Math.round(total * pct / 100), cur = -1;
+      ls.forEach((ln, i) => { const n = +ln.dataset.n, c = Math.max(0, Math.min(n, left)), on = left > 0 || pct >= 100; left -= n; if (on) cur = i; ln.style.setProperty('--c', c); ln.classList.toggle('on', on); });
+      ls.forEach((ln, i) => ln.classList.toggle('run', i === cur && pct < 100));
+    });
+  };
+  if (!coded) l.innerHTML = `<video muted autoplay loop playsinline poster="${esc(poster)}"${saver ? '' : ` src="${esc(src)}"`}></video><div class="loader-bar"><i></i></div><p class="loader-code"></p>`;
   document.body.appendChild(l);
-  const bar = l.querySelector('i'), code = l.querySelector('p'), steps = ['import design', 'build interface', 'render hologram', 'launch()'], t0 = performance.now();
+  const bar = l.querySelector('.loader-bar i'), code = l.querySelector('.loader-code'), t0 = performance.now();
   let loaded = document.readyState === 'complete', done = false, pct = 0;
   const onLoad = () => { loaded = true; };
   addEventListener('load', onLoad, { once: true });
   const close = () => {
     if (done) return; done = true; clearInterval(timer);
-    bar.style.transform = 'scaleX(1)'; code.textContent = '> iTECH.ready()  100%';
+    bar.style.transform = 'scaleX(1)'; l.style.setProperty('--p', 1); code.textContent = coded ? '> website ready  100%' : '> iTECH.ready()  100%'; if (coded) type(100);
     removeEventListener('keydown', close); removeEventListener('load', onLoad);
     l.classList.add('done'); setTimeout(() => l.remove(), 700);
   };
@@ -1652,8 +1679,9 @@ function showIntro(L) {
     const t = performance.now() - t0;
     if (t >= L.maxMs || (loaded && t >= L.minMs)) return close();
     pct = Math.max(pct, Math.min(99, Math.round(t / L.minMs * 90)));
-    bar.style.transform = `scaleX(${pct / 100})`;
-    code.textContent = `> iTECH.${steps[Math.min(steps.length - 1, pct / 25 | 0)]}  ${pct}%`;
+    bar.style.transform = `scaleX(${pct / 100})`; l.style.setProperty('--p', pct / 100);
+    code.textContent = coded ? `> building your website...  ${pct}%` : `> iTECH.${steps[Math.min(steps.length - 1, pct * steps.length / 100 | 0)]}  ${pct}%`;
+    if (coded) type(pct);
   };
   const timer = setInterval(tick, 60); tick();
   l.addEventListener('click', close); addEventListener('keydown', close);

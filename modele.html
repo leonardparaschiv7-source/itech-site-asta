@@ -89,7 +89,6 @@ main.md{max-width:none;margin:0;padding:0 20px 64px}   /* full width: the window
   <div class="md-end"><a class="md-start" href="index.html#packages"><span id="mdStart"></span><i aria-hidden="true">→</i></a></div>
 </main>
 <div class="md-rail" aria-hidden="true"><i id="mdThumb"></i></div>
-<script src="intro.js?v=1"></script>
 <script src="config.js?v=20261135"></script>
 <script src="i18n.js?v=20261198"></script>
 <script>
@@ -119,11 +118,6 @@ main.md{max-width:none;margin:0;padding:0 20px 64px}   /* full width: the window
     <div class="md-frame"><div class="md-win"><div class="md-bar" aria-hidden="true"><i></i><i></i><i></i><span>${m.name}</span></div>
       <div class="md-screen"><iframe data-src="${m.url}" title="${m.name}"></iframe></div><button type="button" class="md-tap" aria-pressed="false"><span>${T('Tap to explore')}</span></button></div></div></article>`).join('');
 
-  /* the windows start loading only after the intro, so they do not make its film stutter */
-  let waiting = [];
-  const afterIntro = fn => (waiting ? waiting.push(fn) : fn());
-  filmIntro({ key: 'itechModelsIntro', name: 'llama-hack', steps: ['bypass firewall', 'decrypt design', 'unlock models', 'open()'], ready: 'access.granted',
-    done: () => { const w = waiting; waiting = null; w.forEach(f => f()); } });
 
   /* marker on the right (phones): how far down the page we are; the thumb is 28% of the rail, so it travels 257% of itself */
   const thumb = $('mdThumb');
@@ -144,7 +138,7 @@ main.md{max-width:none;margin:0;padding:0 20px 64px}   /* full width: the window
     new IntersectionObserver(es => {
       seen = es[es.length - 1].isIntersecting;
       if (!seen) explore(false);   // scrolled away: the page gets the finger back
-      if (seen) afterIntro(() => { if (!frame.getAttribute('src')) frame.src = frame.dataset.src; });   // loads only when its window is on screen
+      if (seen && !frame.getAttribute('src')) frame.src = frame.dataset.src;   // loads only when its window is on screen
     }, { threshold: .2 }).observe(screen);
     /* always start at the top (the browser would otherwise restore an old position) */
     frame.addEventListener('load', () => { const w = frame.contentWindow; w.history.scrollRestoration = 'manual'; w.scrollTo({ top: 0, behavior: 'instant' }); y = 0; wait = 1500; });

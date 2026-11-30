@@ -74,7 +74,7 @@ window.ITECH_CONFIG = {
   /* cart page (cos.html): payLinks = online payment link per package id, e.g. { start: "https://…" }. Empty until a provider is chosen: the order then goes to WhatsApp. */
   cartConfig: { payLinks: { start: "", grow: "", premium: "" } },
 
-  welcomeConfig: { src: "media/llama-pitch-25.mp4?v=2", poster: "img/llama-pitch.webp?v=1", write: ["iTECH", "We build", "your website."] },   // write: what the drones laser-print beside the llama (English in every language, as the owner asked)   // previous film: media/llama-welcome.mp4?v=2
+  welcomeConfig: { src: "media/llama-pitch-25.mp4?v=2", srcMobile: "media/llama-pitch-m.mp4?v=1",   /* phones: only the first part (0-10 s) of the same film, as the owner asked */ poster: "img/llama-pitch.webp?v=1", write: ["iTECH", "We build", "your website."] },   // write: what the drones laser-print beside the llama (English in every language, as the owner asked)   // previous film: media/llama-welcome.mp4?v=2
 
   sections: {
     order: ["hero", "work", "synapse", "builder", "experience", "trust", "services", "why", "websiteTypes", "packages", "welcome", "addons",
@@ -112,7 +112,7 @@ window.ITECH_CONFIG = {
     link: "#brief",
     dismissible: true
   },
-  loaderConfig: { enabled: true, minMs: 1800, maxMs: 3200 },   // intro with the hologram, once per visit: stays at least minMs, at most maxMs
+  loaderConfig: { enabled: true, style: "code", minMs: 2200, maxMs: 3600 },   // intro once per visit, at least minMs, at most maxMs. style: "code" = the 3D wordmark built by a laser over scrolling code; "holo" = the hologram film
   mobileStickyCta: { enabled: true, label: "Start a project" },
 
   /* ── NAVIGATION ────────────────────────────────────────────────────────── */
