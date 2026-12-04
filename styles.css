@@ -1607,7 +1607,7 @@ select.input option{background:#161319}
 /* contact circles under the stockings (synapseConfig.foot.contacts: "welcome", owner 2026-12-03) */
 .wlc-ct{position:absolute;left:0;right:0;bottom:clamp(12px,3%,36px);z-index:1;display:flex;justify-content:center;line-height:normal}
 .wlc-ct .syx-r{opacity:1;transform:none}
-@media (max-width:760px){.wlc.wlc-img{aspect-ratio:auto;max-height:none;container-type:normal}.wlc-img img{position:static;height:auto}.wlc-ct{position:static;padding:4px 16px 36px}}
+@media (max-width:760px){.wlc.wlc-img{aspect-ratio:auto;max-height:none;container-type:normal}.wlc-img img{position:static;height:auto}.wlc-ct{position:static;padding:4px 16px 36px}.wlc-ct .syx-ct{gap:10px;flex-wrap:nowrap}.wlc-ct .syx-ct .syx-ico,.wlc-ct .syx-ct .syx-ico:hover,.wlc-ct .syx-ct .syx-ico:focus-visible{width:min(56px,calc((100vw - 72px) / 5))}}   /* phones: all 5 contact circles on one row */
 .price.is-xmas .price-tag{color:#E8D3A2}   /* Christmas price label on the package cards */
 /* Christmas stockings with offers (welcomeConfig.stockings, owner 2026-12-03): a 16:9 stage so the % hotspots stay on the stockings */
 .wlc.wlc-sock{height:auto;container-type:normal;line-height:normal;background:#000;padding:0}

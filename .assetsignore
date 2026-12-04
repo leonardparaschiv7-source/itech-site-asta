@@ -7,3 +7,7 @@ node_modules
 meshy_output/
 
 _reel-*/
+
+# hand-off videos and image originals: kept in git, not served (Porsche HD > 25 MiB asset limit)
+_final-hd-sunet/
+_img-orig-*/
