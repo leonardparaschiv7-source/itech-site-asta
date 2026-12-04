@@ -36,15 +36,15 @@ window.ITECH_CONFIG = {
   /* ── THEME TOKENS (applied as CSS variables) ───────────────────────────── */
   themeConfig: {
     backgroundPrimary: "#000000",   // pure black: the hero, the llama film, the plans and the reviews are #000, so the page must be the same black (a #09080B page showed a hard grey edge between them)
-    backgroundSecondary: "#111015",
-    cardBackground: "#161319",
+    backgroundSecondary: "#071D16",   /* Midnight Emerald palette (owner, 2026-12-03): #071D16 #0E3B2E #174D38 #2E7D5B #5EBE97 #D6F7E8; pink version in _backup-palette-pink-2026-12-03/ */
+    cardBackground: "#0E3B2E",
     textPrimary: "#FAF7F8",
     textSecondary: "#A5A9B2",
-    accentPrimary: "#FF6FB1",
-    accentSecondary: "#C58BFF",
-    accentHighlight: "#FFB3D6",
+    accentPrimary: "#5EBE97",
+    accentSecondary: "#2E7D5B",
+    accentHighlight: "#D6F7E8",
     borderColor: "rgba(250,247,248,0.09)",
-    gradientPrimary: "linear-gradient(100deg, #FF6FB1 0%, #C58BFF 100%)",
+    gradientPrimary: "linear-gradient(100deg, #5EBE97 0%, #D6F7E8 100%)",
     fontHeading: "'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif",
     fontBody: "'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif",
     fontAccent: "'Instrument Serif', Georgia, 'Times New Roman', serif",
@@ -72,16 +72,30 @@ window.ITECH_CONFIG = {
 
   /* ── SECTIONS: order + on/off ──────────────────────────────────────────── */
   /* cart page (cos.html): payLinks = online payment link per package id, e.g. { start: "https://…" }. Empty until a provider is chosen: the order then goes to WhatsApp. */
-  cartConfig: { payLinks: { start: "", grow: "", premium: "" } },
+  cartConfig: { payLinks: { start: "", grow: "", premium: "" },
+    xmasDiscount: { enabled: true, percent: 25 },   // owner, 2026-12-03: Christmas -25% off the regular (old) price, shown only in the cart; enabled: false ends it
+    vatPercent: 0 },   // owner, 2026-12-03: no VAT in the cart total for now; 21 (Romanian standard VAT) adds it on top again
 
-  welcomeConfig: { src: "media/llama-pitch-25.mp4?v=2", srcMobile: "media/llama-pitch-m.mp4?v=1",   /* phones: only the first part (0-10 s) of the same film, as the owner asked */ poster: "img/llama-pitch.webp?v=1", write: ["iTECH", "We build", "your website."] },   // write: what the drones laser-print beside the llama (English in every language, as the owner asked)   // previous film: media/llama-welcome.mp4?v=2
+  welcomeConfig: {
+    /* Christmas stockings with offers (owner, 2026-12-03): shown in this slot while the Christmas theme is on (seasonalHero.enabled + theme);
+       the film plays once when the section comes into view, then the 3 stockings open an offer card. spots: left, top, width, height in % of the film */
+    stockings: { webm: "img/craciun/ciorapi-1080.webm", mp4: "img/craciun/ciorapi-1080.mp4", mp4Small: "img/craciun/ciorapi-720.mp4",
+      poster: "img/craciun/ciorapi-start.webp", final: "img/craciun/ciorapi-final.webp",
+      title: "Three Christmas gifts.", hint: "Pick a stocking to open your offer.", cta: "Get the offer", target: "build",
+      spots: [[20, 20, 17.5, 48], [42.5, 20, 17.5, 48], [64, 20, 17.5, 48]],
+      offers: [
+        { title: "25% off websites", text: "25% off any new website ordered by December 31." },
+        { title: "Free domain", text: "We register your domain for free with any new website." },
+        { title: "Free consultation", text: "A free call about your website or online store." }
+      ] },
+    image: "img/craciun/ciorapi.webp", imageMobile: "img/craciun/ciorapi-m.webp" /* owner, 2026-12-03: the Christmas stockings picture replaces the drones; remove these two to bring the drones back */, film: false /* owner, 2026-12-03: the llama film is off for now, the drones print a Christmas tree in its place; true brings it back */, src: "media/llama-pitch-25.mp4?v=2", srcMobile: "media/llama-pitch-m.mp4?v=1",   /* phones: only the first part (0-10 s) of the same film, as the owner asked */ poster: "img/llama-pitch.webp?v=1", write: ["iTECH", "We build", "your website."] },   // write: what the drones laser-print beside the llama (English in every language, as the owner asked)   // previous film: media/llama-welcome.mp4?v=2
 
   sections: {
     order: ["hero", "work", "synapse", "builder", "experience", "trust", "services", "why", "websiteTypes", "packages", "welcome", "addons",
             "estimator", "process", "comparison", "about", "testimonials", "synapseFoot", "faq",
             "projectBrief", "contact", "finalCTA"],
     hero: { enabled: true },
-    synapse: { enabled: true },       // the story after the hero (synapse.js): cinematic text, numbers, method, three steps; copy in synapseConfig
+    synapse: { enabled: false },      // hidden by the owner (2026-12-03): its contact icons moved to the footer (synapseConfig.foot.contacts)   // the story after the hero (synapse.js): cinematic text, numbers, method, three steps; copy in synapseConfig
     synapseFoot: { enabled: true },   // film footer at the end (synapse.js)
     experience: { enabled: false },   // removed: its video now plays in the hero   // Digital Experience scene (experience.js); settings in digitalExperienceConfig
     trust: { enabled: false },
@@ -133,7 +147,7 @@ window.ITECH_CONFIG = {
      The numbers are facts about the site: 6 website types (builder), 7 process steps, 3 languages. */
   synapseConfig: {
     /* the big iTECH logo + contact icons (from finalContact) shown over the first film; set enabled:false to bring back the "At a glance" numbers below */
-    brandBlock: { enabled: true },   // film behind the logo = videos.metrics. For the still picture instead add: image: "img/llama-peak.webp?v=2", imageMobile: "img/llama-peak-m.webp?v=2"
+    brandBlock: { enabled: true, black: true, logo: false },   // black: true = plain black background, no film; logo: false = no big "iTECH" title, only the contact icons (owner, 2026-12-03)   // film behind the logo = videos.metrics. For the still picture instead add: image: "img/llama-peak.webp?v=2", imageMobile: "img/llama-peak-m.webp?v=2"
     videos: {
       /* re-encoded 1080p copies (crf 20, SSIM 0.993-0.996 against the originals) with a keyframe every 2 s (the originals were 12-14 MB each and lagged in Chrome); originals:
          metrics https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_095810_ecea3dd2-fc5e-4e41-8696-4219290b6589.mp4
@@ -146,8 +160,20 @@ window.ITECH_CONFIG = {
     posters: { metrics: "img/synapse-metrics.webp", foot: "img/holo.webp?v=2" },   // desktop: first frame, shown until the film plays (and on data saver / reduced motion)
 
     metrics: { subtitle: "At a glance", items: [["6", "Website types"], ["7", "Steps from idea to launch"], ["3", "Languages: RO · EN · DE"]] },
-    foot: { text: "" /* hidden by the owner; was: "Websites built to sell: custom-made, fast and ready for every screen." */, copy: "© 2026 iTECH Digital Studio. All rights reserved." }
+    foot: { contacts: "welcome" /* owner, 2026-12-03: the contact icons sit under the Christmas stockings (welcome picture); true puts them back in the footer, false brings the hologram film back */, text: "" /* hidden by the owner; was: "Websites built to sell: custom-made, fast and ready for every screen." */, copy: "© 2026 iTECH Digital Studio. All rights reserved." }
   },
+
+  /* ── SEASONAL HERO ─────────────────────────────────────────────────────────
+     enabled: false = the site looks exactly as without it. theme picks an entry of `themes`.
+     Desktop: the film fills the hero (webm first, mp4 fallback, mp4Small on screens <= 1280px or slow connections).
+     Phones (<= 760px): the still `phone` picture, no video. perf-lite / reduced motion / data saver: poster only, no snow.
+     palette: CSS variables set on the whole page while the theme is on (accent = primary button + glow). */
+  seasonalHero: { enabled: true, theme: "craciun",
+    themes: {
+      craciun: { webm: "img/craciun/hero-craciun-1080.webm", mp4: "img/craciun/hero-craciun-1080.mp4", mp4Small: "img/craciun/hero-craciun-720.mp4",
+        poster: "img/craciun/hero-craciun-poster.webp", phone: "img/craciun/hero-craciun-mobil.webp", snow: 42,
+        palette: { "--bg2": "#071D16", "--card": "#0E3B2E", "--a1": "#E8D3A2", "--a2": "#5EBE97", "--a3": "#D6F7E8", "--grad": "linear-gradient(100deg, #E8D3A2 0%, #5EBE97 100%)" } }
+    } },
 
   /* ── HERO ──────────────────────────────────────────────────────────────── */
   hero: {
@@ -157,7 +183,7 @@ window.ITECH_CONFIG = {
     look: "synapse",                  // "synapse" = full-screen film you scrub with the mouse + scrambling headline + watermark (current); "strata" / "aura" / "" = the other layouts
     // films re-encoded with a keyframe on every frame (mouse scrubbing seeks without decoding the whole clip); srcMobile is used on screens <= 760px.
     // original: https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_083515_290e5a10-0b95-41af-a5e2-32b6389baa4d.mp4
-    sy: { src: "img/hero-llama.mp4?v=1", srcMobile: "img/hero-llama-m.mp4?v=1", poster: "img/hero-llama-poster.webp?v=1", posterMobile: "img/hero-llama-poster-m.webp?v=1", watermark: "iTECH", layout: "split" },   // layout: "split" = the film is a stage on the right, copy on clean black (current); "full" = the film fills the whole screen behind the copy   // poster = the film's first frame: shown at once, so nothing blinks while the film loads
+    sy: { src: "img/hero-llama.mp4?v=1", srcMobile: "img/hero-llama-m.mp4?v=1", poster: "img/hero-llama-poster.webp?v=1",   /* 3D-objects llama tried and reverted 2026-12-01 (720p, not sharp enough): img/hero-llama3d.mp4 + img/hero-llama3d-poster.webp kept unused */ posterMobile: "img/hero-llama-poster-m.webp?v=1", watermark: "iTECH", layout: "split" },   // layout: "split" = the film is a stage on the right, copy on clean black (current); "full" = the film fills the whole screen behind the copy   // poster = the film's first frame: shown at once, so nothing blinks while the film loads
     //   previous look was: "strata"
     bg: "img/hero-bg-4k.webp?v=3",
     bgMobile: "img/hero-bg-mobile.webp?v=3",   // portrait picture used on phones (<= 760px)           // still background image of the first screen (hero.bg); remove it for the plain dark grid
@@ -178,7 +204,7 @@ window.ITECH_CONFIG = {
     credibility: [],   // hidden by the owner; was: ["Strategy", "Design", "Development", "Launch"]
     mockupUrl: "yourbrand.com",
     // website shown in the hero browser; art: "laptop" draws a code-editor laptop on the right
-    mock: { layout: "split", art: "laptop", bg: "#150E11", fg: "#FAF4F7", accent: "#FF6FB1", muted: "#8B90A0", font: "sans", brand: "NORTHLINE", kicker: "Architecture studio", headline: "Designed\nto be seen.", cta: "Start a project", nav: ["Work", "Studio", "Journal", "Contact"] },
+    mock: { layout: "split", art: "laptop", bg: "#150E11", fg: "#B5CCC3", accent: "#5EBE97", muted: "#8B90A0", font: "sans", brand: "NORTHLINE", kicker: "Architecture studio", headline: "Designed\nto be seen.", cta: "Start a project", nav: ["Work", "Studio", "Journal", "Contact"] },
     // iTECH client interface shown on the hero phone
     phone: { kicker: "Your vision. Our creation.", headline: "We build\nwebsites\nthat sell.", projectLabel: "Your project", projectName: "Brand website", progress: 68,
              stages: [ { label: "Strategy", state: "done" }, { label: "Design", state: "done" }, { label: "Development", state: "now" }, { label: "Launch", state: "next" } ],
@@ -201,7 +227,7 @@ window.ITECH_CONFIG = {
     trailSpeed: 1,              // speed of light along the trails
     lightIntensity: 1,          // brightness of trails and glow
     scrollLength: 2.2,          // section height in screens (desktop) — lower = faster scroll story
-    colors: { primary: "#FF6FB1", secondary: "#FF8AC1", accent: "#C58BFF", white: "#FFE8F3" },
+    colors: { primary: "#5EBE97", secondary: "#66CCA2", accent: "#2E7D5B", white: "#9DDEC3" },
     text: {
       eyebrow: "The iTECH experience",
       headline: "One idea.\nEvery screen.",
@@ -242,7 +268,7 @@ window.ITECH_CONFIG = {
     designSystem: {
       enabled: true, focusLabel: "Design system", title: "Design system",
       steps: ["Strategy", "Design", "Development", "Launch"], activeStep: 1,
-      swatches: ["#09080B", "#FF6FB1", "#C58BFF", "#FAF7F8"],
+      swatches: ["#09080B", "#5EBE97", "#2E7D5B", "#FAF7F8"],
       fonts: ["Geist", "Instrument Serif"], components: ["Book now", "Learn more"]
     },
     mobileWebsite: { enabled: true, focusLabel: "Mobile experience" },
@@ -1196,6 +1222,7 @@ window.ITECH_CONFIG = {
     instagramDisplay: "@itechsibiuro",
     email: "itechsibiu@gmail.com",
     facebook: "https://www.facebook.com/profile.php?id=61595098166731",
+    tiktok: "",                       // the TikTok profile link, e.g. "https://www.tiktok.com/@name": the TikTok icon shows only once it is filled in
     phone: "+40724972017",            // footer "call" link
     phoneDisplay: "+40 724 972 017"
   },

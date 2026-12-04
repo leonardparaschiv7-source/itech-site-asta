@@ -35,13 +35,13 @@
 .syx-brand::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 44%,rgba(0,0,0,.5) 72%,rgba(0,0,0,.86) 90%,#000 100%)}
 .syx-brand .syx-vid{will-change:transform;transform:scale(1.14)}
 .syx-brand .syx-inner{display:flex;flex-direction:column;align-items:center;gap:clamp(28px,4.5vh,48px)}
-.syx-logo{margin:0;display:inline-flex;align-items:baseline;font-family:var(--f-head);font-weight:600;font-size:clamp(72px,21vw,300px);line-height:.82;letter-spacing:-.045em;color:#fff;text-shadow:0 12px 70px rgba(10,0,10,.55)}
-.syx-us{flex:none;align-self:flex-end;width:.34em;height:.06em;margin:0 .07em .02em 0;background:var(--a1);box-shadow:0 0 .22em rgba(255,111,177,.55);animation:blink 1.2s steps(1) infinite}
+.syx-logo{margin:0;display:inline-flex;align-items:baseline;font-family:var(--f-head);font-weight:600;font-size:clamp(72px,21vw,300px);line-height:.82;letter-spacing:-.045em;color:#fff;text-shadow:0 12px 70px rgba(2,8,5,.55)}
+.syx-us{flex:none;align-self:flex-end;width:.34em;height:.06em;margin:0 .07em .02em 0;background:var(--a1);box-shadow:0 0 .22em rgba(94,190,151,.55);animation:blink 1.2s steps(1) infinite}
 .syx-ct{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,1.6vw,20px)}
-.syx-ico{display:grid;place-items:center;width:clamp(56px,5.2vw,68px);aspect-ratio:1;border-radius:50%;color:#fff;background:rgba(14,5,14,.5);border:1px solid rgba(255,255,255,.22);
+.syx-ico{display:grid;place-items:center;width:clamp(56px,5.2vw,68px);aspect-ratio:1;border-radius:50%;color:#fff;background:rgba(7,12,10,.5);border:1px solid rgba(255,255,255,.22);
   box-shadow:0 18px 40px -22px rgba(0,0,0,.9);transition:transform .6s var(--ease),border-color .4s,background .4s,box-shadow .6s var(--ease),color .4s}
 .syx-ico svg{width:46%;height:46%}
-.syx-ico:hover,.syx-ico:focus-visible{transform:translateY(-4px);color:#fff;border-color:rgba(255,111,177,.75);background:rgba(255,111,177,.16);box-shadow:0 22px 46px -20px rgba(255,111,177,.6)}
+.syx-ico:hover,.syx-ico:focus-visible{transform:translateY(-4px);color:#fff;border-color:rgba(94,190,151,.75);background:rgba(94,190,151,.16);box-shadow:0 22px 46px -20px rgba(94,190,151,.6)}
 .syx-ico:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .syx-ico:active{transform:translateY(-1px) scale(.97)}
 @media (prefers-reduced-motion:reduce){.syx-us{animation:none}.syx-ico{transition:none}}
@@ -59,22 +59,45 @@
 .syx-still img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 /* twinkle and glow: only opacity and transform animate */
 .syx-star,.syx-cup{position:absolute;translate:-50% -50%;border-radius:50%;pointer-events:none}
-.syx-star{width:3px;height:3px;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.75),0 0 14px 4px rgba(197,139,255,.45);animation:syxTwinkle var(--t,3s) ease-in-out var(--w,0s) infinite}
-.syx-star.pink{background:#FFE3F2;box-shadow:0 0 6px 2px rgba(255,111,177,.9),0 0 16px 5px rgba(255,111,177,.45)}
+.syx-star{width:3px;height:3px;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.75),0 0 14px 4px rgba(46,125,91,.45);animation:syxTwinkle var(--t,3s) ease-in-out var(--w,0s) infinite}
+.syx-star.pink{background:#9ADDC2;box-shadow:0 0 6px 2px rgba(94,190,151,.9),0 0 16px 5px rgba(94,190,151,.45)}
 .syx-star.big{width:4px;height:4px}
 .syx-star.big::after{content:"";position:absolute;inset:-9px;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)) center/100% 1px no-repeat,linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)) center/1px 100% no-repeat;mask-image:radial-gradient(closest-side,#000,transparent)}
 @keyframes syxTwinkle{0%,100%{opacity:.08;transform:scale(.55)}50%{opacity:1;transform:scale(1.15)}}
-.syx-cup{width:1.5%;aspect-ratio:1/1.5;mix-blend-mode:screen;background:radial-gradient(closest-side,#fff 0,#FF9ACB 22%,rgba(255,63,160,.75) 48%,transparent 100%);animation:syxGlow 2.8s ease-in-out infinite}
-.syx-cup::before{content:"";position:absolute;inset:-130% -190%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,79,170,.55),rgba(197,139,255,.18) 55%,transparent)}
+.syx-cup{width:1.5%;aspect-ratio:1/1.5;mix-blend-mode:screen;background:radial-gradient(closest-side,#fff 0,#70CFA7 22%,rgba(62,186,134,.75) 48%,transparent 100%);animation:syxGlow 2.8s ease-in-out infinite}
+.syx-cup::before{content:"";position:absolute;inset:-130% -190%;border-radius:50%;background:radial-gradient(closest-side,rgba(68,193,141,.55),rgba(46,125,91,.18) 55%,transparent)}
 .syx-still[data-ratio="0.62"] .syx-cup{width:4.2%}
 @keyframes syxGlow{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.2)}}
 .syx-off .syx-star,.syx-off .syx-cup{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.syx-star{animation:none;opacity:.6}.syx-cup{animation:none;opacity:.85}}
 .syx-brand:has(.syx-still) .syx-logo{font-size:clamp(72px,min(13vw,24svh),200px)}
-.syx-ico{border-color:rgba(255,255,255,.16);color:#FF6FB1;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s,border-color .3s}
-.syx-ico:hover,.syx-ico:focus-visible{transform:translateY(-4px) rotate(-6deg);background:linear-gradient(135deg,#FF8EC2,#C58BFF);border-color:transparent;color:#1A0912}
+.syx-ico{border-color:rgba(255,255,255,.16);color:#5EBE97;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s,border-color .3s}
+.syx-ico:hover,.syx-ico:focus-visible{transform:translateY(-4px) rotate(-6deg);background:linear-gradient(135deg,#69CDA3,#2E7D5B);border-color:transparent;color:#0D1612}
 @media (prefers-reduced-motion:reduce){.syx-ico{transition:none}}
 /* phones (owner, 2026-11-30): zoomed out; the 4:5 film (synapse-metrics-m2, cut from the desktop one) fills the width and melts into black */
 @media (max-width:760px){
   .syx-brand .syx-vid{top:9svh;bottom:auto;height:auto;aspect-ratio:4/5;transform:none;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 72%,transparent)}
 }
+/* brand block on plain black (owner, 2026-12-03): no film, bigger contact icons, each circle in its network's own colour */
+.syx-brand{background:#000}
+.syx-ico-facebook{--ib:#1877F2;--ig:rgba(24,119,242,.7)}
+.syx-ico-instagram{--ib:radial-gradient(circle at 30% 107%,#FDF497 0%,#FD5949 45%,#D6249F 62%,#285AEB 92%);--ig:rgba(214,36,159,.7)}
+.syx-ico-tiktok{--ib:linear-gradient(135deg,#25F4EE 0%,#111 38%,#111 62%,#FE2C55 100%);--ig:rgba(254,44,85,.6)}
+.syx-ico-whatsapp{--ib:#25D366;--ig:rgba(37,211,102,.65)}
+.syx-ico-email{--ib:#EA4335;--ig:rgba(234,67,53,.65)}
+:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ct{gap:clamp(14px,1.6vw,24px)}
+:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ico,:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ico:hover,:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ico:focus-visible{width:clamp(66px,6.4vw,92px);background:var(--ib);color:#fff;border-color:transparent}
+:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ico svg{width:50%;height:50%}
+:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ico:hover,:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ico:focus-visible{box-shadow:0 22px 46px -16px var(--ig)}
+@media (max-width:760px){.syx-brand{min-height:auto;place-items:center;padding:clamp(88px,14svh,128px) 20px}:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ico,:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ico:hover,:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ico:focus-visible{width:60px}}   /* phones: no film to fill, so the block hugs the logo and icons, clear of the bottom bar */
+/* contact circles in the Midnight Emerald palette (owner, 2026-12-03), dark to light along the row: the lightest ones carry a dark icon */
+:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ct li:nth-child(1) .syx-ico{--ib:#0E3B2E;--ig:rgba(14,59,46,.9);color:#D6F7E8;box-shadow:inset 0 0 0 1px rgba(94,190,151,.35)}
+:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ct li:nth-child(2) .syx-ico{--ib:#174D38;--ig:rgba(23,77,56,.9);color:#D6F7E8}
+:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ct li:nth-child(3) .syx-ico{--ib:#2E7D5B;--ig:rgba(46,125,91,.8);color:#D6F7E8}
+:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ct li:nth-child(4) .syx-ico{--ib:#5EBE97;--ig:rgba(94,190,151,.7);color:#071D16}
+:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ct li:nth-child(5) .syx-ico{--ib:#D6F7E8;--ig:rgba(214,247,232,.55);color:#071D16}
+:is(.syx-brand,.syx-foot,.wlc-ct) .syx-ct li:nth-child(6) .syx-ico{--ib:linear-gradient(135deg,#5EBE97,#D6F7E8);--ig:rgba(94,190,151,.7);color:#071D16}
+/* only the icons (no big logo): a compact band instead of a full screen */
+.syx-brand.syx-only-ct{min-height:auto;place-items:center;padding:clamp(72px,11vh,128px) 24px}
+/* footer (owner, 2026-12-03): the contact icons stand where the iTECH hologram film was */
+.syx-fct{display:flex;justify-content:center;padding:clamp(56px,9vh,104px) 24px clamp(8px,2vh,20px)}

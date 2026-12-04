@@ -18,17 +18,22 @@ const vid = (key, S) => {
 /* contact icons: only the confirmed channels of config.finalContact; a channel without an address is skipped */
 const GMAIL = to => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}`;
 const ICO = {
-  whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 19.8l1.1-3.9A8.2 8.2 0 1 1 8.4 19z"/><path d="M9.2 8.4c.2-.5.6-.5.9-.5.2 0 .4.4.6 1 .2.5-.4.9-.4 1.1.3.8 1.4 1.9 2.4 2.3.2.1.6-.6 1-.5.5.1 1.1.5 1.2.7.1.3-.1 1.1-.9 1.5-.9.4-2 .2-3.7-1.1-1.7-1.3-2.5-2.8-2.6-3.6-.1-.5.1-1.4.5-1.8z" fill="currentColor" stroke="none"/></svg>',
+  whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4a8.6 8.6 0 0 0-7.4 13l-1.2 4.2 4.3-1.1A8.6 8.6 0 1 0 12 3.4z"/><path transform="translate(6.9 6.9) scale(.43)" d="M6.6 3.8h2.6l1.4 4-1.9 1.3a11 11 0 0 0 6.2 6.2l1.3-1.9 4 1.4v2.6c0 1.2-1 2.2-2.2 2.1C10.9 19 5 13.1 4.5 6c-.1-1.2.9-2.2 2.1-2.2z" fill="currentColor" stroke="none"/></svg>',
   instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.9" cy="7.1" r=".6" fill="currentColor"/></svg>',
   email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>',
-  facebook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 8.5h2V5.2h-2.4c-2.3 0-3.6 1.4-3.6 3.7v2H8.5v3.2h2V20h3.3v-5.9h2.4l.4-3.2h-2.8V9.4c0-.6.3-.9.7-.9z"/></svg>'
+  facebook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 8.5h2V5.2h-2.4c-2.3 0-3.6 1.4-3.6 3.7v2H8.5v3.2h2V20h3.3v-5.9h2.4l.4-3.2h-2.8V9.4c0-.6.3-.9.7-.9z"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.8h2.6l1.4 4-1.9 1.3a11 11 0 0 0 6.2 6.2l1.3-1.9 4 1.4v2.6c0 1.2-1 2.2-2.2 2.1C10.9 19 5 13.1 4.5 6c-.1-1.2.9-2.2 2.1-2.2z"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M13.6 4h2.6c.2 1.9 1.6 3.4 3.5 3.6v2.6c-1.3 0-2.5-.4-3.5-1.1v5.7a5.1 5.1 0 1 1-5.1-5.1h.4v2.7h-.4a2.4 2.4 0 1 0 2.5 2.4z"/></svg>'
 };
 function contactLinks(K) {
   const out = [];
-  if (K.whatsappNumber) out.push(['whatsapp', 'WhatsApp', `https://wa.me/${String(K.whatsappNumber).replace(/\D/g, '')}?text=${encodeURIComponent(K.whatsappMessage || '')}`]);
-  if (/^https:\/\/(www\.)?instagram\.com\/[^/?#]+/.test(K.instagram || '')) out.push(['instagram', 'Instagram', K.instagram]);
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(K.email || '')) out.push(['email', 'Email', GMAIL(K.email)]);
+  // order (owner, 2026-12-03): Facebook, Instagram, TikTok, phone, WhatsApp, Gmail; a network without a valid address is left out, nothing is invented
   if (/^https:\/\/(www\.|m\.)?facebook\.com\/[^#]+/.test(K.facebook || '')) out.push(['facebook', 'Facebook', K.facebook]);
+  if (/^https:\/\/(www\.)?instagram\.com\/[^/?#]+/.test(K.instagram || '')) out.push(['instagram', 'Instagram', K.instagram]);
+  if (/^https:\/\/(www\.)?tiktok\.com\/@[^/?#]+/.test(K.tiktok || '')) out.push(['tiktok', 'TikTok', K.tiktok]);
+  if (/^\+?\d{6,}$/.test(String(K.phone || '').replace(/\s/g, ''))) out.push(['phone', T('Phone'), 'tel:' + String(K.phone).replace(/\s/g, '')]);
+  if (K.whatsappNumber) out.push(['whatsapp', 'WhatsApp', `https://wa.me/${String(K.whatsappNumber).replace(/\D/g, '')}?text=${encodeURIComponent(K.whatsappMessage || '')}`]);
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(K.email || '')) out.push(['email', 'Gmail', GMAIL(K.email)]);
   return out;
 }
 /* the still picture with living light on it: twinkling stars exactly on the picture's own stars, and a glow on the two headphone cups.
@@ -43,15 +48,19 @@ function still(B, e) {
     + STARS.filter(p => x(p[0]) > 1 && x(p[0]) < 99).map((p, i) => `<i class="syx-star${i % 4 === 1 ? ' pink' : ''}${i % 7 === 0 ? ' big' : ''}" style="${at(p, `--t:${(2.2 + (i * 37 % 29) / 10).toFixed(1)}s;--w:-${(i * 53 % 47) / 10}s`)}"></i>`).join('')
     + CUPS.map(p => `<b class="syx-cup" style="${at(p)}"></b>`).join('') + '</div>';
 }
+/* the row of round contact icons (brand block and footer) */
+function ctList(links, e) {
+  return `<ul class="syx-ct" role="list">${links.map((l, i) => { const web = /^https?:/.test(l[2]); return `<li class="syx-r" style="--d:${.18 + i * .08}s"><a class="syx-ico syx-ico-${l[0]}" href="${e(l[2])}"${web ? ' target="_blank" rel="noopener noreferrer"' : ''} aria-label="${e(l[1])}${web ? ' ' + e(T('(opens in a new tab)')) : ''}">${ICO[l[0]]}</a></li>`; }).join('')}</ul>`;
+}
 /* synapseConfig.brandBlock: the big logo + contact icons that replace the numbers over the first film (the numbers stay in config) */
 function renderBrand(C, h) {
   const S = C.synapseConfig, e = h.esc, b = C.brandConfig, links = contactLinks(C.finalContact || {});
   return `<div data-ext="synapse" class="syx">
-  <section class="syx-sec syx-brand" aria-label="${e(b.name)}">
-    ${S.brandBlock.image ? still(S.brandBlock, e) : vid('metrics', S)}
+  <section class="syx-sec syx-brand${S.brandBlock.logo === false ? ' syx-only-ct' : ''}" aria-label="${e(b.name)}">
+    ${S.brandBlock.black ? '' : S.brandBlock.image ? still(S.brandBlock, e) : vid('metrics', S)}
     <div class="syx-inner">
-      <p class="syx-logo syx-r" role="img" aria-label="${e(b.name)}">${b.logoPrefix ? '<span class="syx-us" aria-hidden="true"></span>' : ''}${h.logoName ? h.logoName(b.name) : e(b.name)}</p>
-      <ul class="syx-ct" role="list">${links.map((l, i) => `<li class="syx-r" style="--d:${.18 + i * .08}s"><a class="syx-ico syx-ico-${l[0]}" href="${e(l[2])}" target="_blank" rel="noopener noreferrer" aria-label="${e(l[1])} ${e(T('(opens in a new tab)'))}">${ICO[l[0]]}</a></li>`).join('')}</ul>
+      ${S.brandBlock.logo === false ? '' : `<p class="syx-logo syx-r" role="img" aria-label="${e(b.name)}">${b.logoPrefix ? '<span class="syx-us" aria-hidden="true"></span>' : ''}${h.logoName ? h.logoName(b.name) : e(b.name)}</p>`}
+      ${ctList(links, e)}
     </div>
   </section>
 </div>`;
@@ -74,7 +83,7 @@ function render(C, h) {
 function renderFoot(C, h) {
   H = h; const S = C.synapseConfig, e = h.esc;
   return `<section data-ext="synapseFoot" class="syx-foot" aria-label="${e(C.brandConfig.name)}">
-  <div class="syx-fvid">${vid('foot', S)}</div>
+  ${S.foot.contacts === 'welcome' ? '' : S.foot.contacts ? `<div class="syx-fct">${ctList(contactLinks(C.finalContact || {}), e)}</div>` : `<div class="syx-fvid">${vid('foot', S)}</div>`}
   <div class="syx-fcol">
     <div>
       <p class="syx-fbrand">${h.logoName ? h.logoName(C.brandConfig.name) : e(C.brandConfig.name)}</p>
@@ -156,5 +165,6 @@ function mount(el, C) {
 }
 
 EXT.synapse = { render, mount };
-EXT.synapseFoot = { render: renderFoot, mount: () => { } };
+EXT.synapseContacts = (C, e) => ctList(contactLinks(C.finalContact || {}), e);   // the coloured contact circles, for other sections (welcome picture)
+EXT.synapseFoot = { render: renderFoot, mount: (el, C) => { if (!document.querySelector('[data-ext="synapse"]')) mount(el, C); } };   // the brand section is off: the footer wires its own films and reveals
 })();

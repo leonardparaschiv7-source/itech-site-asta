@@ -31,8 +31,8 @@ window.itechDrones3d = function (sec) {
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(20, 1, 10, 20000);
     scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
     const light = (colour, power, x, y, z) => { const l = new THREE.DirectionalLight(colour, power); l.position.set(x, y, z); scene.add(l); };
-    light(0xffffff, 1.2, -.4, .8, 1); light(0xff6fb1, 2.4, -1, -.1, -.2); light(0xc58bff, 2.4, 1, .3, -.3);   // pink and violet rim, like the site
-    light(0xff9ccb, 1.4, 0, 0, -1);                                                                          // lights the back when it faces the wall
+    light(0xffffff, 1.2, -.4, .8, 1); light(0x5ebe97, 2.4, -1, -.1, -.2); light(0x2e7d5b, 2.4, 1, .3, -.3);   // pink and violet rim, like the site
+    light(0x71d0a8, 1.4, 0, 0, -1);                                                                          // lights the back when it faces the wall
 
     /* the drone model */
     glow.flipY = false; glow.colorSpace = THREE.SRGBColorSpace;
@@ -46,13 +46,13 @@ window.itechDrones3d = function (sec) {
     const dot = (() => {
       const c = document.createElement('canvas'); c.width = c.height = 64;
       const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-      g.addColorStop(0, '#fff'); g.addColorStop(.25, 'rgba(255,150,205,.9)'); g.addColorStop(1, 'rgba(197,139,255,0)');
+      g.addColorStop(0, '#fff'); g.addColorStop(.25, 'rgba(109,206,166,.9)'); g.addColorStop(1, 'rgba(46,125,91,0)');
       x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
     })();
     const additive = o => Object.assign({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }, o);
     const rod = (radius, colour, opacity) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(radius * .45, radius, 1, 12, 1, true), new THREE.MeshBasicMaterial(additive({ color: colour, opacity }))); m.renderOrder = 5; scene.add(m); return m; };
     const makeLaser = () => {
-      const parts = [rod(1.2, 0xffffff, .95), rod(3.2, 0xff6fb1, .38), rod(9, 0xc58bff, .1)];
+      const parts = [rod(1.2, 0xffffff, .95), rod(3.2, 0x5ebe97, .38), rod(9, 0x2e7d5b, .1)];
       const hit = new THREE.Sprite(new THREE.SpriteMaterial(additive({ map: dot }))), muzzle = new THREE.Sprite(new THREE.SpriteMaterial(additive({ map: dot })));
       hit.renderOrder = muzzle.renderOrder = 6; scene.add(hit, muzzle);
       return { parts, hit, muzzle, power: 0 };
@@ -116,8 +116,8 @@ window.itechDrones3d = function (sec) {
       const widths = measure(), w = Math.ceil(widths.reduce((a, b) => a + b, 0) + fontPx * .5), h = Math.ceil(fontPx * 1.45);
       c.width = w * dpr; c.height = h * dpr; x.scale(dpr, dpr); x.textBaseline = 'alphabetic';
       const g = x.createLinearGradient(0, 0, logo ? w * .4 : w, h);
-      g.addColorStop(0, '#FF6FB1'); g.addColorStop(.5, logo ? '#E49BFF' : '#FFC4E2'); g.addColorStop(1, '#C58BFF');
-      x.shadowColor = logo ? 'rgba(255,111,177,.6)' : 'rgba(255,111,177,.85)'; x.shadowBlur = fontPx * (logo ? .16 : .22);
+      g.addColorStop(0, '#5EBE97'); g.addColorStop(.5, logo ? '#70CFB0' : '#88D7B6'); g.addColorStop(1, '#2E7D5B');
+      x.shadowColor = logo ? 'rgba(94,190,151,.6)' : 'rgba(94,190,151,.85)'; x.shadowBlur = fontPx * (logo ? .16 : .22);
       let at = fontPx * .25;
       runs.forEach((r, k) => { x.font = r.font; x.letterSpacing = spacing; x.fillStyle = r.fill || g; x.fillText(r.text, at, h * .72); at += widths[k]; });
       x.shadowBlur = 0;
@@ -145,17 +145,17 @@ window.itechDrones3d = function (sec) {
       [page.wire, page.full].forEach((mesh, solid) => {
         const c = document.createElement('canvas'), x = c.getContext('2d');
         c.width = (w + pad * 2) * dpr; c.height = (h + pad * 2) * dpr; x.scale(dpr, dpr); x.translate(pad, pad);
-        const grad = x.createLinearGradient(0, 0, w, h); grad.addColorStop(0, '#FF6FB1'); grad.addColorStop(1, '#C58BFF');
-        const fills = { frame: 'rgba(22,12,28,.94)', card: 'rgba(255,255,255,.07)', soft: 'rgba(255,255,255,.32)', white: '#fff', accent: grad };
+        const grad = x.createLinearGradient(0, 0, w, h); grad.addColorStop(0, '#5EBE97'); grad.addColorStop(1, '#2E7D5B');
+        const fills = { frame: 'rgba(16,24,21,.94)', card: 'rgba(255,255,255,.07)', soft: 'rgba(255,255,255,.32)', white: '#fff', accent: grad };
         const box = (bx, by, bw, bh, kind, r) => {
           x.beginPath(); x.roundRect(bx * w, by * h, bw * w, bh * h, r === undefined ? Math.min(bw * w, bh * h) * .22 : r * w);
           if (solid) { x.fillStyle = fills[kind]; x.fill(); }
-          if (!solid || kind === 'frame') { x.strokeStyle = grad; x.lineWidth = kind === 'frame' ? 2 : 1.2; x.shadowColor = '#FF6FB1'; x.shadowBlur = 8; x.stroke(); x.shadowBlur = 0; }
+          if (!solid || kind === 'frame') { x.strokeStyle = grad; x.lineWidth = kind === 'frame' ? 2 : 1.2; x.shadowColor = '#5EBE97'; x.shadowBlur = 8; x.stroke(); x.shadowBlur = 0; }
         };
         const mark = (bx, by, size) => {
           if (!solid) return box(bx, by - .02, page.phone ? .3 : .13, .04, 'card');
           x.font = `700 ${size}px Geist, sans-serif`; x.textBaseline = 'middle';
-          x.fillStyle = '#FF6FB1'; x.fillText('_i', bx * w, by * h);
+          x.fillStyle = '#5EBE97'; x.fillText('_i', bx * w, by * h);
           x.fillStyle = '#fff'; x.fillText('TECH', bx * w + x.measureText('_i').width, by * h);
         };
         if (page.phone) {
@@ -185,15 +185,75 @@ window.itechDrones3d = function (sec) {
       page.w = w; page.h = h;
     }
 
+    /* a third drone prints a decorated Christmas tree under the logo (owner, 2026-12-03): star first, then the branches, top to bottom */
+    const tree = (() => {
+      const group = new THREE.Group(); scene.add(group); const mats = [];
+      for (let k = 3; k >= 0; k--) {
+        const mat = textShader(); mat.uniforms.dir.value = 1; mat.uniforms.shade.value = k ? .55 - k * .08 : 1; mats.push(mat);
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); mesh.position.set(k * .9, -k * .9, -k * 2.4); mesh.renderOrder = k ? 1 : 2; group.add(mesh);
+      }
+      return { group, mats, w: 1, h: 1, x: 0, y: 0, rows: [], ok: false };
+    })();
+    function paintTree(w, h) {
+      const dpr = 2, c = document.createElement('canvas'), x = c.getContext('2d');
+      c.width = Math.ceil(w * dpr); c.height = Math.ceil(h * dpr); x.scale(dpr, dpr);
+      const cx = w / 2, glow = (col, blur) => { x.shadowColor = col; x.shadowBlur = blur; };
+      // presents and trunk
+      glow('rgba(0,0,0,0)', 0);
+      x.fillStyle = '#6B4428'; x.fillRect(cx - w * .055, h * .84, w * .11, h * .09);
+      [[-.3, '#C8323F', .17, .1], [.17, '#174D38', .15, .085], [-.12, '#E8D3A2', .1, .06]].forEach(([dx, col, bw, bh]) => {
+        const bx = cx + dx * w, by = h * .97 - bh * h; x.fillStyle = col; x.fillRect(bx, by, bw * w, bh * h);
+        x.fillStyle = col === '#E8D3A2' ? '#C8323F' : '#E8D3A2'; x.fillRect(bx + bw * w * .44, by, bw * w * .12, bh * h); x.fillRect(bx, by + bh * h * .4, bw * w, bh * h * .16);
+      });
+      // four tiers, the lowest first so the upper ones overlap it
+      const tiers = [[.56, .88, .48], [.4, .73, .4], [.25, .56, .31], [.11, .38, .21]];
+      tiers.forEach(([y0, y1, hw]) => {
+        const g = x.createLinearGradient(0, y0 * h, 0, y1 * h); g.addColorStop(0, '#5EBE97'); g.addColorStop(.55, '#2E7D5B'); g.addColorStop(1, '#174D38');
+        x.beginPath(); x.moveTo(cx, y0 * h); x.lineTo(cx + hw * w, y1 * h); x.quadraticCurveTo(cx, (y1 + .05) * h, cx - hw * w, y1 * h); x.closePath();
+        glow('rgba(94,190,151,.7)', 14); x.fillStyle = g; x.fill();
+        glow('rgba(0,0,0,0)', 0); x.lineWidth = 1.2; x.strokeStyle = 'rgba(214,247,232,.55)'; x.stroke();
+        // gold garland across the tier
+        glow('rgba(232,211,162,.9)', 8); x.lineWidth = Math.max(1.4, w * .012); x.strokeStyle = '#E8D3A2';
+        x.beginPath(); x.moveTo(cx - hw * w * .78, (y0 + (y1 - y0) * .62) * h); x.quadraticCurveTo(cx, (y1 - .02) * h, cx + hw * w * .78, (y0 + (y1 - y0) * .62) * h); x.stroke();
+      });
+      // baubles (red, gold, mint) with a small shine, and warm lights
+      const balls = [[-.12, .33], [.1, .3], [-.2, .5], [.05, .47], [.22, .52], [-.3, .67], [-.08, .65], [.14, .68], [.33, .7], [-.38, .84], [-.16, .82], [.08, .84], [.3, .85]];
+      balls.forEach(([dx, dy], n) => {
+        const r = w * (.032 + (n % 3) * .006), bx = cx + dx * w, by = dy * h, col = ['#D93A48', '#E8D3A2', '#D6F7E8'][n % 3];
+        glow(col, 10); x.fillStyle = col; x.beginPath(); x.arc(bx, by, r, 0, Math.PI * 2); x.fill();
+        glow('rgba(0,0,0,0)', 0); x.fillStyle = 'rgba(255,255,255,.75)'; x.beginPath(); x.arc(bx - r * .35, by - r * .35, r * .3, 0, Math.PI * 2); x.fill();
+      });
+      for (let n = 0; n < 26; n++) {
+        const yy = .16 + (n * .029) % .7, hw = .07 + (yy - .11) * .55, dx = ((n * 37) % 100 / 100 - .5) * 2 * hw * .85;
+        glow('#FFF1C9', 9); x.fillStyle = '#FFF6DE'; x.beginPath(); x.arc(cx + dx * w, yy * h, w * .011, 0, Math.PI * 2); x.fill();
+      }
+      // the star on top
+      glow('rgba(232,211,162,1)', 22); x.fillStyle = '#F2E2B6'; x.beginPath();
+      for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = (k % 2 ? .034 : .085) * w; x.lineTo(cx + Math.cos(a) * r, h * .085 + Math.sin(a) * r); }
+      x.closePath(); x.fill(); glow('rgba(0,0,0,0)', 0);
+      const data = x.getImageData(0, 0, c.width, c.height).data;   // where the paint is, per row: the laser follows it
+      tree.rows = Array.from({ length: 120 }, (_, n) => {
+        const py = Math.min(c.height - 1, Math.round((n + .5) / 120 * c.height)), xs = [];
+        for (let px = 0; px < c.width; px += 3) if (data[(py * c.width + px) * 4 + 3] > 200) xs.push(px / c.width - .5);
+        return xs;
+      });
+      const tex = new THREE.CanvasTexture(c); tex.anisotropy = 8; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+      tree.mats.forEach(m => { if (m.uniforms.map.value) m.uniforms.map.value.dispose(); m.uniforms.map.value = tex; });
+      tree.w = w; tree.h = h; tree.group.children.forEach(mesh => mesh.scale.set(w, h, 1));
+    }
+
     const drones = orbs.slice(0, 2).map((el, i) => {
       const holder = new THREE.Group(); holder.add(model.clone()); scene.add(holder);
       el.classList.add('is3d');
       return { holder, i, pos: new THREE.Vector3(), quat: new THREE.Quaternion(), laser: makeLaser(), tip: new THREE.Vector3(), size: i ? 74 : 92, placed: false };
     });
     orbs.slice(2).forEach(el => el.classList.add('is3d'));
+    { const holder = new THREE.Group(); holder.add(model.clone()); scene.add(holder);
+      drones.push({ holder, i: 2, pos: new THREE.Vector3(), quat: new THREE.Quaternion(), laser: makeLaser(), tip: new THREE.Vector3(), size: 66, placed: false }); }   // the tree drone
     sec.classList.add('writing');
 
     let W = 0, H = 0;
+    const centred = sec.classList.contains('wlc-nofilm');   // no llama: the tree takes its place
     const resize = () => {
       W = sec.clientWidth; H = sec.clientHeight; if (!W || !H) return;
       renderer.setSize(W, H, false);
@@ -208,11 +268,17 @@ window.itechDrones3d = function (sec) {
       lines.forEach(l => l.group.position.set(l.x, l.y, 0));
       const deskW = Math.min(side * .98, H * .72, 460), phoneH = Math.min(H * .6, side * 1.5, 440);
       pages.forEach(pg => { if (pg.phone) paintPage(pg, phoneH * .5, phoneH); else paintPage(pg, deskW, deskW * .68); pg.x = pg.side * centre; pg.y = H * .03; });
+      // the tree: in the middle when the llama film is off (welcomeConfig.film: false), otherwise under the logo
+      const foot = -H / 2 + H * .05;
+      const th = centred ? Math.min(H * .86, 620, (W / 2 - 40) * .9) : Math.min(lines[0].y - lines[0].h * .5 - 18 - foot, side * 1.15, 460);
+      tree.ok = th >= 130;
+      if (tree.ok) { paintTree(th * .78, th); tree.x = centred ? 0 : lines[0].x; tree.y = foot + th / 2; }
     };
     ro = new ResizeObserver(resize); ro.observe(sec); resize();
 
     /* timeline (seconds): drone 0 writes the logo, drone 1 the two lines; fade; both build a page; fade; repeat */
     const JOBS = [{ d: 0, l: 0, from: 1.0, to: 4.2 }, { d: 1, l: 1, from: 4.6, to: 6.9 }, { d: 1, l: 2, from: 7.3, to: 10.2 }], HOLD = 13.5, BUILD = 15.2, BUILT = 20.4, PAGEHOLD = 23.6, LOOP = 25;   // same length as the llama film, whose clock they follow
+    const TREE = { from: 4.6, to: 11.2 };   // the tree drone works while drone 1 writes the lines on the right
     const film = sec.querySelector('video');
     const wall = new THREE.Matrix4(), want = new THREE.Vector3(), target = new THREE.Quaternion(), look = new THREE.Vector3(), lens = new THREE.Vector3();
     let clock = 0, last = 0;
@@ -226,7 +292,13 @@ window.itechDrones3d = function (sec) {
         line.group.position.set(line.x, line.y + Math.sin(clock * 1.1 + n) * 3 + (1 - fade) * 26, 0);
         line.group.rotation.y = Math.sin(clock * .5) * .09 + (line.i ? -.07 : .07);
       });
+      const tp = Math.max(0, Math.min(1, (t - TREE.from) / (TREE.to - TREE.from)));
+      tree.group.visible = tree.ok;
       const act2 = t >= BUILD - .8, made = Math.max(0, Math.min(1, (t - BUILD) / (BUILT - BUILD))), gone = t > PAGEHOLD ? Math.max(0, 1 - (t - PAGEHOLD) / 1.4) : 1;
+      const treeOp = centred ? gone : fade;   // in the middle the tree stays through the second act and leaves with the pages
+      tree.mats.forEach(m => { m.uniforms.p.value = tp; m.uniforms.op.value = treeOp; m.uniforms.time.value = clock; });
+      tree.group.position.set(tree.x, tree.y + Math.sin(clock * 1.1 + 4) * 3 + (1 - treeOp) * 26, 0);
+      tree.group.rotation.y = Math.sin(clock * .5 + 1) * (centred ? .12 : .08) + (centred ? 0 : .07);
       const sketch = Math.min(1, made / .55), colour = Math.max(0, (made - .5) / .5);
       pages.forEach(pg => {
         pg.group.visible = made > 0 && gone > 0;
@@ -239,7 +311,21 @@ window.itechDrones3d = function (sec) {
         const side = d.i ? 1 : -1;
         const job = JOBS.find(j => j.d === d.i && t >= j.from - .6 && t <= j.to);
         let writing = false;
-        if (act2) {
+        if (d.i === 2) {
+          const bob = Math.sin(clock * 1.2 + 5);
+          if (tree.ok && !act2 && t >= TREE.from - .6 && t <= TREE.to) {
+            const row = tree.rows[Math.min(119, Math.floor(tp * 120))] || [];
+            const xx = row.length ? row[Math.floor(clock * 47 + tp * 997) % row.length] : 0;
+            d.tip.set(tree.x + xx * tree.w, tree.group.position.y + (.5 - tp) * tree.h, 1);
+            want.set(Math.max(-W / 2 + 60, tree.x - tree.w * .5 - 64), d.tip.y - 36, 140);   // beside the tree, level with the row being printed
+            writing = t >= TREE.from && row.length > 0;
+            look.copy(d.tip);
+          } else {   // idle: low beside the tree; in the second act down in the corner, out of the page's way
+            if (act2 || !tree.ok) want.set(-W / 2 + 90 + bob * 16, -H * .36, 120);
+            else want.set(Math.max(-W / 2 + 60, tree.x - tree.w * .5 - 56) + bob * 18, tree.y - tree.h * .22 + bob * 12, 120);
+            look.set(want.x + 140 + Math.sin(clock * .4) * 120, want.y + 20, 600);
+          }
+        } else if (act2) {
           const pg = pages[d.i], k = colour > 0 ? colour : sketch, building = made > 0 && made < 1;
           d.tip.set(pg.x + (building ? Math.sin(clock * 11 + d.i * 2) * pg.w * .47 : 0), pg.group.position.y + pg.h * (.5 - k), 2);
           want.set(pg.x + side * pg.w * .3 + Math.sin(clock * 1.5 + d.i) * 28, pg.y - pg.h / 2 - 58, 150);
@@ -257,7 +343,8 @@ window.itechDrones3d = function (sec) {
         } else {
           // idle: patrol beside its text and glance at the visitor / the llama
           const home = lines[d.i], low = d.i ? lines[lines.length - 1] : lines[0];   // wait under the lowest line, never over the words
-          want.set(home.x + side * home.w * .42 + Math.sin(clock * .7 + d.i * 2) * 34, low.y - low.h * .5 - 66 + Math.sin(clock * 1.3 + d.i) * 14, 120);
+          if (d.i === 0 && tree.ok && !centred) want.set(Math.max(-W / 2 + 70, home.x - home.w * .5 - 60) + Math.sin(clock * .7) * 20, home.y - home.h * .15 + Math.sin(clock * 1.3) * 14, 120);   // the tree is under the logo: wait beside it instead
+          else want.set(home.x + side * home.w * .42 + Math.sin(clock * .7 + d.i * 2) * 34, low.y - low.h * .5 - 66 + Math.sin(clock * 1.3 + d.i) * 14, 120);
           look.set(want.x - side * 140 + Math.sin(clock * .4) * 120, want.y + 20, 600);
         }
         if (!d.placed) { d.pos.copy(want); d.placed = true; }

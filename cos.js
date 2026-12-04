@@ -10,6 +10,17 @@ const items = K.items.filter(p => p.enabled !== false && L.packages[p.id] && L.p
 const q = new URLSearchParams(location.search).get('pkg');
 let sel = items.find(p => p.id === q) || items.find(p => p.featured) || items[0], step = 1;
 const PAY = (C.cartConfig && C.cartConfig.payLinks) || {};
+const CC = C.cartConfig || {}, XD = CC.xmasDiscount && CC.xmasDiscount.enabled ? +CC.xmasDiscount.percent || 0 : 0, VAT = +CC.vatPercent || 0;
+// prices are written as text per language ("€1,399", "2.499 lei"): read the number, write it back in the same style
+const num = s => +String(s || '').replace(/\D/g, '') || 0;
+const money = (n, like) => { n = Math.round(n); return /lei/i.test(like) ? `${n.toLocaleString('de-DE')} lei` : `€${n.toLocaleString('en-US')}`; };
+// Christmas: XD% off the regular (old) price; otherwise the launch price. Then VAT on top.
+function calc(P) {
+  const base = XD && num(P.oldPrice) ? num(P.oldPrice) : num(P.launchPrice), off = XD && num(P.oldPrice) ? base * XD / 100 : 0;
+  const net = Math.round(base - off), vat = Math.round(net * VAT / 100), like = P.launchPrice;
+  return { base: money(base, like), off: off ? '−' + money(off, like) : '', net: money(net, like), vat: money(vat, like), total: money(net + vat, like) };
+}
+console.assert(calc({ oldPrice: '€799', launchPrice: '€699' }).net === (XD ? '€599' : '€699') && money(1874, '2.499 lei') === '1.874 lei', 'cart price maths');
 const main = document.getElementById('cart');
 document.documentElement.lang = I.lang;
 const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -31,24 +42,25 @@ const feat = f => esc(Array.isArray(f) ? f[0] : f);
 const hl = (p, P) => P.features.slice(p.id === 'start' ? 0 : 1, p.id === 'start' ? 2 : 3);
 function wa(P, f) {
   const n = String(K.whatsappNumber || '').replace(/\D/g, '');
-  const msg = `${T('Order')}: ${P.title} (${P.launchPrice})\n${T('Name')}: ${f.name}\nEmail: ${f.email}${f.phone ? `\n${T('Phone')}: ${f.phone}` : ''}`;
+  const msg = `${T('Order')}: ${P.title} (${calc(P).total}${VAT ? ' ' + T('incl. VAT') : ''})\n${T('Name')}: ${f.name}\nEmail: ${f.email}${f.phone ? `\n${T('Phone')}: ${f.phone}` : ''}`;
   return `https://wa.me/${n}?text=${encodeURIComponent(msg)}`;
 }
 const steps = () => ['Package', 'Details', 'Confirmation'].map((k, i) => `<li class="${i + 1 < step ? 'done' : ''}${i + 1 === step ? ' on' : ''}"><b>0${i + 1}</b><span>${esc(T(k))}</span></li>`).join('');
 function draw() {
   const old = main.querySelector('form') ? Object.fromEntries(new FormData(main.querySelector('form'))) : {};
-  const P = L.packages[sel.id];
+  const P = L.packages[sel.id], R = calc(P);
   main.innerHTML = `<div class="cs-wrap"><section class="cs-left"><h1>${esc(T("Let's build your next"))} <em>${esc(T('website.'))}</em></h1>
     <p class="cs-lead">${esc(T('Choose your package. We shape your idea.'))}</p>
     <fieldset class="cs-pk"><legend class="cs-sr">${esc(T('Package'))}</legend>
     ${items.map(p => { const x = L.packages[p.id]; return `<label class="cs-opt"><input type="radio" name="pk" value="${esc(p.id)}"${p.id === sel.id ? ' checked' : ''}><i class="cs-rad" aria-hidden="true"></i>
       <span class="cs-main"><b>${esc(x.title)}${x.badge ? `<em class="cs-badge">${esc(x.badge)}</em>` : ''}</b><small>${esc(x.subtitle)}</small></span>
       <ul class="cs-hl">${hl(p, x).map((f, i) => `<li>${ICO[i ? 'spark' : 'mon']}<span>${feat(f)}</span></li>`).join('')}</ul>
-      <span class="cs-pr">${x.oldPrice ? `<s>${esc(x.oldPrice)}</s>` : ''}<b>${esc(x.launchPrice)}</b></span></label>`; }).join('')}</fieldset></section>
+      <span class="cs-pr">${x.oldPrice ? `<s>${esc(x.oldPrice)}</s>` : ''}<b>${esc(XD ? calc(x).net : x.launchPrice)}</b>${VAT ? `<small>+ ${esc(T('VAT'))}</small>` : ''}</span></label>`; }).join('')}</fieldset></section>
   <aside class="cs-right"><ol class="cs-steps" id="csSteps">${steps()}</ol>
   <form class="cs-box" id="csForm" novalidate><h2>${esc(T('Your project'))}</h2>
-    <ul class="cs-sum"><li><span>${esc(P.title)}</span><b>${esc(P.launchPrice)}</b></li>${P.savings ? `<li class="cs-sv">${esc(P.savings)}</li>` : ''}</ul>
-    <div class="cs-total"><span>${esc(T('Estimated total'))}</span><b>${esc(P.launchPrice)}</b></div>
+    <ul class="cs-sum"><li><span>${esc(P.title)}</span><b>${esc(R.off ? R.base : P.launchPrice)}</b></li>${R.off ? `<li class="cs-xd"><span>${esc(T('Christmas discount'))} −${XD}%</span><b>${esc(R.off)}</b></li>` : P.savings ? `<li class="cs-sv">${esc(P.savings)}</li>` : ''}
+      ${VAT ? `<li class="cs-sub"><span>${esc(T('Subtotal (excl. VAT)'))}</span><b>${esc(R.net)}</b></li><li class="cs-sub"><span>${esc(T('VAT'))} ${VAT}%</span><b>${esc(R.vat)}</b></li>` : ''}</ul>
+    <div class="cs-total"><span>${esc(T(VAT ? 'Total (incl. VAT)' : 'Estimated total'))}</span><b>${esc(R.total)}</b></div>
     <label class="cs-fl">${esc(T('Full name'))}<span class="cs-in">${ICO.user}<input type="text" name="name" autocomplete="name" placeholder="${esc(T('Name and surname'))}" required></span></label>
     <label class="cs-fl">Email<span class="cs-in">${ICO.mail}<input type="email" name="email" autocomplete="email" placeholder="example@email.com" required></span></label>
     <label class="cs-fl">${esc(T('Phone'))} (${esc(T('optional'))})<span class="cs-in">${ICO.tel}<input type="tel" name="phone" autocomplete="tel" placeholder="07XX XXX XXX"></span></label>

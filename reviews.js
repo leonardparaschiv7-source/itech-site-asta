@@ -251,10 +251,11 @@ function mount(root, C) {
   /* ── deck ── */
   const card = (r, i, n) => {
     const long = r.review.length > 360 ? ' is-long' : r.review.length > 200 ? ' is-mid' : '';
+    const ro = /[ăâîșşțţ]/i.test(r.review), pageLang = (window.ITECH_I18N || {}).lang || 'en';   // reviews are shown as the client wrote them: say so on the EN/DE page
     return `<article class="rv-card${long}" data-i="${i}" role="group" aria-roledescription="slide" aria-label="Review ${i + 1} of ${n}">
       <i class="rv-hl" aria-hidden="true"></i>
       <div class="rv-top"><div class="rv-ratebox">${stars(r.rating)}${r.projectUrl ? `<a class="rv-site" href="${e(r.projectUrl)}" target="_blank" rel="noopener nofollow" aria-label="${e(tt('Visit site ↗'))}: ${e(siteHost(r.projectUrl))}">${e(siteHost(r.projectUrl))} <span aria-hidden="true">↗</span></a>` : ''}</div><span class="rv-no mono" aria-hidden="true">${pad(i + 1)}</span></div>
-      <blockquote class="rv-q"><span class="rv-qm" aria-hidden="true">“</span><p>${e(r.review)}</p></blockquote>
+      <blockquote class="rv-q"${ro ? ' lang="ro"' : ''}><span class="rv-qm" aria-hidden="true">“</span><p>${e(r.review)}</p>${ro && pageLang !== 'ro' ? `<small class="rv-orig mono">${e(tt('Original review in Romanian'))}</small>` : ''}</blockquote>
       <footer class="rv-meta">
         <div class="rv-who">${r.logo ? `<img class="rv-logo" src="${e(r.logo)}" alt="" loading="lazy">` : `<span class="rv-av" aria-hidden="true">${e(initials(r.name))}</span>`}
           <p><b>${e(r.name)}</b>${r.company ? `<span>${e(r.company)}</span>` : ''}</p></div>

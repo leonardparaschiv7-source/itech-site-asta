@@ -9,7 +9,7 @@ window.filmIntro = ({ key, name, steps, ready, done = () => { } }) => {
 .f-intro.done{opacity:0;visibility:hidden}
 .f-intro video{width:min(880px,92%,112vh);aspect-ratio:16/9;object-fit:contain;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 108%);mask-image:radial-gradient(closest-side,#000 78%,transparent 108%)}
 .f-intro .f-bar{width:min(320px,70vw);height:2px;background:rgba(255,255,255,.1);overflow:hidden}
-.f-intro .f-bar i{display:block;height:100%;background:linear-gradient(100deg,#FF6FB1,#C58BFF);transform:scaleX(0);transform-origin:left;transition:transform .2s linear}
+.f-intro .f-bar i{display:block;height:100%;background:linear-gradient(100deg,#5EBE97,#2E7D5B);transform:scaleX(0);transform-origin:left;transition:transform .2s linear}
 .f-intro p{margin:0;font:12px 'Geist Mono',monospace;letter-spacing:.06em;color:#A5A9B2;white-space:pre}
 @media (max-width:700px){.f-intro video{width:100%;aspect-ratio:13/9;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}}
 </style>`);

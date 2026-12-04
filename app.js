@@ -19,6 +19,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
 const small = () => innerWidth < 761;
+const xmas = () => { const s = C.seasonalHero; return s && s.enabled && s.themes && s.themes[s.theme] || null; };   // the active seasonal hero theme (config.seasonalHero), or null
 const ed = p => ` data-e="${p}"`;
 function accentize(text, accent) {
   let h = nl(text);
@@ -48,6 +49,8 @@ const S = {
 function applyTheme() {
   const t = C.themeConfig, map = { backgroundPrimary: '--bg', backgroundSecondary: '--bg2', cardBackground: '--card', textPrimary: '--text', textSecondary: '--muted', accentPrimary: '--a1', accentSecondary: '--a2', accentHighlight: '--a3', borderColor: '--line', gradientPrimary: '--grad', fontHeading: '--f-head', fontBody: '--f-body', fontAccent: '--f-accent', borderRadius: '--radius', containerWidth: '--container', sectionSpacing: '--section', cardSpacing: '--gap' };
   Object.entries(map).forEach(([k, v]) => { if (t[k]) root.style.setProperty(v, t[k]); });
+  const X = xmas();   // seasonal palette: only while the theme is on
+  if (X) { Object.entries(X.palette || {}).forEach(([k, v]) => root.style.setProperty(k, v)); root.classList.add('season-' + C.seasonalHero.theme); }
   const m = C.motionConfig, motion = m.motionEnabled && !reduced;
   root.classList.toggle('motion', motion);
   root.classList.toggle('anim', motion && m.scrollAnimationsEnabled && 'IntersectionObserver' in window);
@@ -74,7 +77,7 @@ function sectionHead(key, h, opts = {}) {
   return `<header class="sec-head">
     <p class="sec-meta mono" data-reveal>${n ? `${(C.sections[key] || {}).hideNumber ? '' : `<b>${n}</b>`}<i></i>` : ''}<span>${esc(h.label)}</span></p>
     <h2 class="sec-title" id="${key}-title" data-reveal${ed(opts.path + '.header.title')}>${accentize(h.title, h.accent)}</h2>
-    ${h.intro ? `<p class="sec-intro" data-reveal${ed(opts.path + '.header.intro')}>${nl(h.intro)}</p>` : ''}
+    ${h.intro ? `<p class="sec-intro" data-reveal${ed(opts.path + '.header.intro')}>${nl(h.intro)}</p>` : ''}${opts.aside || ''}
   </header>`;
 }
 function mockHTML(m, mobile) {
@@ -146,14 +149,17 @@ const HC_ICON = {
 };
 R.hero = () => {
   const h = C.hero, lines = h.headline.split('\n');
-  const heroMock = h.mock || { layout: 'split', bg: '#150E11', fg: '#FAF4F7', accent: '#FF6FB1', muted: '#8B90A0', font: 'sans', brand: 'NORTHLINE', kicker: 'Architecture studio', headline: 'Designed\nto be seen.', cta: 'Start a project', nav: ['Work', 'Studio', 'Journal', 'Contact'] };
+  const heroMock = h.mock || { layout: 'split', bg: '#150E11', fg: '#B5CCC3', accent: '#5EBE97', muted: '#8B90A0', font: 'sans', brand: 'NORTHLINE', kicker: 'Architecture studio', headline: 'Designed\nto be seen.', cta: 'Start a project', nav: ['Work', 'Studio', 'Journal', 'Contact'] };
   const S = h.look === 'strata' && h.art && h.art.src;
   const SY = h.look === 'synapse' && h.sy && h.sy.src;
+  const X = SY && xmas(), XP = X && (small() || !!X.still);   // phones get the phone picture; X.still (owner, 2026-12-03) puts a sharp still on desktop too, only the snow moves
+  const syPoster = X ? X.poster : (small() && h.sy.posterMobile || h.sy.poster);
+  const XA = X && !XP && !reduced && !(navigator.connection || {}).saveData;   // seasonal film starts by itself the moment the page shows (owner, 2026-12-03)
   const V = !S && !SY && h.video && h.video.enabled !== false && h.video.src ? h.video : null;
-  return `<section class="hero${V ? ' has-video' : ''}${(V && V.hideScene) || S || SY ? ' no-scene' : ''}${SY ? ' hero-synapse' + (h.sy.layout === 'full' ? '' : ' sy-split') : ''}${h.look === 'aura' && !S ? ' hero-aura' : ''}${S ? ' hero-strata' : ''}" id="home" aria-labelledby="hero-title">
+  return `<section class="hero${V ? ' has-video' : ''}${(V && V.hideScene) || S || SY ? ' no-scene' : ''}${SY ? ' hero-synapse' + (X || h.sy.layout === 'full' ? '' : ' sy-split') + (X ? ' sy-xmas' : '') : ''}${h.look === 'aura' && !S ? ' hero-aura' : ''}${S ? ' hero-strata' : ''}" id="home" aria-labelledby="hero-title">
   ${h.look === 'aura' && !S ? '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="c3-noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0"/><feComposite in2="SourceGraphic" operator="in" result="noise"/><feBlend in="SourceGraphic" in2="noise" mode="multiply"/></filter></svg>' : ''}
   ${V ? `<div class="hero-video" aria-hidden="true"><video muted loop playsinline preload="metadata"${V.poster ? ` poster="${esc(V.poster)}"` : ''}><source src="${esc(V.src)}" type="video/mp4"></video><span class="hero-video-shade"></span></div>` : ''}
-  ${SY ? `<div class="sy-video" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture data-src="${esc(small() && h.sy.srcMobile || h.sy.src)}"${(small() && h.sy.posterMobile || h.sy.poster) ? ` poster="${esc(small() && h.sy.posterMobile || h.sy.poster)}"` : ''}></video></div><div class="sy-dots" aria-hidden="true"></div><div class="sy-mark" aria-hidden="true">${esc(h.sy.watermark || '')}</div><p class="sy-logo syx-logo" aria-hidden="true">${C.brandConfig.logoPrefix ? '<span class="syx-us"></span>' : ''}${logoName(C.brandConfig.name)}</p><button class="sy-pp" type="button" aria-label="${esc(T('Pause background animation'))}"><svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg></button>` : ''}
+  ${SY ? `<div class="sy-video" aria-hidden="true">${XP ? `<img src="${esc(small() ? X.phone : X.still)}" alt="" decoding="async" fetchpriority="high">` : `<video muted loop playsinline${XA ? ` autoplay preload="auto" src="${esc(xmasSrc(X))}"` : ' preload="none"'} disablepictureinpicture data-src="${esc(X ? xmasSrc(X) : (small() && h.sy.srcMobile || h.sy.src))}"${syPoster ? ` poster="${esc(syPoster)}"` : ''}></video>`}</div>${X ? snowHTML(X.snow) : ''}<div class="sy-dots" aria-hidden="true"></div><div class="sy-mark" aria-hidden="true">${esc(h.sy.watermark || '')}</div><p class="sy-logo syx-logo" aria-hidden="true">${C.brandConfig.logoPrefix ? '<span class="syx-us"></span>' : ''}${logoName(C.brandConfig.name)}</p><button class="sy-pp" type="button" aria-label="${esc(T('Pause background animation'))}"><svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg></button>` : ''}
   ${h.bg && !SY ? `<div class="hero-photo" aria-hidden="true"><picture>${h.bgMobile ? `<source media="(max-width:760px)" srcset="${esc(h.bgMobile)}">` : ''}<img src="${esc(h.bg)}" alt="" decoding="async" fetchpriority="high"></picture></div>` : ''}
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="container hero-grid">
@@ -178,7 +184,7 @@ R.hero = () => {
           <span class="app-load"><i></i></span>
         </div></div></div></div></div>
         <div class="layer ly-main" data-z="0"><div class="float" style="--fd:10s;--fdl:-2s"><div class="browser"><div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">${esc(h.mockupUrl)}</span></div><div class="browser-body"><div class="mock-box">${mockHTML(heroMock)}</div></div></div></div></div>
-        <div class="layer ly-tokens" data-z="170"><div class="float" style="--fd:8s;--fdl:-1s"><div class="ui-card"><span class="mono">Color tokens</span><div class="sw"><i style="background:#09080B"></i><i style="background:#FAF7F8"></i><i style="background:#FF6FB1"></i><i style="background:#C58BFF"></i><i style="background:#FFB3D6"></i></div><div class="type-spec"><b>Aa</b><span class="mono" style="margin:0">Geist · 64 / 72</span></div></div></div></div>
+        <div class="layer ly-tokens" data-z="170"><div class="float" style="--fd:8s;--fdl:-1s"><div class="ui-card"><span class="mono">Color tokens</span><div class="sw"><i style="background:#09080B"></i><i style="background:#FAF7F8"></i><i style="background:#5EBE97"></i><i style="background:#2E7D5B"></i><i style="background:#D6F7E8"></i></div><div class="type-spec"><b>Aa</b><span class="mono" style="margin:0">Geist · 64 / 72</span></div></div></div></div>
         <div class="layer ly-comp" data-z="120"><div class="float" style="--fd:9s;--fdl:-4s"><div class="ui-card"><span class="mono">Breakpoints</span><div class="bp"><span class="bp-i"><i class="d-m"></i>390</span><span class="bp-i"><i class="d-t"></i>834</span><span class="bp-i on"><i class="d-d"></i>1440</span></div><p class="bp-ok">✓ Designed for every screen</p></div></div></div>
         <div class="layer ly-code" data-z="210"><div class="float" style="--fd:12s;--fdl:-6s"><div class="ui-card"><span class="mono">hero.tsx</span><div class="code"><span class="k">export function</span> <span class="t">Hero</span>() {
   <span class="k">return</span> &lt;<span class="t">Section</span>
@@ -471,6 +477,12 @@ function typePanel(i, swap) {
 const pricingL = () => { const P = BASE.packagesConfig.pricing || {}; return P[I18.lang] || P.en || null; };
 function localPrice(L, P) {
   if (!P.launchPrice) return `<div class="price is-quote"><span class="mono">${esc(L.quoteLabel || T('Pricing'))}</span><b>${esc(P.priceLabel || T("Let's talk"))}</b>${P.priceNote ? `<small>${esc(P.priceNote)}</small>` : ''}</div>`;
+  const xd = (C.cartConfig || {}).xmasDiscount, n = s => +String(s || '').replace(/\D/g, '') || 0;
+  if (xd && xd.enabled && n(P.oldPrice)) {   // Christmas: -x% off the regular (old) price, the same sum the cart charges (cos.js)
+    const fmt = v => /lei/i.test(P.launchPrice) ? `${Math.round(v).toLocaleString('de-DE')} lei` : `€${Math.round(v).toLocaleString('en-US')}`, was = n(P.oldPrice), now = Math.round(was * (100 - xd.percent) / 100);
+    return `<div class="price has-offer is-xmas"><span class="price-tag">${esc(T('Christmas Sale'))} −${+xd.percent}%</span>
+      <s class="price-was">${esc(P.oldPrice)}</s><b>${esc(fmt(now))}</b><span class="pkg-save mono">${esc(T('Save {x}', { x: fmt(was - now) }))}</span></div>`;
+  }
   const off = C.packagesConfig.launchOffer, deal = !!(P.oldPrice && (!off || off.enabled !== false));
   return `<div class="price${deal ? ' has-offer' : ''}"><span class="price-tag">${esc(L.priceLabel || '')}</span>
       ${deal ? `<s class="price-was">${esc(P.oldPrice)}</s>` : ''}<b>${esc(P.launchPrice)}</b>${deal && P.savings ? `<span class="pkg-save mono">${esc(P.savings)}</span>` : ''}</div>`;
@@ -502,11 +514,11 @@ function priceBlock(pk, cur) {
 const WA_ICON = '<svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.07c0 2 .52 3.95 1.52 5.67L.6 23.3l5.69-1.49a11.33 11.33 0 0 0 5.76 1.47h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.33-8.02"/></svg>';
 const waLink = (msg) => `https://wa.me/${encodeURIComponent(String(C.packagesConfig.whatsappNumber || '').replace(/\D/g, ''))}${msg ? '?text=' + encodeURIComponent(msg) : ''}`;
 R.packages = () => {
-  const K = C.packagesConfig, L = pricingL(), off = K.launchOffer;
+  const K = C.packagesConfig, L = pricingL(), off = K.launchOffer, xd = (C.cartConfig || {}).xmasDiscount;   // Christmas sale note beside the title, same switch as the cart discount
   const items = K.items.map((pk, idx) => ({ pk, idx, P: L && L.packages && L.packages[pk.id] })).filter(x => x.pk.enabled !== false);
   const O = L && L.offer ? L.offer : off;
   return `<section class="sec" id="packages" aria-labelledby="packages-title"><div class="container">
-    ${sectionHead('packages', K.header, { path: 'packagesConfig' })}
+    ${sectionHead('packages', K.header, { path: 'packagesConfig', aside: xd && xd.enabled ? `<p class="pkg-xsale" data-reveal><b>−${+xd.percent}%</b><span>${esc(T('Christmas Sale'))}</span><small>${esc(T('applied at checkout'))}</small></p>` : '' })}
     ${K.brandLine ? `<p class="pkg-brand"><span class="logo" aria-hidden="true">${logoHTML()}</span><span class="mono">${esc(K.brandLine)}</span></p>` : ''}
     ${off && off.enabled && O ? `<div class="pkg-offer" data-reveal>
       <div class="pkg-offer-main"><span class="pkg-offer-k mono"><i aria-hidden="true"></i>${esc(O.label)}</span>${L && L.offer ? `<div class="pkg-offer-copy"><p>${esc(O.text)}</p>${O.bonus ? `<p class="pkg-offer-sub">${esc(O.bonus)}</p>` : ''}</div>` : `<p>${esc(O.text)}</p>`}</div>
@@ -517,6 +529,7 @@ R.packages = () => {
       const name = P ? P.title : pk.name, cta = P ? P.cta : pk.ctaLabel, badge = P ? P.badge : pk.badge, msg = P && P.whatsappMessage || pk.whatsappMessage;
       return `<article class="pkg lit${pk.featured ? ' featured' : ''}${pk.price && pk.price.type === 'quote' ? ' is-custom' : ''}" data-reveal>
       ${badge ? `<span class="badge">${esc(badge)}</span>` : ''}
+      ${pk.featured ? '<span class="pkg-snow" aria-hidden="true"></span>' : ''}
       <div class="pkg-head"><h3 class="pkg-name"${P ? '' : ed(`packagesConfig.items.${idx}.name`)}>${esc(name)}</h3>${K.showSubtitles === false ? '' : `<p class="pkg-sub"${P ? '' : ed(`packagesConfig.items.${idx}.subtitle`)}>${esc(P ? P.subtitle : pk.subtitle)}</p>`}</div>
       ${P ? localPrice(L, P) : priceBlock(pk, K.currency)}
       <ul class="checks">${(P ? P.features : pk.features).map(pkgFeature).join('')}${P ? '' : (pk.excludedFeatures || []).map(f => `<li class="x">${I.minus}<span>${esc(f)}</span></li>`).join('')}</ul>
@@ -540,9 +553,17 @@ function addonPrice(a, cur) {
 /* two decorative drones around the llama film (welcomeConfig.drones: false hides them) */
 const FLEET = [['orb', 420, 312], ['orb', 420, 312]];   // cut-out photo: img/drone-orb.webp
 const drones = () => `<div class="wlc-drones" aria-hidden="true">${FLEET.map(([k, w, h], i) => `<span class="drone d${i + 1} ${k}"><i class="beam"></i><img src="img/drone-${k}.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"><i class="eye"></i></span>`).join('')}<i class="scanline"></i></div>`;
-R.welcome = () => { const W = C.welcomeConfig;
-  return `<section class="wlc" id="welcome" aria-label="iTECH"><video class="wlc-v" muted loop playsinline preload="none" poster="${esc(W.poster)}" data-src="${esc(small() && W.srcMobile || W.src)}" aria-hidden="true"></video>
-    <button class="wlc-snd" type="button" data-act="wlc-sound" aria-pressed="false">${esc(T('Turn sound on'))}</button>
+R.welcome = () => { const W = C.welcomeConfig, X = W.stockings && xmas();
+  const cts = (C.synapseConfig || {}).foot && C.synapseConfig.foot.contacts === 'welcome' && window.ITECH_EXT && window.ITECH_EXT.synapseContacts ? `<div class="wlc-ct">${window.ITECH_EXT.synapseContacts(C, esc)}</div>` : '';
+  if (X) { const K = W.stockings;   // Christmas stockings with offers (only while the Christmas theme is on)
+    return `<section class="wlc wlc-sock" id="welcome" aria-labelledby="sock-title"><div class="sock-stage">
+      <img class="sock-final" src="${esc(K.final)}" alt="" loading="lazy" decoding="async">
+      <video class="sock-v" muted playsinline preload="none" disablepictureinpicture poster="${esc(K.poster)}" data-src="${esc(xmasSrc(K))}" aria-hidden="true"></video>
+      ${K.offers.map((o, i) => { const p = K.spots[i] || []; return `<button class="sock-spot" type="button" data-act="sock" data-i="${i}" style="left:${+p[0]}%;top:${+p[1]}%;width:${+p[2]}%;height:${+p[3]}%" aria-haspopup="dialog" aria-label="${esc(T('Open stocking {n}', { n: i + 1 }))}: ${esc(T(o.title))}"></button>`; }).join('')}
+    </div><div class="sock-low"><h2 class="sock-h" id="sock-title">${esc(T(K.title))}</h2><p class="sock-p">${esc(T(K.hint))}</p>${cts}</div></section>`; }   // the text sits over the empty lower half on wide screens, under the film on phones
+  if (W.image) return `<section class="wlc wlc-nofilm wlc-img" id="welcome" aria-label="iTECH"><img src="${esc(small() && W.imageMobile || W.image)}" alt="" loading="lazy" decoding="async">${cts}</section>`;   // a still picture in place of film and drones (welcomeConfig.image)
+  return `<section class="wlc${W.film === false ? ' wlc-nofilm' : ''}" id="welcome" aria-label="iTECH">${W.film === false ? '' : `<video class="wlc-v" muted loop playsinline preload="none" poster="${esc(W.poster)}" data-src="${esc(small() && W.srcMobile || W.src)}" aria-hidden="true"></video>
+    <button class="wlc-snd" type="button" data-act="wlc-sound" aria-pressed="false">${esc(T('Turn sound on'))}</button>`}
     ${W.drones === false ? '' : drones()}
     ${W.write ? `<p class="wlc-say"><b class="logo">${logoHTML()}</b><span>${esc(W.write.slice(1).join(' '))}</span></p>` : ''}</section>`;
 };
@@ -999,6 +1020,14 @@ document.addEventListener('click', e => {
     case 'lang': setLang(t.dataset.lang); break;
     case 'menu-close': closeMenu(); $('.burger').focus(); break;
     case 'modal-close': closeModal(); break;
+    case 'sock': {   // a Christmas stocking: its offer in a small card (showModal: focus trap, Esc and the dimmed area close it)
+      const K = C.welcomeConfig.stockings, o = K && K.offers[+t.dataset.i]; if (!o) break;
+      showModal(`<div class="modal-card sock-m"><button class="sock-x" type="button" data-act="modal-close" aria-label="${esc(T('Close'))}">×</button>
+        <p class="sock-k mono">${esc(T('Christmas offer'))}</p><h3 id="modal-title">${esc(T(o.title))}</h3><p class="sock-t">${esc(T(o.text))}</p>
+        <div class="sock-acts"><button class="btn btn-primary" type="button" data-act="go" data-target="${esc(K.target || 'build')}">${esc(T(K.cta))} ${I.arrow}</button>
+        <a class="btn btn-ghost" href="${esc(waLink(`${T('Hi! I would like the Christmas offer')}: ${T(o.title)}`))}" target="_blank" rel="noopener noreferrer">${WA_ICON}<span>WhatsApp</span></a></div></div>`);
+      break;
+    }
     case 'announce-close': try { sessionStorage.setItem('itech-announce', '1'); } catch (x) { } $('#announce').remove(); root.classList.remove('has-announce'); break;
     case 'w3-prev': w3Go(S.w3.active - 1); break;
     case 'w3-next': w3Go(S.w3.active + 1); break;
@@ -1377,7 +1406,7 @@ function scrambleIn(el, delay) {
   const timers = [];
   timers.push(setTimeout(() => {
     const iv = setInterval(() => {
-      rev += .5; let pos = 0;
+      rev += 1; let pos = 0;   // one letter per tick: the headline is whole in ~1s (it is the page's main paint for Google)
       nodes.forEach(o => { let out = ''; for (let i = 0; i < o.t.length; i++, pos++) { const c = o.t[i]; out += (c === ' ' || pos < rev) ? c : pos < rev + 2 ? SY_CH[Math.floor(Math.random() * SY_CH.length)] : ''; } o.n.nodeValue = out; });
       if (rev >= total + 1) { clearInterval(iv); nodes.forEach(o => { o.n.nodeValue = o.t; }); unfix(); }
     }, 40); timers.push(iv);
@@ -1386,31 +1415,59 @@ function scrambleIn(el, delay) {
 }
 let syVid = null, syUserPaused = false, syUserPlay = false;   // survive re-renders (language change): same <video>, same buffer, same playhead; a manual choice is remembered
 /* Welcome film: plays muted while on screen; the button turns the sound on (browsers only allow sound after a tap) */
+let sockPlayed = false;   // the stockings film plays once per visit; a re-render (language) shows the last frame
 function setupWelcome() {
-  const sec = $('.wlc'), v = sec && $('video', sec), b = sec && $('.wlc-snd', sec); if (!v) return;
+  const sv = $('.wlc-sock .sock-v');
+  if (sv) {
+    const sec = sv.closest('.wlc-sock'), done = () => { sockPlayed = true; sec.classList.add('is-done'); }, still = () => { sec.classList.add('is-still'); done(); };
+    if (sockPlayed || reduced || (navigator.connection || {}).saveData) return still();   // reduced motion / data saver: the last frame, no film; perf-lite still plays it (owner: the llama comes back on every page load, like the hero film)
+    sv.addEventListener('ended', done, { once: true }); sv.addEventListener('error', still, { once: true });
+    const io = new IntersectionObserver(es => { if (!es.some(x => x.isIntersecting)) return; io.disconnect(); sv.src = sv.dataset.src; const p = sv.play(); if (p) p.catch(still); }, { threshold: .45 });
+    io.observe(sv); return;
+  }
+  const sec = $('.wlc'), v = sec && $('video', sec), b = sec && $('.wlc-snd', sec); if (!sec) return;
   if (window.itechDrones3d) window.itechDrones3d(sec);
+  if (!v) return;   // welcomeConfig.film: false: only the drones
   v.src = v.dataset.src;
   const sound = on => { v.muted = !on; v.loop = !on; b.setAttribute('aria-pressed', String(on)); b.textContent = T(on ? 'Turn sound off' : 'Turn sound on'); };
   b.onclick = () => { const on = v.muted; sound(on); if (on) { v.currentTime = 0; v.play().catch(() => { }); } };   // with sound the speech starts from the beginning
   v.onended = () => { sound(false); if (!reduced) v.play().catch(() => { }); };   // spoken once, then back to the silent loop
   new IntersectionObserver(es => { sec.classList.toggle('live', es[0].isIntersecting); if (es[0].isIntersecting) { if (!reduced) v.play().catch(() => { }); } else { v.pause(); sound(false); } }, { threshold: .35 }).observe(sec);
 }
+/* seasonal hero helpers: the film file for this screen, and the CSS snowflakes (transform/opacity only; hidden on reduced motion and
+   perf-lite, paused off screen by .pz-off and by the hero's pause button) */
+function xmasSrc(X) {
+  const nc = navigator.connection || {};
+  if (innerWidth * (devicePixelRatio || 1) <= 1280 || /(^|-)(2g|3g)$/.test(nc.effectiveType || '')) return X.mp4Small;   // screens under 1280 real pixels / slow connections: the 720p file (a zoomed laptop still gets 1080p)
+  return document.createElement('video').canPlayType('video/webm; codecs="vp9"') ? X.webm : X.mp4;
+}
+function snowHTML(n) {
+  const r = Math.random; let s = '';
+  for (let i = 0; i < (n || 0); i++) s += `<i style="--x:${(r() * 100).toFixed(1)}%;--s:${(2 + r() * 4).toFixed(1)}px;--d:${(8 + r() * 9).toFixed(1)}s;--dl:-${(r() * 17).toFixed(1)}s;--dx:${Math.round(r() * 70 - 35)}px;--o:${(.3 + r() * .55).toFixed(2)}"></i>`;
+  return `<div class="sy-snow" aria-hidden="true">${s}</div>`;
+}
 function setupHeroSynapse() {
   if (syCleanup) { syCleanup(); syCleanup = null; }
-  const hero = $('.hero-synapse'), box = $('.sy-video'), slot = box && $('video', box); if (!slot) return;
-  const btn = $('.sy-pp', hero), cleans = [];
-  if (!reduced) $$('.hero-synapse .hero-title .ln>span').forEach((el, i) => cleans.push(scrambleIn(el, 200 + i * 300)));
+  const hero = $('.hero-synapse'), box = $('.sy-video'), slot = box && $('video', box); if (!hero) return;
+  const btn = $('.sy-pp', hero), cleans = [], X = hero.classList.contains('sy-xmas');
+  if (!reduced) $$('.hero-synapse .hero-title .ln>span').forEach((el, i) => cleans.push(scrambleIn(el, 80 + i * 160)));
+  if (!slot) {   // seasonal hero with a still picture: nothing to play, the pause button only stops the snow
+    const tog = () => { const on = hero.classList.toggle('sy-stop'); btn.setAttribute('aria-label', T(on ? 'Play background animation' : 'Pause background animation')); btn.classList.toggle('is-paused', on); };
+    if (btn) btn.addEventListener('click', tog);
+    syCleanup = () => { cleans.forEach(f => f()); if (btn) btn.removeEventListener('click', tog); }; return;
+  }
   const src = slot.dataset.src;
   let v = slot;
   if (syVid && syVid.dataset.src === src) { slot.replaceWith(syVid); v = syVid; } else syVid = slot;   // same film as before: keep the element, never download it twice
   v.muted = true;
   const rm = matchMedia('(prefers-reduced-motion: reduce)'), nc = navigator.connection || {};
-  const autoOk = () => !rm.matches && !nc.saveData && !/(^|-)2g$/.test(nc.effectiveType || '');   // otherwise the poster stays until the visitor presses play
+  const autoOk = () => !rm.matches && !nc.saveData && !/(^|-)2g$/.test(nc.effectiveType || '');   // perf-lite does not stop the film (video decoding is cheap; the owner wants it to start at once): only the snow goes   // otherwise the poster stays until the visitor presses play
   const wants = () => !syUserPaused && (syUserPlay || autoOk());
   let vis = true, blocked = false;
   const ui = () => {
     const on = wants() && !blocked;
     if (btn) { btn.setAttribute('aria-label', T(on ? 'Pause background animation' : 'Play background animation')); btn.classList.toggle('is-paused', !on); }
+    hero.classList.toggle('sy-stop', !on);   // the pause button also stops the snow
   };
   const sync = () => {
     if (wants() && vis && !document.hidden && !root.classList.contains('lock')) {
@@ -1603,7 +1660,7 @@ function setLite(on, reason) {
 let holdT = 0;
 function holdLoops() {   // freeze endless decorative CSS animations (entrances and hover effects still play)
   // kept alive in light mode: the first screen (hero + the scene below it) and the blinking logo line
-  const keep = t => t && t.closest && t.closest('#home,#experience,.logo-mark,.syx-still,.wlc-drones,.loader');
+  const keep = t => t && t.closest && t.closest('#home,#experience,.logo-mark,.syx-still,.wlc-drones,.wlc-sock,.loader');
   const hold = () => { if (!PERF.lite || !document.getAnimations) return; document.getAnimations().forEach(a => { try { if (a.playState === 'running' && a.effect && a.effect.getTiming().iterations === Infinity && !keep(a.effect.target)) a.pause(); } catch (e) { } }); };
   hold(); clearInterval(holdT); holdT = setInterval(hold, 1200);
 }
@@ -1641,7 +1698,7 @@ function showIntro(L) {
   // only code (like the owner's reference picture): blocks of HTML / CSS float at different depths and are typed in step with the progress
   const BLOCKS = [
     { cls: 'b1', lines: ['<!doctype html>', '<html lang="ro">', '<head>', '  <title>Your brand</title>', '</head>', '<body>', '  <header class="nav">', '  <main class="hero">', '</body>', '</html>'] },
-    { cls: 'b2', lines: ['<div class="header">', '  <nav>', '    <a href="#work">Work</a>', '  </nav>', '</div>', '', '.header {', '  color: #ff6fb1;', '}'] },
+    { cls: 'b2', lines: ['<div class="header">', '  <nav>', '    <a href="#work">Work</a>', '  </nav>', '</div>', '', '.header {', '  color: #5ebe97;', '}'] },
     { cls: 'b3', lines: ['.hero {', '  min-height: 100svh;', '  display: grid;', '}', '', '.button {', '  background: var(--grad);', '  border-radius: 999px;', '}'] },
     { cls: 'b4', lines: ['const site = createSite({', '  responsive: true,', '  seo: true', '});', 'site.launch();'] }];
   const HL = /("[^"]*")|(<\/?[a-z!]+)|(\b[a-z-]+(?==))|(^\s*\.[a-z-]+)|(^\s+[a-z-]+(?=:))|(#[0-9a-f]{3,6}\b|var\(--[a-z]+\)|\b(?:true|const)\b)/g;
@@ -1690,7 +1747,7 @@ function showIntro(L) {
 function boot() {
   if (C.loaderConfig.enabled && !reduced) showIntro(C.loaderConfig);
   renderAll(); setupCursor(); setupPerf();
-  fetch('content.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.fields && Object.keys(d.fields).length) { saved = d.fields; applyOverrides(saved); renderAll(); } }).catch(() => { });
+  fetch('content.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.fields && Object.keys(d.fields).length) { const was = JSON.stringify(C); saved = d.fields; applyOverrides(saved); if (JSON.stringify(C) !== was) renderAll(); } })   // re-render only when an edit changes the page: a second render reloads the hero video and replays the intro.catch(() => { });
   initEditor().then(ok => { if (!ok) addEventListener('load', () => initEditor(), { once: true }); });
 }
 boot();

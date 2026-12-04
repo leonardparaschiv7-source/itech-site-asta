@@ -43,7 +43,7 @@ input.type = 'text'; input.maxLength = 500; input.autocomplete = 'off';
 wa.target = '_blank'; wa.rel = 'noopener noreferrer';
 wa.innerHTML = svg('<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3.5 2.500 6 6 6l.8-1.500-2-1-1 .8c-1.200-.5-2-1.300-2.500-2.500l.8-1-1-2z"/>');
 wa.append(waText);
-who.append(title, sub); head.append(orb(), who, close); form.append(input, send); box.append(head, log, quick, wa, form, note);
+who.append(title, sub); head.append(who, close); form.append(input, send); box.append(head, log, quick, wa, form, note);   // drone avatar (orb()) removed from the head by the owner, 2026-12-03
 
 let waiting = [];
 const say = (text, from) => { const p = el('p', 'ch-msg ch-' + from, text); log.append(p); log.scrollTop = log.scrollHeight; return p; };
