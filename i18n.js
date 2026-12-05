@@ -702,6 +702,8 @@ const ROWS = [
   ['Food video', 'Video food', 'Food-Video'],
   ['Beauty video', 'Video beauty', 'Beauty-Video'],
   ['Real estate film', 'Film imobiliar', 'Immobilienfilm'],
+  ['Showroom', 'Showroom', 'Showroom'],
+  ['Showroom film', 'Film de showroom', 'Showroom-Film'],
   ['Previous videos', 'Filmele anterioare', 'Vorherige Videos'],
   ['Next videos', 'Filmele următoare', 'Nächste Videos'],
   ['iTECH Assistant', 'Asistent iTECH', 'iTECH Assistent'],
