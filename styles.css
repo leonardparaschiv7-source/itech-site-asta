@@ -1576,7 +1576,7 @@ select.input option{background:#161319}
   .hero-synapse.sy-xmas .sy-video{inset:0;top:0;height:auto;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}
   .sy-xmas .sy-video img{object-position:50% 100%}
   .hero-synapse.sy-xmas::after{background:linear-gradient(180deg,rgba(4,18,13,.78) 0%,rgba(4,18,13,.4) 36%,transparent 56%)}
-  .hero-synapse.sy-xmas .hero-grid{padding-top:calc(96px + env(safe-area-inset-top));padding-bottom:0}
+  .hero-synapse.sy-xmas .hero-grid{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:0}   /* owner 2026-12-05: title higher so it clears the llama on phones (was 96px) */
 }
 /* seasonal palette on the pieces whose colours are written out (not variables): gradient words, the "Services" pill, the chat button */
 .season-craciun .grad-text{background-image:linear-gradient(100deg,#D6F7E8 0%,#E8D3A2 48%,#5EBE97 100%)}
