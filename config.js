@@ -166,12 +166,12 @@ window.ITECH_CONFIG = {
   /* ── SEASONAL HERO ─────────────────────────────────────────────────────────
      enabled: false = the site looks exactly as without it. theme picks an entry of `themes`.
      Desktop: the film fills the hero (webm first, mp4 fallback, mp4Small on screens <= 1280px or slow connections).
-     Phones (<= 760px): the still `phone` picture, no video. perf-lite / reduced motion / data saver: poster only, no snow.
+     Phones (<= 760px): the portrait film `phoneFilm` (owner, 2026-12-19); without it, the still `phone` picture. perf-lite / reduced motion / data saver: poster only, no snow.
      palette: CSS variables set on the whole page while the theme is on (accent = primary button + glow). */
   seasonalHero: { enabled: true, theme: "craciun",
     themes: {
       craciun: { webm: "img/craciun/hero-oras-1080.webm", mp4: "img/craciun/hero-oras-1080.mp4", mp4Small: "img/craciun/hero-oras-720.mp4",
-        poster: "img/craciun/hero-oras-poster.webp", phone: "img/craciun/hero-oras-mobil.webp", snow: 42,
+        poster: "img/craciun/hero-oras-poster.webp", phone: "img/craciun/hero-oras-mobil.webp", phoneFilm: "img/craciun/hero-oras-telefon.mp4?v=2", phonePoster: "img/craciun/hero-oras-telefon.webp?v=2", snow: 42,
         palette: { "--bg2": "#071D16", "--card": "#0E3B2E", "--a1": "#E8D3A2", "--a2": "#5EBE97", "--a3": "#D6F7E8", "--grad": "linear-gradient(100deg, #E8D3A2 0%, #5EBE97 100%)" } }
     } },
 

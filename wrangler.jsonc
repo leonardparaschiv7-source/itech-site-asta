@@ -1,5 +1,7 @@
 {
   "name": "itech-site-asta",
+  "main": "video-range.js",
   "compatibility_date": "2026-10-12",
-  "assets": { "directory": "./" }
+  // only videos go through video-range.js (Safari / iPhone need Range answers); all other files are served directly
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/*.mp4", "/*.webm"] }
 }

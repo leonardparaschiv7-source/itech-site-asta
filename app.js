@@ -152,8 +152,8 @@ R.hero = () => {
   const heroMock = h.mock || { layout: 'split', bg: '#150E11', fg: '#B5CCC3', accent: '#5EBE97', muted: '#8B90A0', font: 'sans', brand: 'NORTHLINE', kicker: 'Architecture studio', headline: 'Designed\nto be seen.', cta: 'Start a project', nav: ['Work', 'Studio', 'Journal', 'Contact'] };
   const S = h.look === 'strata' && h.art && h.art.src;
   const SY = h.look === 'synapse' && h.sy && h.sy.src;
-  const X = SY && xmas(), XP = X && (small() || !!X.still);   // phones get the phone picture; X.still (owner, 2026-12-03) puts a sharp still on desktop too, only the snow moves
-  const syPoster = X ? X.poster : (small() && h.sy.posterMobile || h.sy.poster);
+  const X = SY && xmas(), XP = X && (small() ? !X.phoneFilm : !!X.still);   // phones get their own film (phoneFilm), or the phone picture without it; X.still (owner, 2026-12-03) puts a sharp still on desktop too, only the snow moves
+  const syPoster = X ? (small() && X.phonePoster || X.poster) : (small() && h.sy.posterMobile || h.sy.poster);
   const XA = X && !XP && !reduced && !(navigator.connection || {}).saveData;   // seasonal film starts by itself the moment the page shows (owner, 2026-12-03)
   const V = !S && !SY && h.video && h.video.enabled !== false && h.video.src ? h.video : null;
   return `<section class="hero${V ? ' has-video' : ''}${(V && V.hideScene) || S || SY ? ' no-scene' : ''}${SY ? ' hero-synapse' + (X || h.sy.layout === 'full' ? '' : ' sy-split') + (X ? ' sy-xmas' : '') : ''}${h.look === 'aura' && !S ? ' hero-aura' : ''}${S ? ' hero-strata' : ''}" id="home" aria-labelledby="hero-title">
@@ -1437,6 +1437,7 @@ function setupWelcome() {
 /* seasonal hero helpers: the film file for this screen, and the CSS snowflakes (transform/opacity only; hidden on reduced motion and
    perf-lite, paused off screen by .pz-off and by the hero's pause button) */
 function xmasSrc(X) {
+  if (small() && X.phoneFilm) return X.phoneFilm;
   const nc = navigator.connection || {};
   if (innerWidth * (devicePixelRatio || 1) <= 1280 || /(^|-)(2g|3g)$/.test(nc.effectiveType || '')) return X.mp4Small;   // screens under 1280 real pixels / slow connections: the 720p file (a zoomed laptop still gets 1080p)
   return document.createElement('video').canPlayType('video/webm; codecs="vp9"') ? X.webm : X.mp4;
@@ -1478,17 +1479,20 @@ function setupHeroSynapse() {
   };
   const onClick = () => { if (wants() && !blocked) { syUserPaused = true; syUserPlay = false; } else { syUserPaused = false; syUserPlay = true; blocked = false; } sync(); };
   const onPlaying = () => { blocked = false; ui(); };
+  const onTouch = e => { if (blocked && !(btn && btn.contains(e.target))) { blocked = false; sync(); } };   // iPhone Low Power Mode refuses autoplay: the first tap anywhere starts the film
   /* in view = at least 30 % visible; out of view = under 10 %: the band between keeps the last state, so no play/pause flutter at the edge */
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => { const r = es[es.length - 1].intersectionRatio; if (r >= .3) vis = true; else if (r < .1) vis = false; else return; sync(); }, { threshold: [0, .1, .3] }) : null;
   if (io) io.observe(hero);
   const mo = new MutationObserver(sync); mo.observe(root, { attributes: true, attributeFilter: ['class'] });   // modal / menu open (class "lock") pauses it
   if (btn) btn.addEventListener('click', onClick);
+  document.addEventListener('touchend', onTouch, { passive: true, once: true });
   v.addEventListener('playing', onPlaying); document.addEventListener('visibilitychange', sync);
   rm.addEventListener && rm.addEventListener('change', sync);
   sync();
   syCleanup = () => {
     cleans.forEach(f => f()); if (io) io.disconnect(); mo.disconnect();
     if (btn) btn.removeEventListener('click', onClick);
+    document.removeEventListener('touchend', onTouch);
     v.removeEventListener('playing', onPlaying); document.removeEventListener('visibilitychange', sync);
     rm.removeEventListener && rm.removeEventListener('change', sync);
   };
