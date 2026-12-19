@@ -170,8 +170,8 @@ window.ITECH_CONFIG = {
      palette: CSS variables set on the whole page while the theme is on (accent = primary button + glow). */
   seasonalHero: { enabled: true, theme: "craciun",
     themes: {
-      craciun: { webm: "img/craciun/hero-craciun-1080.webm", mp4: "img/craciun/hero-craciun-1080.mp4", mp4Small: "img/craciun/hero-craciun-720.mp4",
-        poster: "img/craciun/hero-craciun-poster.webp", phone: "img/craciun/hero-craciun-mobil.webp", snow: 42,
+      craciun: { webm: "img/craciun/hero-oras-1080.webm", mp4: "img/craciun/hero-oras-1080.mp4", mp4Small: "img/craciun/hero-oras-720.mp4",
+        poster: "img/craciun/hero-oras-poster.webp", phone: "img/craciun/hero-oras-mobil.webp", snow: 42,
         palette: { "--bg2": "#071D16", "--card": "#0E3B2E", "--a1": "#E8D3A2", "--a2": "#5EBE97", "--a3": "#D6F7E8", "--grad": "linear-gradient(100deg, #E8D3A2 0%, #5EBE97 100%)" } }
     } },
 

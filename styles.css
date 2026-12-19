@@ -1570,6 +1570,7 @@ select.input option{background:#161319}
   .hero-synapse.sy-xmas{align-items:center;padding-bottom:0}
   .sy-xmas .hero-grid{grid-template-columns:minmax(0,46%) minmax(0,1fr);align-items:center}
   .sy-xmas .hero-title{font-size:clamp(44px,5.6vw,96px)}
+  .hero-synapse.sy-xmas::after{background:linear-gradient(90deg,rgba(0,20,15,.92) 0%,rgba(0,20,15,.84) 28%,rgba(0,20,15,.6) 39%,rgba(0,20,15,0) 58%),linear-gradient(180deg,rgba(0,0,0,.4),transparent 18%,transparent 72%,rgba(0,0,0,.6))}   /* city film (2026-12-19): the lit facade slides behind the title around second 5 */
 }
 @media (max-width:760px){
   .hero-synapse.sy-xmas{min-height:100svh;align-items:flex-start}
@@ -1584,10 +1585,10 @@ select.input option{background:#161319}
 .season-craciun .ch-fab{background:linear-gradient(100deg,#E8D3A2,#5EBE97);box-shadow:0 14px 32px -14px rgba(232,211,162,.7)}
 /* seasonal hero, zoomed out (owner, 2026-12-03): on screens wider than 16:9 the whole film frame is shown, never cropped or enlarged,
    pinned to the right; its left edge melts into the film's own edge green, so the copy still sits on plain green */
-.hero-synapse.sy-xmas,.sy-xmas .sy-video{background:#05251F}
+.hero-synapse.sy-xmas,.sy-xmas .sy-video{background:#001A14}
 @media (min-width:761px) and (min-aspect-ratio:16/9){
   .sy-xmas .sy-video video{left:auto;right:0;width:auto;max-width:none;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}
-  .sy-xmas .sy-video img{left:auto;right:0;width:auto;max-width:none;aspect-ratio:2000/1105;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}   /* the desktop still, same rule as the film */
+  .sy-xmas .sy-video img{left:auto;right:0;width:auto;max-width:none;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}   /* the desktop still, same rule as the film */
 }/* seasonal hero (owner, 2026-12-03): on wide screens the "Services" pill and the social icons follow "Start a project" instead of
    being pushed to the right edge, where they covered the llama's head */
 @media (min-width:981px){.season-craciun .nav-in .nav-models{margin-left:12px}}

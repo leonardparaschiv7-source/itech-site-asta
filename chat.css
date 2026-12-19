@@ -48,6 +48,8 @@
 
 .ch-wa{flex:none;display:flex;align-items:center;justify-content:center;gap:9px;margin:4px 14px 10px;min-height:44px;padding:8px 14px;border-radius:14px;border:1px solid rgba(37,211,102,.45);background:rgba(37,211,102,.1);color:#CFF7DD;font-size:13.5px;font-weight:600;text-decoration:none;transition:background-color .25s}
 .ch-wa svg{width:19px;height:19px;color:#3BE079}
+.ch-go{margin:0;align-self:flex-start}
+.ch-quick button:last-child:nth-child(odd){grid-column:1/-1}
 .ch-wa:hover{background:rgba(37,211,102,.2)}
 
 .ch-form{display:flex;flex:none;gap:8px;align-items:center;margin:0 14px;padding:5px 5px 5px 6px;border:1px solid rgba(250,247,248,.16);border-radius:999px;background:#070908;transition:border-color .25s}
