@@ -1245,7 +1245,7 @@ window.ITECH_CONFIG = {
     studio: ["Romania · Available worldwide", "Custom websites, built to order"],
     legal: [ { label: "Privacy", url: "/confidentialitate" }, { label: "Terms", url: "/termeni" }, { label: "ANPC – SAL", url: "https://reclamatiisal.anpc.ro/" } ],   // no SOL link: the EU ODR platform closed on 20 July 2025
     /* Company details shown in the footer; empty fields stay hidden. Fill in exactly as on the registration certificate. */
-    company: { name: "", cui: "", regCom: "", address: "" },
+    company: { name: "ITECH DIGITAL STUDIO S.R.L.", cui: "56038264", regCom: "J2026068948009", address: "Municipiul Sibiu, Aleea Turnu Roșu, nr. 6, scara D, ap. 43, județul Sibiu" },
     copyrightName: "iTECH"
   }
 };
