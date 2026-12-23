@@ -32,6 +32,7 @@ function toPublic(r, id) {
   if (!(rating >= 1 && rating <= 5) || !review || !name) return null;
   return {
     id: String(r.id || id || name + r.createdAt), name, company: clean(r.company, 80), projectType: clean(r.projectType, 40),
+    quote: Array.isArray(r.quote) ? r.quote.slice(0, 2).map(x => clean(x, 160)) : null,   // two halves of the pull quote, taken from the review
     rating, review, projectUrl: r.showUrl && isUrl(r.projectUrl) ? r.projectUrl : '', verified: r.verified === true,
     featured: r.featured === true, logo: r.logo && /^(img\/|https:\/\/)/.test(r.logo) ? r.logo : '', createdAt: r.createdAt || r.approvedAt || ''
   };
@@ -133,7 +134,10 @@ const CHEV = d => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" st
 const MSG = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3.5 4.5h13v9h-7l-4 3v-3h-2z"/><path d="M10 6.6l.8 1.7 1.9.2-1.4 1.3.4 1.9-1.7-.9-1.7.9.4-1.9-1.4-1.3 1.9-.2z" fill="currentColor" stroke="none"/></svg>';
 // labels in the visitor's language (i18n.js); English when the language layer is missing
 const tt = (s, v) => window.ITECH_T ? window.ITECH_T(s, v) : s.replace(/\{(\w+)\}/g, (m, k) => v && v[k] != null ? v[k] : m);
-const fmtDate = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }); };
+const lang = () => (window.ITECH_I18N || {}).lang || 'en';
+const fmtDate = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString(lang(), { month: 'long', year: 'numeric' }); };
+/* the big quote: the owner's two halves, else the first sentence split in the middle */
+const pull = r => { if (r.quote && r.quote[0]) return r.quote; const w = (r.review.match(/^[\s\S]{20,}?[.!?](?=\s|$)/) || [r.review.slice(0, 140)])[0].split(/\s+/), h = Math.ceil(w.length / 2); return [w.slice(0, h).join(' '), w.slice(h).join(' ')]; };
 const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 
 function render(C, helpers, num) {
@@ -146,8 +150,7 @@ function render(C, helpers, num) {
   <div class="rv" data-ext="reviews">
     <div class="rv-side">
       ${H.head}
-      <div class="rv-sum" data-reveal aria-live="polite"></div>
-      ${T.reviewSubmissionEnabled !== false ? `<button type="button" class="btn btn-ghost rv-cta" data-rv="open" aria-haspopup="dialog">${MSG}<span>${e(T.ctaLabel || 'Leave a review')}</span>${ARROW}</button>` : ''}
+      ${T.reviewSubmissionEnabled !== false ? `<button type="button" class="btn btn-primary rv-cta" data-rv="open" aria-haspopup="dialog"><span>${e(T.ctaLabel || 'Leave a review')}</span>${ARROW}</button>` : ''}
       <button type="button" class="rv-own mono" data-rv="mod" hidden>Moderation <b>0</b> pending</button>
     </div>
     <div class="rv-main" data-reveal>
@@ -155,11 +158,15 @@ function render(C, helpers, num) {
       <div class="rv-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Client reviews. Use the left and right arrow keys to browse.">
         <div class="rv-deck"></div>
       </div>
-      <div class="rv-ctrl" hidden>
-        <button type="button" class="rv-arw" data-rv="prev" aria-label="${e(tt('Previous review'))}">${CHEV(0)}</button>
-        <span class="rv-count mono" aria-live="polite"><b>01</b> / <span>01</span></span>
-        <button type="button" class="rv-arw" data-rv="next" aria-label="${e(tt('Next review'))}">${CHEV(1)}</button>
-        <span class="rv-bar" aria-hidden="true"><i></i></span>
+      <div class="rv-foot">
+        <div class="rv-sum" aria-live="polite"></div>
+        <div class="rv-ctrl" hidden>
+          <button type="button" class="rv-arw" data-rv="prev" aria-label="${e(tt('Previous review'))}">${CHEV(0)}</button>
+          <span class="rv-count mono" aria-live="polite"><b>01</b> / <span>01</span></span>
+          <button type="button" class="rv-arw" data-rv="next" aria-label="${e(tt('Next review'))}">${CHEV(1)}</button>
+          <span class="rv-bar" aria-hidden="true"><i></i></span>
+        </div>
+        <span class="rv-date mono"></span>
       </div>
     </div>
   </div>
@@ -232,10 +239,7 @@ function mount(root, C) {
     sum.hidden = !n;
     if (!n) { sum.innerHTML = ''; return; }
     const avg = all.reduce((a, r) => a + r.rating, 0) / n, a1 = (Math.round(avg * 10) / 10).toFixed(1);
-    sum.innerHTML = `<p class="mono rv-sk">${e(T.summaryLabel || 'Client experience')}</p>
-      <p class="rv-avg"><b>${a1}</b><span>/ 5</span></p>
-      <span class="rv-stars rv-big" role="img" aria-label="Average ${a1} out of 5"><span class="rv-fill" style="width:${(avg / 5 * 100).toFixed(1)}%">${STAR.repeat(5)}</span>${STAR.repeat(5)}</span>
-      <p class="rv-based">${e(tt(n > 1 ? 'Based on {n} approved client reviews' : 'Based on {n} approved client review', { n }))}</p>`;
+    sum.innerHTML = `<b>${lang() === 'en' ? a1 : a1.replace('.', ',')} / 5</b><span>${e(tt(n > 1 ? 'from {n} reviews' : 'from {n} review', { n }))}</span>`;
   }
 
   /* ── filters (only with enough reviews) ── */
@@ -250,21 +254,14 @@ function mount(root, C) {
 
   /* ── deck ── */
   const card = (r, i, n) => {
-    const long = r.review.length > 360 ? ' is-long' : r.review.length > 200 ? ' is-mid' : '';
-    const ro = /[ăâîșşțţ]/i.test(r.review), pageLang = (window.ITECH_I18N || {}).lang || 'en';   // reviews are shown as the client wrote them: say so on the EN/DE page
-    return `<article class="rv-card${long}" data-i="${i}" role="group" aria-roledescription="slide" aria-label="Review ${i + 1} of ${n}">
-      <i class="rv-hl" aria-hidden="true"></i>
-      <div class="rv-top"><div class="rv-ratebox">${stars(r.rating)}${r.projectUrl ? `<a class="rv-site" href="${e(r.projectUrl)}" target="_blank" rel="noopener nofollow" aria-label="${e(tt('Visit site ↗'))}: ${e(siteHost(r.projectUrl))}">${e(siteHost(r.projectUrl))} <span aria-hidden="true">↗</span></a>` : ''}</div><span class="rv-no mono" aria-hidden="true">${pad(i + 1)}</span></div>
-      <blockquote class="rv-q"${ro ? ' lang="ro"' : ''}><span class="rv-qm" aria-hidden="true">“</span><p>${e(r.review)}</p>${ro && pageLang !== 'ro' ? `<small class="rv-orig mono">${e(tt('Original review in Romanian'))}</small>` : ''}</blockquote>
-      <footer class="rv-meta">
-        <div class="rv-who">${r.logo ? `<img class="rv-logo" src="${e(r.logo)}" alt="" loading="lazy">` : `<span class="rv-av" aria-hidden="true">${e(initials(r.name))}</span>`}
-          <p><b>${e(r.name)}</b>${r.company ? `<span>${e(r.company)}</span>` : ''}</p></div>
-        <div class="rv-tags">
-          ${T.showProjectType !== false && r.projectType ? `<span class="rv-pill mono">${e(r.projectType)}</span>` : ''}
-          ${T.verifiedBadge !== false && r.verified ? `<span class="rv-ver mono"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3L9.6 3.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>${e(tt('Verified project'))}</span>` : ''}
-          ${T.showDate !== false && fmtDate(r.createdAt) ? `<time class="mono" datetime="${e(r.createdAt)}">${e(fmtDate(r.createdAt))}</time>` : ''}
-        </div>
-      </footer>
+    const ro = /[ăâîșşțţ]/i.test(r.review), [a, b] = pull(r);   // reviews are shown as the client wrote them: say so on the EN/DE page
+    return `<article class="rv-card" data-i="${i}" role="group" aria-roledescription="slide" aria-label="Review ${i + 1} of ${n}">
+      ${stars(r.rating)}
+      <blockquote class="rv-q"${ro ? ' lang="ro"' : ''}><p>„${e(a)}${b ? ` <em>${e(b)}“</em>` : '“'}</p>${ro && lang() !== 'ro' ? `<small class="rv-orig mono">${e(tt('Original review in Romanian'))}</small>` : ''}</blockquote>
+      <details class="rv-more"><summary>${e(tt('Read the full review'))}</summary><p${ro ? ' lang="ro"' : ''}>${e(r.review)}</p></details>
+      <footer class="rv-who">${r.logo ? `<img class="rv-logo" src="${e(r.logo)}" alt="" loading="lazy">` : `<span class="rv-av" aria-hidden="true">${e(initials(r.name))}</span>`}
+        <p><b>${e(r.name)}</b>${r.projectUrl ? `<a href="${e(r.projectUrl)}" target="_blank" rel="noopener nofollow">${e(siteHost(r.projectUrl))} ↗</a>` : r.company ? `<span>${e(r.company)}</span>` : ''}
+        ${T.verifiedBadge !== false && r.verified ? `<span class="rv-ver mono">✓ ${e(tt('Verified project'))}</span>` : ''}</p></footer>
     </article>`;
   };
   const ghosts = '<div class="rv-ghost" aria-hidden="true" data-off="1"></div><div class="rv-ghost" aria-hidden="true" data-off="2"></div><div class="rv-ghost" aria-hidden="true" data-off="3"></div>';
@@ -302,9 +299,11 @@ function mount(root, C) {
       c.dataset.off = k > 3 ? 4 : k;
       const act = k === 0;
       c.toggleAttribute('inert', !act); c.setAttribute('aria-hidden', act ? 'false' : 'true');
+      const more = c.querySelector('.rv-more'); if (!act && more) more.open = false;
     });
     $$('.rv-ghost').forEach((g, j) => { g.dataset.off = Math.min(4, Math.max(n, 1) + j); });
     $('.rv-count b').textContent = pad(cur + 1);
+    $('.rv-date').textContent = T.showDate !== false && list[cur] ? fmtDate(list[cur].createdAt) : '';
     restartBar();
   }
   function go(d, user) {
@@ -366,7 +365,7 @@ function mount(root, C) {
   on(sec, 'focusout', ev => { if (!sec.querySelector('.rv-main').contains(ev.relatedTarget)) pause(false); });
   /* drag / swipe */
   let px = null, py = 0, dx = 0;
-  on(stage, 'pointerdown', ev => { if (ev.button || ev.target.closest('a,button') || list.length < 2) return; px = ev.clientX; py = ev.clientY; dx = 0; stage.classList.add('drag'); });
+  on(stage, 'pointerdown', ev => { if (ev.button || ev.target.closest('a,button,details') || list.length < 2) return; px = ev.clientX; py = ev.clientY; dx = 0; stage.classList.add('drag'); });
   on(window, 'pointermove', ev => {
     if (px !== null) { dx = ev.clientX - px; if (Math.abs(dx) > Math.abs(ev.clientY - py)) stage.style.setProperty('--dx', Math.max(-90, Math.min(90, dx * .5)) + 'px'); return; }
     if (parallax && list.length && !reduced() && !liteOn() && stage.matches(':hover')) { const r = stage.getBoundingClientRect(); stage.style.setProperty('--ry', (((ev.clientX - r.left) / r.width - .5) * 3).toFixed(2) + 'deg'); stage.style.setProperty('--rx', (-((ev.clientY - r.top) / r.height - .5) * 2.4).toFixed(2) + 'deg'); }

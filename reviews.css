@@ -262,3 +262,46 @@ html.rv-lock{overflow:hidden}
 .rv-stage:has(.rv-start){perspective:none;cursor:default;touch-action:auto}
 .rv-deck>.rv-start[data-off="0"]{transform:none}
 .rv-st-stars button{cursor:pointer;touch-action:manipulation}
+
+/* ── big-quote layout (owner's reference picture, 2026-12-23) ── */
+#testimonials::before{display:none}
+#testimonials::after{display:none}
+#testimonials .rv{display:block}
+#testimonials .rv-side{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+#testimonials .rv-side .sec-head{display:block;margin:0;order:0}
+#testimonials .rv-side .sec-head>:not(:has(h2)):not(h2),#testimonials .rv-side .sec-head .sec-kicker{display:none}
+#testimonials .rv-side h2{margin:0;font-size:clamp(2rem,3.4vw,3rem);white-space:nowrap}
+#testimonials .rv-cta{order:0;width:auto;margin-left:auto;background:linear-gradient(100deg,#F3DDB5,#D3AC74);color:#140F07;border:0;border-radius:6px}
+#testimonials .rv-stage{padding:clamp(36px,5vw,64px) 0;perspective:none;text-align:center}
+#testimonials .rv-card:not(.rv-empty){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;min-height:0;padding:0;background:none;border:0;box-shadow:none;overflow:visible}
+#testimonials .rv-stars i.on{color:#E3C08D;filter:none}
+#testimonials .rv-stars i{width:18px;height:18px}
+#testimonials .rv-q p{margin:0 auto;max-width:24em;font-size:clamp(1.5rem,3.2vw,3rem);line-height:1.25;letter-spacing:-.035em;white-space:normal;text-wrap:balance}
+#testimonials .rv-q em{display:block;font-family:var(--f-accent);font-style:italic;font-weight:400;font-size:1.14em;letter-spacing:-.01em;color:#E3C08D}
+#testimonials .rv-more{max-width:44em}
+#testimonials .rv-more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 0;color:#E3C08D;font-weight:600;font-size:15px}
+#testimonials .rv-more summary::-webkit-details-marker{display:none}
+#testimonials .rv-more summary::after{content:"+";font-size:1.3em;font-weight:300}
+#testimonials .rv-more[open] summary::after{content:"\2212"}
+#testimonials .rv-more p{margin:12px 0 0;text-align:left;white-space:pre-line;color:#CFCCC6;font-size:15.5px;line-height:1.65}
+#testimonials .rv-who{justify-content:center;text-align:left}
+#testimonials .rv-who b{font-size:17px;letter-spacing:-.01em;text-transform:none}
+#testimonials .rv-who a{color:var(--muted);font-size:14.5px;text-decoration:none}
+#testimonials .rv-who a:hover{color:#E3C08D}
+#testimonials .rv-av{width:58px;height:58px;color:#E3C08D;background:#17130D;border-color:rgba(227,192,141,.35)}
+#testimonials .rv-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-top:26px;border-top:1px solid var(--line)}
+#testimonials .rv-sum{display:flex;align-items:baseline;gap:22px;padding:0;border:0;order:0}
+#testimonials .rv-sum[hidden]{display:none}
+#testimonials .rv-sum b{font-size:22px}
+#testimonials .rv-sum span{color:var(--muted);font-size:15px}
+#testimonials .rv-ctrl{grid-column:2;margin:0;gap:28px}
+#testimonials .rv-bar{display:none}
+#testimonials .rv-count,#testimonials .rv-count b{color:#E3C08D}
+#testimonials .rv-date{grid-column:3;justify-self:end;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-size:13px}
+@media (max-width:640px){
+  #testimonials .rv-side h2{white-space:normal}
+  #testimonials .rv-cta{width:100%;margin:0}
+  #testimonials .rv-foot{grid-template-columns:1fr auto;row-gap:20px}
+  #testimonials .rv-ctrl{grid-column:1/-1;grid-row:1;justify-content:center}
+  #testimonials .rv-date{grid-column:2}
+}
