@@ -734,10 +734,10 @@ window.ITECH_CONFIG = {
         note: "Prețurile sunt în lei și nu includ TVA acolo unde se aplică. Oferta finală se face pe baza briefului proiectului.",
         packages: {
           start: { title: "Start", subtitle: "Pentru antreprenori, freelanceri și afaceri mici care au nevoie de o prezență online profesionistă.",
-            oldPrice: "1.999 lei", launchPrice: "1.799 lei", savings: "Economisești 200 lei",
+            oldPrice: "2.500 lei", launchPrice: "2.000 lei", savings: "Economisești 500 lei",
             features: ["Design personalizat pentru brandul tău", "Până la 4 pagini", "Responsive pe telefon, tabletă și desktop", "Formular de contact funcțional", "SEO tehnic de bază", "Optimizare imagini și performanță", ["Configurare domeniu, hosting și SSL", "Costul domeniului și al hosting-ului se plătește separat."], "Publicare și verificare la lansare", "14 zile suport după lansare"],
             excluded: ["Animații complexe", "Sistem de rezervări", "Magazin online", "Funcționalități custom avansate"],
-            cta: "Începe proiectul", whatsappMessage: "Bună! Sunt interesat de pachetul iTECH Start la prețul de lansare (1.799 lei). Aș vrea să discutăm despre proiectul meu." },
+            cta: "Începe proiectul", whatsappMessage: "Bună! Sunt interesat de pachetul iTECH Start la prețul de lansare (2.000 lei). Aș vrea să discutăm despre proiectul meu." },
           grow: { title: "Grow", badge: "Cel mai ales", subtitle: "Pentru afaceri care vor să crească online și au nevoie de mai mult decât un simplu site de prezentare.",
             oldPrice: "6.000 lei", launchPrice: "4.999 lei", savings: "Economisești 1.001 lei",
             features: ["Tot ce include Start", "Până la 10 pagini", "CMS pentru blog sau noutăți", "Formular avansat de cerere ofertă", "Integrare booking / programări standard", "Configurare Analytics", "Animații moderne la scroll", "SEO on-page extins", "Structură UX orientată spre conversie", "Optimizare avansată pentru mobil", "30 zile suport după lansare"],
