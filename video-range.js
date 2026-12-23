@@ -1,7 +1,10 @@
 /* Cloudflare Worker: static assets ignore Range requests, but Safari / iPhone only plays a video from a server that answers them (206).
    Runs only for .mp4 / .webm (wrangler.jsonc run_worker_first); everything else is served directly. Files are <= 25 MB (asset limit), so buffering is fine. */
+import { chat } from './ai.js';
+
 export default {
   async fetch(request, env) {
+    if (new URL(request.url).pathname === '/api/chat') return chat(request, env);
     const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('Range') || '');
     const res = await env.ASSETS.fetch(request);
     if (res.status !== 200) return res;

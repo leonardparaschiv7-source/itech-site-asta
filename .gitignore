@@ -18,3 +18,7 @@ meshy_output/
 
 # reel / social media images (not part of the site)
 _reel-*/
+
+node_modules/
+.wrangler/
+.dev.vars

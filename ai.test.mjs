@@ -1,0 +1,11 @@
+import assert from 'node:assert';
+const { facts, system, parseChat, chat } = await import('./ai.js');
+for (const l of ['ro', 'en', 'de']) assert(!/undefined|\[object/.test(system(l)), l);
+assert(facts('ro').includes('lei') && facts('en').includes('€'));
+assert(parseChat({ messages: [{ role: 'user', content: 'salut' }] }));
+assert(!parseChat({ messages: [{ role: 'system', content: 'x' }] }) && !parseChat({ messages: [{ role: 'user', content: 'x'.repeat(501) }] }));
+const req = (o = {}) => new Request('https://a.test/api/chat', { method: 'POST', body: '{}', ...o });
+assert.equal((await chat(req(), {})).status, 503);
+assert.equal((await chat(req({ headers: { Origin: 'https://rau.test' } }), {})).status, 403);
+assert.equal((await chat(req(), { ANTHROPIC_API_KEY: 'x', CHAT_LIMIT: { limit: async () => ({ success: true }) } })).status, 400);
+console.log('ok');

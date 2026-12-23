@@ -1,5 +1,10 @@
 wrangler.jsonc
 video-range.js
+ai.js
+site-facts.js
+package.json
+package-lock.json
+*.test.mjs
 .assetsignore
 .gitignore
 .git
