@@ -36,15 +36,15 @@ window.ITECH_CONFIG = {
   /* ── THEME TOKENS (applied as CSS variables) ───────────────────────────── */
   themeConfig: {
     backgroundPrimary: "#000000",   // pure black: the hero, the llama film, the plans and the reviews are #000, so the page must be the same black (a #09080B page showed a hard grey edge between them)
-    backgroundSecondary: "#071D16",   /* Midnight Emerald palette (owner, 2026-12-03): #071D16 #0E3B2E #174D38 #2E7D5B #5EBE97 #D6F7E8; pink version in _backup-palette-pink-2026-12-03/ */
-    cardBackground: "#0E3B2E",
+    backgroundSecondary: "#0A0B0E",   /* Midnight Emerald palette (owner, 2026-12-03): #0A0B0E #15171C #2F2B25 #958E83 #F1F0EE #F9F9F8; pink version in _backup-palette-pink-2026-12-03/ */
+    cardBackground: "#15171C",
     textPrimary: "#FAF7F8",
-    textSecondary: "#A5A9B2",
-    accentPrimary: "#5EBE97",
-    accentSecondary: "#2E7D5B",
-    accentHighlight: "#D6F7E8",
+    textSecondary: "#F1F0EE",
+    accentPrimary: "#F1F0EE",
+    accentSecondary: "#958E83",
+    accentHighlight: "#F9F9F8",
     borderColor: "rgba(250,247,248,0.09)",
-    gradientPrimary: "linear-gradient(100deg, #5EBE97 0%, #D6F7E8 100%)",
+    gradientPrimary: "linear-gradient(100deg, #F1F0EE 0%, #F9F9F8 100%)",
     fontHeading: "'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif",
     fontBody: "'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif",
     fontAccent: "'Instrument Serif', Georgia, 'Times New Roman', serif",
@@ -73,7 +73,7 @@ window.ITECH_CONFIG = {
   /* ── SECTIONS: order + on/off ──────────────────────────────────────────── */
   /* cart page (cos.html): payLinks = online payment link per package id, e.g. { start: "https://…" }. Empty until a provider is chosen: the order then goes to WhatsApp. */
   cartConfig: { payLinks: { start: "", grow: "", premium: "" },
-    xmasDiscount: { enabled: true, percent: 25 },   // owner, 2026-12-03: Christmas -25% off the regular (old) price, shown only in the cart; enabled: false ends it
+    xmasDiscount: { enabled: false, percent: 25 },   // owner, 2026-12-03: Christmas -25% off the regular (old) price, shown only in the cart; enabled: false ends it
     vatPercent: 0 },   // owner, 2026-12-03: no VAT in the cart total for now; 21 (Romanian standard VAT) adds it on top again
 
   welcomeConfig: {
@@ -88,10 +88,10 @@ window.ITECH_CONFIG = {
         { title: "Free domain", text: "We register your domain for free with any new website." },
         { title: "Free consultation", text: "A free call about your website or online store." }
       ] },
-    image: "img/craciun/ciorapi.webp", imageMobile: "img/craciun/ciorapi-m.webp" /* owner, 2026-12-03: the Christmas stockings picture replaces the drones; remove these two to bring the drones back */, film: false /* owner, 2026-12-03: the llama film is off for now, the drones print a Christmas tree in its place; true brings it back */, src: "media/llama-pitch-25.mp4?v=2", srcMobile: "media/llama-pitch-m.mp4?v=1",   /* phones: only the first part (0-10 s) of the same film, as the owner asked */ poster: "img/llama-pitch.webp?v=1", write: ["iTECH", "We build", "your website."] },   // write: what the drones laser-print beside the llama (English in every language, as the owner asked)   // previous film: media/llama-welcome.mp4?v=2
+    tree: false /* Christmas tree drone, off since 2026-12-23 */, film: false /* owner, 2026-12-03: the llama film is off for now, the drones print a Christmas tree in its place; true brings it back */, src: "media/llama-pitch-25.mp4?v=2", srcMobile: "media/llama-pitch-m.mp4?v=1",   /* phones: only the first part (0-10 s) of the same film, as the owner asked */ poster: "img/llama-pitch.webp?v=1", write: ["iTECH", "We build", "your website."] },   // write: what the drones laser-print beside the llama (English in every language, as the owner asked)   // previous film: media/llama-welcome.mp4?v=2
 
   sections: {
-    order: ["hero", "work", "synapse", "builder", "experience", "trust", "services", "why", "websiteTypes", "packages", "welcome", "addons",
+    order: ["hero", "packages", "work", "synapse", "builder", "experience", "trust", "services", "why", "websiteTypes", "welcome", "addons",
             "estimator", "process", "comparison", "about", "testimonials", "synapseFoot", "faq",
             "projectBrief", "contact", "finalCTA"],
     hero: { enabled: true },
@@ -105,7 +105,7 @@ window.ITECH_CONFIG = {
     why: { enabled: false, hideNumber: true },   // removed at the owner's request (content kept in whyConfig / whyITechFeatures); nav "Services" + footer link hide automatically
     websiteTypes: { enabled: false },   // removed; content kept in websiteTypesConfig
     packages: { enabled: true, hideNumber: true },
-    welcome: { enabled: true },   // black film band with sound right after Packages (app.js R.welcome); film in welcomeConfig
+    welcome: { enabled: false },   // drones section removed by the owner (2026-12-23)   // black film band with sound right after Packages (app.js R.welcome); film in welcomeConfig
     addons: { enabled: false, altSpan: 2, hideNumber: true },   // removed at the owner's request (content kept in addonsConfig; nav "Add-ons" link hides automatically); altSpan 2 keeps the background rhythm if re-enabled
     estimator: { enabled: false },   // removed; settings kept in estimatorConfig
     process: { enabled: false, hideNumber: true },   // removed at the owner's request: the phone-only laptop scroll film "The anatomy of digital" (content kept in processConfig; nav/footer links hide automatically)
@@ -160,7 +160,7 @@ window.ITECH_CONFIG = {
     posters: { metrics: "img/synapse-metrics.webp", foot: "img/holo.webp?v=2" },   // desktop: first frame, shown until the film plays (and on data saver / reduced motion)
 
     metrics: { subtitle: "At a glance", items: [["6", "Website types"], ["7", "Steps from idea to launch"], ["3", "Languages: RO · EN · DE"]] },
-    foot: { contacts: "welcome" /* owner, 2026-12-03: the contact icons sit under the Christmas stockings (welcome picture); true puts them back in the footer, false brings the hologram film back */, text: "" /* hidden by the owner; was: "Websites built to sell: custom-made, fast and ready for every screen." */, copy: "© 2026 iTECH Digital Studio. All rights reserved." }
+    foot: { contacts: true /* owner, 2026-12-03: the contact icons sit under the Christmas stockings (welcome picture); true puts them back in the footer, false brings the hologram film back */, text: "" /* hidden by the owner; was: "Websites built to sell: custom-made, fast and ready for every screen." */, copy: "© 2026 iTECH Digital Studio. All rights reserved." }
   },
 
   /* ── SEASONAL HERO ─────────────────────────────────────────────────────────
@@ -168,11 +168,11 @@ window.ITECH_CONFIG = {
      Desktop: the film fills the hero (webm first, mp4 fallback, mp4Small on screens <= 1280px or slow connections).
      Phones (<= 760px): the portrait film `phoneFilm` (owner, 2026-12-19); without it, the still `phone` picture. perf-lite / reduced motion / data saver: poster only, no snow.
      palette: CSS variables set on the whole page while the theme is on (accent = primary button + glow). */
-  seasonalHero: { enabled: true, theme: "craciun",
+  seasonalHero: { enabled: false, theme: "craciun",
     themes: {
       craciun: { webm: "img/craciun/hero-oras-1080.webm", mp4: "img/craciun/hero-oras-1080.mp4", mp4Small: "img/craciun/hero-oras-720.mp4",
         poster: "img/craciun/hero-oras-poster.webp", phone: "img/craciun/hero-oras-mobil.webp", phoneFilm: "img/craciun/hero-oras-telefon.mp4?v=2", phonePoster: "img/craciun/hero-oras-telefon.webp?v=2", snow: 42,
-        palette: { "--bg2": "#071D16", "--card": "#0E3B2E", "--a1": "#E8D3A2", "--a2": "#5EBE97", "--a3": "#D6F7E8", "--grad": "linear-gradient(100deg, #E8D3A2 0%, #5EBE97 100%)" } }
+        palette: { "--bg2": "#0A0B0E", "--card": "#15171C", "--a1": "#F1F0EE", "--a2": "#F1F0EE", "--a3": "#F9F9F8", "--grad": "linear-gradient(100deg, #F1F0EE 0%, #F1F0EE 100%)" } }
     } },
 
   /* ── HERO ──────────────────────────────────────────────────────────────── */
@@ -183,7 +183,7 @@ window.ITECH_CONFIG = {
     look: "synapse",                  // "synapse" = full-screen film you scrub with the mouse + scrambling headline + watermark (current); "strata" / "aura" / "" = the other layouts
     // films re-encoded with a keyframe on every frame (mouse scrubbing seeks without decoding the whole clip); srcMobile is used on screens <= 760px.
     // original: https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_083515_290e5a10-0b95-41af-a5e2-32b6389baa4d.mp4
-    sy: { src: "img/hero-llama.mp4?v=1", srcMobile: "img/hero-llama-m.mp4?v=1", poster: "img/hero-llama-poster.webp?v=1",   /* 3D-objects llama tried and reverted 2026-12-01 (720p, not sharp enough): img/hero-llama3d.mp4 + img/hero-llama3d-poster.webp kept unused */ posterMobile: "img/hero-llama-poster-m.webp?v=1", watermark: "iTECH", layout: "split" },   // layout: "split" = the film is a stage on the right, copy on clean black (current); "full" = the film fills the whole screen behind the copy   // poster = the film's first frame: shown at once, so nothing blinks while the film loads
+    sy: { art: "img/2027/hero.webp", src: "img/hero-llama.mp4?v=1", srcMobile: "img/hero-llama-m.mp4?v=1", poster: "img/hero-llama-poster.webp?v=1",   /* 3D-objects llama tried and reverted 2026-12-01 (720p, not sharp enough): img/hero-llama3d.mp4 + img/hero-llama3d-poster.webp kept unused */ posterMobile: "img/hero-llama-poster-m.webp?v=1", watermark: "iTECH", layout: "split" },   // layout: "split" = the film is a stage on the right, copy on clean black (current); "full" = the film fills the whole screen behind the copy   // poster = the film's first frame: shown at once, so nothing blinks while the film loads
     //   previous look was: "strata"
     bg: "img/hero-bg-4k.webp?v=3",
     bgMobile: "img/hero-bg-mobile.webp?v=3",   // portrait picture used on phones (<= 760px)           // still background image of the first screen (hero.bg); remove it for the plain dark grid
@@ -196,7 +196,7 @@ window.ITECH_CONFIG = {
     video: { enabled: false, src: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4", poster: "", hideScene: true },   // poster left empty: img/experience-poster.jpg is a still of the OLD video and flashed on every language switch; previous: img/experience-video-lite.mp4 (before that img/hero-video.mp4 + img/hero-poster.jpg)
     eyebrow: "Web design & development studio",
     headline: "We build\nwebsites\nthat sell.",
-    accentWord: "sell.",
+    accentWord: "that sell.",
     // hidden by the owner (2026-10-26); was: "iTECH designs and develops premium websites for businesses, brands and entrepreneurs. Custom-made, fast, and built to turn visitors into clients."
     subheadline: "",
     primaryCta: { label: "Start a project", target: "packages" },
@@ -204,7 +204,7 @@ window.ITECH_CONFIG = {
     credibility: [],   // hidden by the owner; was: ["Strategy", "Design", "Development", "Launch"]
     mockupUrl: "yourbrand.com",
     // website shown in the hero browser; art: "laptop" draws a code-editor laptop on the right
-    mock: { layout: "split", art: "laptop", bg: "#150E11", fg: "#B5CCC3", accent: "#5EBE97", muted: "#8B90A0", font: "sans", brand: "NORTHLINE", kicker: "Architecture studio", headline: "Designed\nto be seen.", cta: "Start a project", nav: ["Work", "Studio", "Journal", "Contact"] },
+    mock: { layout: "split", art: "laptop", bg: "#150E11", fg: "#B5CCC3", accent: "#CBE3FF", muted: "#8B90A0", font: "sans", brand: "NORTHLINE", kicker: "Architecture studio", headline: "Designed\nto be seen.", cta: "Start a project", nav: ["Work", "Studio", "Journal", "Contact"] },
     // iTECH client interface shown on the hero phone
     phone: { kicker: "Your vision. Our creation.", headline: "We build\nwebsites\nthat sell.", projectLabel: "Your project", projectName: "Brand website", progress: 68,
              stages: [ { label: "Strategy", state: "done" }, { label: "Design", state: "done" }, { label: "Development", state: "now" }, { label: "Launch", state: "next" } ],
@@ -227,7 +227,7 @@ window.ITECH_CONFIG = {
     trailSpeed: 1,              // speed of light along the trails
     lightIntensity: 1,          // brightness of trails and glow
     scrollLength: 2.2,          // section height in screens (desktop) — lower = faster scroll story
-    colors: { primary: "#5EBE97", secondary: "#66CCA2", accent: "#2E7D5B", white: "#9DDEC3" },
+    colors: { primary: "#F1F0EE", secondary: "#F1F0EE", accent: "#958E83", white: "#F1F0EE" },
     text: {
       eyebrow: "The iTECH experience",
       headline: "One idea.\nEvery screen.",
@@ -260,7 +260,7 @@ window.ITECH_CONFIG = {
     leftWebsite: {
       enabled: true, focusLabel: "Brand experience", url: "dharmabeauty.com",
       // any project with a template ("dharma" | "forge" | "aurea") or a desktopPreview image
-      project: { name: "Dharma Beauty", template: "dharma", accentColor: "#B97A6E", backgroundColor: "#F6F0EA", textColor: "#3B2C28",
+      project: { name: "Dharma Beauty", template: "dharma", accentColor: "#B97A6E", backgroundColor: "#F1F0EF", textColor: "#3B2C28",
         site: { brand: "DHARMA", brandSub: "BEAUTY", nav: ["Treatments", "Academy", "About", "Contact"], eyebrow: "Lash & beauty studio", headline: "The quiet art\nof beauty.", text: "Lash, brow and skin rituals by appointment, in a calm studio.", cta: "Book an appointment", secondary: "View treatments",
           card: { title: "Classic lash set", meta: "90 min · Signature" },
           items: [ { name: "Lash lift", meta: "60 min · €65" }, { name: "Classic set", meta: "90 min · €85" }, { name: "Academy course", meta: "2 days · Beginner" } ] } }
@@ -268,7 +268,7 @@ window.ITECH_CONFIG = {
     designSystem: {
       enabled: true, focusLabel: "Design system", title: "Design system",
       steps: ["Strategy", "Design", "Development", "Launch"], activeStep: 1,
-      swatches: ["#09080B", "#5EBE97", "#2E7D5B", "#FAF7F8"],
+      swatches: ["#09080B", "#F1F0EE", "#958E83", "#FAF7F8"],
       fonts: ["Geist", "Instrument Serif"], components: ["Book now", "Learn more"]
     },
     mobileWebsite: { enabled: true, focusLabel: "Mobile experience" },
@@ -322,7 +322,7 @@ window.ITECH_CONFIG = {
       services: ["Brand direction", "UI/UX design", "Web development", "Reservations"],
       thumbnail: "", desktopPreview: "img/work-savore.webp", mobilePreview: "",
       previewCrop: { x: 0, y: 0, w: 1671, h: 941, sourceWidth: 1671 }, mobilePhotoCrop: { x: 780, y: 300, w: 600, h: 330, sourceWidth: 1671 },
-      accentColor: "#D9B98A", backgroundColor: "#0E0B09", textColor: "#F3EBDD",
+      accentColor: "#F1F0EE", backgroundColor: "#0E0B09", textColor: "#EAE8E6",
       site: { brand: "SAVORE", eyebrow: "Restaurant", headline: "Exceptional food.\nMemorable moments.", cta: "Book a table", meta: ["Signature dishes", "Fine selection", "Cozy atmosphere"] }
     },
     {
@@ -333,7 +333,7 @@ window.ITECH_CONFIG = {
       services: ["Brand direction", "UI/UX design", "Web development", "Booking"],
       thumbnail: "", desktopPreview: "img/work-ironfit.webp", mobilePreview: "",
       previewCrop: { x: 0, y: 0, w: 1672, h: 941, sourceWidth: 1672 }, mobilePhotoCrop: { x: 800, y: 260, w: 520, h: 420, sourceWidth: 1672 },
-      accentColor: "#E8B865", backgroundColor: "#0B0B0C", textColor: "#F2F2EE",
+      accentColor: "#F1F0EE", backgroundColor: "#0B0B0C", textColor: "#F2F2EE",
       site: { brand: "IRONFIT", eyebrow: "Stronger · Healthier · Happier", headline: "Build a\nstronger you.", cta: "Start your plan", meta: ["Personalized plans", "Expert trainers", "Supportive community"] }
     },
     {
@@ -355,7 +355,7 @@ window.ITECH_CONFIG = {
       services: ["Brand direction", "UI/UX design", "Web development", "Booking"],
       thumbnail: "", desktopPreview: "img/work-noble.webp", mobilePreview: "",
       previewCrop: { x: 0, y: 0, w: 1672, h: 941, sourceWidth: 1672 }, mobilePhotoCrop: { x: 740, y: 220, w: 580, h: 450, sourceWidth: 1672 },
-      accentColor: "#D2AE6D", backgroundColor: "#0C0A08", textColor: "#F3EBDD",
+      accentColor: "#A7A198", backgroundColor: "#0C0A08", textColor: "#EAE8E6",
       site: { brand: "NOBLE", eyebrow: "Haircut · Beard · Style", headline: "More than\na haircut.", cta: "Book now", meta: ["Premium haircuts", "Beard grooming", "Premium products"] }
     },
     {
@@ -366,7 +366,7 @@ window.ITECH_CONFIG = {
       services: ["Brand direction", "UI/UX design", "Web development", "Online booking"],
       thumbnail: "", desktopPreview: "img/work-cleanride-v2.webp", mobilePreview: "",
       previewCrop: { x: 0, y: 0, w: 1670, h: 942, sourceWidth: 1670 }, mobilePhotoCrop: { x: 850, y: 270, w: 480, h: 380, sourceWidth: 1670 },
-      accentColor: "#D9B98A", backgroundColor: "#0A0B0D", textColor: "#F2F2EE",
+      accentColor: "#F1F0EE", backgroundColor: "#0A0B0D", textColor: "#F2F2EE",
       site: { brand: "CLEANRIDE", eyebrow: "Premium car wash & detailing", headline: "More than\na car wash.", cta: "Book an appointment", meta: ["Premium products", "Professional team", "Longer protection"] }
     },
     {
@@ -377,7 +377,7 @@ window.ITECH_CONFIG = {
       direction: "Warm ivory and deep black, fine serif headlines and generous white space, so the car always stays the hero.",
       services: ["Brand direction", "UI/UX design", "Web development", "Motion"],
       thumbnail: "", desktopPreview: "", mobilePreview: "",
-      accentColor: "#C9A878", backgroundColor: "#F4F1EC", textColor: "#111111",
+      accentColor: "#A8A299", backgroundColor: "#F4F1EC", textColor: "#111111",
       site: { brand: "TIMM", eyebrow: "Private automotive", headline: "The art of\narriving.", cta: "Explore", meta: ["Collection", "3D showroom", "Experience"] }
     },
     {
@@ -388,7 +388,7 @@ window.ITECH_CONFIG = {
       direction: "Black stone, brushed silver and a cold blue glow. Light, widely spaced capitals; the card is the only bright object on the page.",
       services: ["Brand direction", "UI/UX design", "Web development", "Motion"],
       thumbnail: "", desktopPreview: "", mobilePreview: "",
-      accentColor: "#9FB4C7", backgroundColor: "#08090B", textColor: "#F2F2F2",
+      accentColor: "#F1F0EE", backgroundColor: "#08090B", textColor: "#F2F2F2",
       site: { brand: "VÉLOR", eyebrow: "Digital banking", headline: "Digital wealth.\nRedefined.", cta: "Explore VÉLOR", meta: ["Private control", "Instant movement", "Intelligent insight"] }
     },
     {
@@ -443,7 +443,7 @@ window.ITECH_CONFIG = {
       direction: "Deep sea blues, sun-bleached stone and a thin, high-contrast serif. The photography carries the page and the type stays quiet.",
       services: ["Brand direction", "UI/UX design", "Web development", "Motion"],
       thumbnail: "", desktopPreview: "", mobilePreview: "",
-      accentColor: "#2A8FA6", backgroundColor: "#0E1A22", textColor: "#F5EFE6",
+      accentColor: "#958E83", backgroundColor: "#1B1915", textColor: "#EFEEEC",
       site: { brand: "NOVAMARE", eyebrow: "Coastal stories", headline: "Beyond\nthe shore.", cta: "Explore", meta: ["Destinations", "Stories", "Experiences"] }
     },
     {
@@ -734,7 +734,7 @@ window.ITECH_CONFIG = {
         note: "Prețurile sunt în lei și nu includ TVA acolo unde se aplică. Oferta finală se face pe baza briefului proiectului.",
         packages: {
           start: { title: "Start", subtitle: "Pentru antreprenori, freelanceri și afaceri mici care au nevoie de o prezență online profesionistă.",
-            oldPrice: "2.499 lei", launchPrice: "1.799 lei", savings: "Economisești 700 lei",
+            oldPrice: "1.999 lei", launchPrice: "1.799 lei", savings: "Economisești 200 lei",
             features: ["Design personalizat pentru brandul tău", "Până la 4 pagini", "Responsive pe telefon, tabletă și desktop", "Formular de contact funcțional", "SEO tehnic de bază", "Optimizare imagini și performanță", ["Configurare domeniu, hosting și SSL", "Costul domeniului și al hosting-ului se plătește separat."], "Publicare și verificare la lansare", "14 zile suport după lansare"],
             excluded: ["Animații complexe", "Sistem de rezervări", "Magazin online", "Funcționalități custom avansate"],
             cta: "Începe proiectul", whatsappMessage: "Bună! Sunt interesat de pachetul iTECH Start la prețul de lansare (1.799 lei). Aș vrea să discutăm despre proiectul meu." },
@@ -1235,6 +1235,7 @@ window.ITECH_CONFIG = {
 
   /* ── FOOTER ────────────────────────────────────────────────────────────── */
   footerConfig: {
+    lama: "img/2027/lama.webp",   // 2027 footer banner; remove to get the previous llama back
     /* Explore: links to the live sections (hidden automatically if a section is off).
        Contact: WhatsApp, email, Instagram + "Start a project" (from finalContact). */
     nav: [

@@ -149,17 +149,18 @@ const HC_ICON = {
 };
 R.hero = () => {
   const h = C.hero, lines = h.headline.split('\n');
-  const heroMock = h.mock || { layout: 'split', bg: '#150E11', fg: '#B5CCC3', accent: '#5EBE97', muted: '#8B90A0', font: 'sans', brand: 'NORTHLINE', kicker: 'Architecture studio', headline: 'Designed\nto be seen.', cta: 'Start a project', nav: ['Work', 'Studio', 'Journal', 'Contact'] };
+  const heroMock = h.mock || { layout: 'split', bg: '#150E11', fg: '#F1F0EE', accent: '#F1F0EE', muted: '#9E978D', font: 'sans', brand: 'NORTHLINE', kicker: 'Architecture studio', headline: 'Designed\nto be seen.', cta: 'Start a project', nav: ['Work', 'Studio', 'Journal', 'Contact'] };
   const S = h.look === 'strata' && h.art && h.art.src;
   const SY = h.look === 'synapse' && h.sy && h.sy.src;
   const X = SY && xmas(), XP = X && (small() ? !X.phoneFilm : !!X.still);   // phones get their own film (phoneFilm), or the phone picture without it; X.still (owner, 2026-12-03) puts a sharp still on desktop too, only the snow moves
   const syPoster = X ? (small() && X.phonePoster || X.poster) : (small() && h.sy.posterMobile || h.sy.poster);
   const XA = X && !XP && !reduced && !(navigator.connection || {}).saveData;   // seasonal film starts by itself the moment the page shows (owner, 2026-12-03)
+  const A = SY && !X && h.sy.art;   // hero 2027: still picture + canvas light animation (hero2027.js)
   const V = !S && !SY && h.video && h.video.enabled !== false && h.video.src ? h.video : null;
-  return `<section class="hero${V ? ' has-video' : ''}${(V && V.hideScene) || S || SY ? ' no-scene' : ''}${SY ? ' hero-synapse' + (X || h.sy.layout === 'full' ? '' : ' sy-split') + (X ? ' sy-xmas' : '') : ''}${h.look === 'aura' && !S ? ' hero-aura' : ''}${S ? ' hero-strata' : ''}" id="home" aria-labelledby="hero-title">
+  return `<section class="hero${V ? ' has-video' : ''}${(V && V.hideScene) || S || SY ? ' no-scene' : ''}${SY ? ' hero-synapse' + (A ? ' sy-art' : X || h.sy.layout === 'full' ? '' : ' sy-split') + (X ? ' sy-xmas' : '') : ''}${h.look === 'aura' && !S ? ' hero-aura' : ''}${S ? ' hero-strata' : ''}" id="home" aria-labelledby="hero-title">
   ${h.look === 'aura' && !S ? '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="c3-noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0"/><feComposite in2="SourceGraphic" operator="in" result="noise"/><feBlend in="SourceGraphic" in2="noise" mode="multiply"/></filter></svg>' : ''}
   ${V ? `<div class="hero-video" aria-hidden="true"><video muted loop playsinline preload="metadata"${V.poster ? ` poster="${esc(V.poster)}"` : ''}><source src="${esc(V.src)}" type="video/mp4"></video><span class="hero-video-shade"></span></div>` : ''}
-  ${SY ? `<div class="sy-video" aria-hidden="true">${XP ? `<img src="${esc(small() ? X.phone : X.still)}" alt="" decoding="async" fetchpriority="high">` : `<video muted loop playsinline${XA ? ` autoplay preload="auto" src="${esc(xmasSrc(X))}"` : ' preload="none"'} disablepictureinpicture data-src="${esc(X ? xmasSrc(X) : (small() && h.sy.srcMobile || h.sy.src))}"${syPoster ? ` poster="${esc(syPoster)}"` : ''}></video>`}</div>${X ? snowHTML(X.snow) : ''}<div class="sy-dots" aria-hidden="true"></div><div class="sy-mark" aria-hidden="true">${esc(h.sy.watermark || '')}</div><p class="sy-logo syx-logo" aria-hidden="true">${C.brandConfig.logoPrefix ? '<span class="syx-us"></span>' : ''}${logoName(C.brandConfig.name)}</p><button class="sy-pp" type="button" aria-label="${esc(T('Pause background animation'))}"><svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg></button>` : ''}
+  ${SY ? `<div class="sy-video" aria-hidden="true">${A ? `<div class="h27"><img src="${esc(A)}" alt="" decoding="async" fetchpriority="high"><canvas width="1672" height="941"></canvas></div>` : XP ? `<img src="${esc(small() ? X.phone : X.still)}" alt="" decoding="async" fetchpriority="high">` : `<video muted loop playsinline${XA ? ` autoplay preload="auto" src="${esc(xmasSrc(X))}"` : ' preload="none"'} disablepictureinpicture data-src="${esc(X ? xmasSrc(X) : (small() && h.sy.srcMobile || h.sy.src))}"${syPoster ? ` poster="${esc(syPoster)}"` : ''}></video>`}</div>${X ? snowHTML(X.snow) : ''}<div class="sy-dots" aria-hidden="true"></div><div class="sy-mark" aria-hidden="true">${esc(h.sy.watermark || '')}</div><p class="sy-logo syx-logo" aria-hidden="true">${C.brandConfig.logoPrefix ? '<span class="syx-us"></span>' : ''}${logoName(C.brandConfig.name)}</p><button class="sy-pp" type="button" aria-label="${esc(T('Pause background animation'))}"><svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg></button>` : ''}
   ${h.bg && !SY ? `<div class="hero-photo" aria-hidden="true"><picture>${h.bgMobile ? `<source media="(max-width:760px)" srcset="${esc(h.bgMobile)}">` : ''}<img src="${esc(h.bg)}" alt="" decoding="async" fetchpriority="high"></picture></div>` : ''}
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="container hero-grid">
@@ -184,7 +185,7 @@ R.hero = () => {
           <span class="app-load"><i></i></span>
         </div></div></div></div></div>
         <div class="layer ly-main" data-z="0"><div class="float" style="--fd:10s;--fdl:-2s"><div class="browser"><div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">${esc(h.mockupUrl)}</span></div><div class="browser-body"><div class="mock-box">${mockHTML(heroMock)}</div></div></div></div></div>
-        <div class="layer ly-tokens" data-z="170"><div class="float" style="--fd:8s;--fdl:-1s"><div class="ui-card"><span class="mono">Color tokens</span><div class="sw"><i style="background:#09080B"></i><i style="background:#FAF7F8"></i><i style="background:#5EBE97"></i><i style="background:#2E7D5B"></i><i style="background:#D6F7E8"></i></div><div class="type-spec"><b>Aa</b><span class="mono" style="margin:0">Geist · 64 / 72</span></div></div></div></div>
+        <div class="layer ly-tokens" data-z="170"><div class="float" style="--fd:8s;--fdl:-1s"><div class="ui-card"><span class="mono">Color tokens</span><div class="sw"><i style="background:#09080B"></i><i style="background:#FAF7F8"></i><i style="background:#F1F0EE"></i><i style="background:#958E83"></i><i style="background:#F9F9F8"></i></div><div class="type-spec"><b>Aa</b><span class="mono" style="margin:0">Geist · 64 / 72</span></div></div></div></div>
         <div class="layer ly-comp" data-z="120"><div class="float" style="--fd:9s;--fdl:-4s"><div class="ui-card"><span class="mono">Breakpoints</span><div class="bp"><span class="bp-i"><i class="d-m"></i>390</span><span class="bp-i"><i class="d-t"></i>834</span><span class="bp-i on"><i class="d-d"></i>1440</span></div><p class="bp-ok">✓ Designed for every screen</p></div></div></div>
         <div class="layer ly-code" data-z="210"><div class="float" style="--fd:12s;--fdl:-6s"><div class="ui-card"><span class="mono">hero.tsx</span><div class="code"><span class="k">export function</span> <span class="t">Hero</span>() {
   <span class="k">return</span> &lt;<span class="t">Section</span>
@@ -228,7 +229,7 @@ function aureaArt() {
     <rect width="400" height="260" fill="url(#auS)"/><rect y="138" width="400" height="30" fill="#A9B8B7" opacity=".75"/>
     <path d="M0 168 C80 150 160 158 240 150 C300 146 360 150 400 146 V260 H0Z" fill="#CBBFAB"/>
     <rect x="40" y="150" width="320" height="6" fill="#EEE8DD"/>
-    <rect x="70" y="92" width="250" height="14" fill="#F8F4EE"/><rect x="92" y="106" width="206" height="44" fill="#EFE9DF"/>
+    <rect x="70" y="92" width="250" height="14" fill="#F4F3F2"/><rect x="92" y="106" width="206" height="44" fill="#EFE9DF"/>
     <rect x="104" y="112" width="130" height="32" fill="#2F3436" opacity=".88"/><rect x="246" y="106" width="8" height="44" fill="#E4DCCF"/>
     <rect x="84" y="160" width="190" height="9" fill="#B48D9F"/>
     <circle cx="332" cy="130" r="18" fill="#6F7462" opacity=".55"/><circle cx="350" cy="138" r="12" fill="#6F7462" opacity=".5"/><circle cx="52" cy="136" r="12" fill="#6F7462" opacity=".45"/></svg>`;
@@ -775,6 +776,8 @@ R.contact = () => {
 // email links open Gmail's compose window in a new tab: a mailto: link inside the
 // published page's frame fails with an error page instead of opening a mail app
 const gmailLink = to => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}`;
+/* footer banner from the owner's iTech-Lama-Hero.zip: the llama leaning on the "i", with a light sweeping the visor */
+const LAMA = src => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1700 560" class="syx-lama" role="img" aria-label="iTECH"><rect width="1700" height="560" fill="black"/><defs><linearGradient id="lm-steel" x2="0" y2="1"><stop stop-color="#333639"/><stop offset="1" stop-color="#08090b"/></linearGradient><linearGradient id="lm-silver" x2=".3" y2="1"><stop stop-color="#F1F0EE"/><stop offset="1" stop-color="#958E83"/></linearGradient></defs><g fill="url(#lm-silver)"><circle cx="291" cy="245" r="32"/><path d="M264 304H318V535H264Z"/></g><path fill="url(#lm-steel)" d="M411 207H677V265H575V535H509V265H411Z M692 207H919V264H757V340H913V397H757V478H922V535H692Z M1246 324H1179C1169 282 1145 259 1099 259C1040 259 1011 305 1011 371S1041 483 1099 483C1143 483 1173 456 1180 415H1247C1236 495 1178 542 1098 542C1002 542 944 474 944 371S1003 200 1098 200C1182 200 1237 249 1246 324Z M1277 207H1343V340H1476V207H1542V535H1476V398H1343V535H1277Z"/><g transform="translate(24 15) scale(.322)"><defs><clipPath id="lm-visor"><path d="M294 181 Q294 150 309 146 Q341 130 371 129 Q395 126 394 162 Q395 195 381 200 L348 208 Q340 211 329 192 Q320 190 311 207 L300 214Z"/></clipPath><linearGradient id="lm-ray"><stop stop-color="#F1F0EE" stop-opacity="0"/><stop offset=".48" stop-color="#F1F0EE" stop-opacity=".36"/><stop offset=".55" stop-color="white" stop-opacity=".65"/><stop offset="1" stop-color="#F1F0EE" stop-opacity="0"/></linearGradient><style>.lm-flash{animation:lmLight 6.4s ease-in-out infinite}@keyframes lmLight{0%,12%{transform:translateX(0)}48%,100%{transform:translateX(315px)}}.lm-rim{animation:lmPulse 4.2s ease-in-out infinite}@keyframes lmPulse{0%,100%{opacity:.08}50%{opacity:.78}}@media(prefers-reduced-motion:reduce){.lm-flash,.lm-rim{animation:none}}</style></defs><image xlink:href="${esc(src)}" width="971" height="1619"/><g clip-path="url(#lm-visor)"><g class="lm-flash"><path fill="url(#lm-ray)" transform="skewX(-19)" d="M191 90H252V230H310Z"/></g></g><path class="lm-rim" fill="none" stroke="#F1F0EE" stroke-width="2.4" d="M303 150 Q329 133 370 128 Q395 124 395 159 Q396 196 380 200 L349 208"/></g></svg>`;
 R.finalCTA = () => {
   const F = C.finalCTAConfig, K = C.finalContact || {}, A = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
   const ICON = {
@@ -830,7 +833,7 @@ function navHTML() {
   const items = pageOrder(N.items);
   return `<header class="nav" id="nav"><div class="container"><div class="nav-in">
     <a class="logo" href="#home" data-act="go" data-target="home" aria-label="${esc(C.brandConfig.name)}, back to top">${logoHTML()}</a>
-    <nav aria-label="Primary"><ul class="nav-links" id="navLinks">${items.map(it => `<li><a href="#${esc(it.target)}" data-act="go" data-target="${esc(it.target)}" data-nav="${esc(it.target)}">${esc(it.label)}</a></li>`).join('')}<li class="nav-ind" id="navInd" aria-hidden="true"></li></ul></nav>
+    <nav aria-label="Primary"><ul class="nav-links" id="navLinks"><li class="nav-srv"><a href="modele.html">${esc(T('Services'))}</a></li>${items.map(it => `<li><a href="#${esc(it.target)}" data-act="go" data-target="${esc(it.target)}" data-nav="${esc(it.target)}">${esc(it.label)}</a></li>`).join('')}<li class="nav-ind" id="navInd" aria-hidden="true"></li></ul></nav>
     ${langHTML('lang-nav')}
     <button class="btn btn-primary btn-sm nav-cta" data-act="go" data-target="${esc(N.cta.target)}">${esc(N.cta.label)}</button>
     <a class="btn btn-sm nav-models" href="modele.html">${esc(T('Services'))}</a>
@@ -874,7 +877,7 @@ function footerHTML() {
       })()}</div>
       <div class="foot-col foot-studio"><span class="mono">${esc(T('Studio'))}</span>${C.finalCTAConfig.showAvailability && C.finalCTAConfig.availabilityText ? `<p class="foot-av"><b aria-hidden="true"></b>${esc(C.finalCTAConfig.availabilityText)}</p>` : ''}${(F.studio || []).map(t => `<p>${esc(t)}</p>`).join('')}</div>
     </div>
-    <p class="foot-mark" aria-hidden="true"><span class="foot-llama"><img src="img/llama-lean.webp" alt="" width="422" height="1040" loading="lazy" decoding="async"></span>${logoName(b.name)}</p>
+    ${(C.footerConfig || {}).lama ? LAMA(C.footerConfig.lama) : `<p class="foot-mark" aria-hidden="true"><span class="foot-llama"><img src="img/llama-lean.webp" alt="" width="422" height="1040" loading="lazy" decoding="async"></span>${logoName(b.name)}</p>`}
     ${(c => c.length ? `<p class="foot-co">${c.map(esc).join(' · ')}</p>` : '')([F.company?.name, F.company?.cui && 'CUI: ' + F.company.cui, F.company?.regCom && T('Trade Reg. No.') + ': ' + F.company.regCom, F.company?.address && T('Registered office') + ': ' + F.company.address].filter(Boolean))}
     <div class="foot-legal"><span>&copy; ${new Date().getFullYear()} ${esc(F.copyrightName)}. ${esc(T('All rights reserved.'))}</span><nav aria-label="Legal">${F.legal.map(l => l.url ? `<a class="link" href="${esc(l.url)}">${esc(l.label)}</a>` : `<span aria-disabled="true">${esc(l.label)}</span>`).join('')}</nav></div>
   </div></footer>`;
@@ -1452,7 +1455,8 @@ function setupHeroSynapse() {
   const hero = $('.hero-synapse'), box = $('.sy-video'), slot = box && $('video', box); if (!hero) return;
   const btn = $('.sy-pp', hero), cleans = [], X = hero.classList.contains('sy-xmas');
   if (!reduced) $$('.hero-synapse .hero-title .ln>span').forEach((el, i) => cleans.push(scrambleIn(el, 80 + i * 160)));
-  if (!slot) {   // seasonal hero with a still picture: nothing to play, the pause button only stops the snow
+  const art = box && $('.h27', box); if (art && window.ITECH_HERO2027) cleans.push(window.ITECH_HERO2027(art, hero));
+  if (!slot) {   // still picture: nothing to play, the pause button stops the animation / snow
     const tog = () => { const on = hero.classList.toggle('sy-stop'); btn.setAttribute('aria-label', T(on ? 'Play background animation' : 'Pause background animation')); btn.classList.toggle('is-paused', on); };
     if (btn) btn.addEventListener('click', tog);
     syCleanup = () => { cleans.forEach(f => f()); if (btn) btn.removeEventListener('click', tog); }; return;
@@ -1702,7 +1706,7 @@ function showIntro(L) {
   // only code (like the owner's reference picture): blocks of HTML / CSS float at different depths and are typed in step with the progress
   const BLOCKS = [
     { cls: 'b1', lines: ['<!doctype html>', '<html lang="ro">', '<head>', '  <title>Your brand</title>', '</head>', '<body>', '  <header class="nav">', '  <main class="hero">', '</body>', '</html>'] },
-    { cls: 'b2', lines: ['<div class="header">', '  <nav>', '    <a href="#work">Work</a>', '  </nav>', '</div>', '', '.header {', '  color: #5ebe97;', '}'] },
+    { cls: 'b2', lines: ['<div class="header">', '  <nav>', '    <a href="#work">Work</a>', '  </nav>', '</div>', '', '.header {', '  color: #F1F0EE;', '}'] },
     { cls: 'b3', lines: ['.hero {', '  min-height: 100svh;', '  display: grid;', '}', '', '.button {', '  background: var(--grad);', '  border-radius: 999px;', '}'] },
     { cls: 'b4', lines: ['const site = createSite({', '  responsive: true,', '  seo: true', '});', 'site.launch();'] }];
   const HL = /("[^"]*")|(<\/?[a-z!]+)|(\b[a-z-]+(?==))|(^\s*\.[a-z-]+)|(^\s+[a-z-]+(?=:))|(#[0-9a-f]{3,6}\b|var\(--[a-z]+\)|\b(?:true|const)\b)/g;

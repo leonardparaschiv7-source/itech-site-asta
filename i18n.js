@@ -39,6 +39,7 @@ const ROWS = [
   ['Web design & development studio', 'Studio de web design și dezvoltare', 'Studio für Webdesign & Entwicklung'],
   ['We build\nwebsites\nthat sell.', 'Construim\nsite-uri\ncare vând.', 'Wir bauen\nWebsites,\ndie verkaufen.'],
   ['sell.', 'vând.', 'verkaufen.'],
+  ['that sell.', 'care vând.', 'die verkaufen.'],
   ['iTECH designs and develops premium websites for businesses, brands and entrepreneurs. Custom-made, fast, and built to turn visitors into clients.', 'iTECH proiectează și dezvoltă site-uri premium pentru afaceri, branduri și antreprenori. Făcute la comandă, rapide și construite să transforme vizitatorii în clienți.', 'iTECH gestaltet und entwickelt Premium-Websites für Unternehmen, Marken und Selbstständige. Maßgeschneidert, schnell und gebaut, um Besucher zu Kunden zu machen.'],
   ['View our work', 'Vezi proiectele', 'Unsere Projekte'],
   ['Strategy', 'Strategie', 'Strategie'],

@@ -18,7 +18,7 @@ window.itechDrones3d = function (sec) {
   async function start() {
     const [THREE, { GLTFLoader }, { RoomEnvironment }] = await Promise.all([import('three'), import('three/addons/loaders/GLTFLoader.js'), import('three/addons/environments/RoomEnvironment.js')]);
     const [gltf, glow] = await Promise.all([new GLTFLoader().loadAsync('img/drone-orb-3d.glb?v=1'), new THREE.TextureLoader().loadAsync('img/drone-orb-glow.jpg?v=1'),
-      document.fonts.load('700 100px Outfit').catch(() => { }), document.fonts.load('italic 400 100px "Instrument Serif"').catch(() => { })]);
+      document.fonts.load('700 100px Outfit').catch(() => { }), document.fonts.load('300 100px "Geist"').catch(() => { })]);
     if (dead || !sec.isConnected) return;
     const cfg = (window.ITECH_CONFIG.welcomeConfig || {}).write || ['iTECH', 'We build', 'your website.'];
 
@@ -46,7 +46,7 @@ window.itechDrones3d = function (sec) {
     const dot = (() => {
       const c = document.createElement('canvas'); c.width = c.height = 64;
       const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-      g.addColorStop(0, '#fff'); g.addColorStop(.25, 'rgba(109,206,166,.9)'); g.addColorStop(1, 'rgba(46,125,91,0)');
+      g.addColorStop(0, '#fff'); g.addColorStop(.25, 'rgba(165,159,150,.9)'); g.addColorStop(1, 'rgba(149,142,131,0)');
       x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
     })();
     const additive = o => Object.assign({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }, o);
@@ -108,7 +108,7 @@ window.itechDrones3d = function (sec) {
       });
     }
     function paint(line, fontPx) {
-      const logo = line.i === 0, serif = `italic 400 ${fontPx}px "Instrument Serif", Georgia, serif`;
+      const logo = line.i === 0, serif = `300 ${fontPx}px "Geist", Helvetica, sans-serif`;
       const runs = logo ? wordmark(fontPx) : [{ text: line.text, font: serif, fill: null }];
       const dpr = 2, c = document.createElement('canvas'), x = c.getContext('2d');
       const spacing = logo ? `${-fontPx * .04}px` : '0px';
@@ -116,8 +116,8 @@ window.itechDrones3d = function (sec) {
       const widths = measure(), w = Math.ceil(widths.reduce((a, b) => a + b, 0) + fontPx * .5), h = Math.ceil(fontPx * 1.45);
       c.width = w * dpr; c.height = h * dpr; x.scale(dpr, dpr); x.textBaseline = 'alphabetic';
       const g = x.createLinearGradient(0, 0, logo ? w * .4 : w, h);
-      g.addColorStop(0, '#5EBE97'); g.addColorStop(.5, logo ? '#70CFB0' : '#88D7B6'); g.addColorStop(1, '#2E7D5B');
-      x.shadowColor = logo ? 'rgba(94,190,151,.6)' : 'rgba(94,190,151,.85)'; x.shadowBlur = fontPx * (logo ? .16 : .22);
+      g.addColorStop(0, '#F1F0EE'); g.addColorStop(.5, logo ? '#A7A198' : '#F1F0EE'); g.addColorStop(1, '#958E83');
+      x.shadowColor = logo ? 'rgba(241,240,238,.6)' : 'rgba(241,240,238,.85)'; x.shadowBlur = fontPx * (logo ? .16 : .22);
       let at = fontPx * .25;
       runs.forEach((r, k) => { x.font = r.font; x.letterSpacing = spacing; x.fillStyle = r.fill || g; x.fillText(r.text, at, h * .72); at += widths[k]; });
       x.shadowBlur = 0;
@@ -145,17 +145,17 @@ window.itechDrones3d = function (sec) {
       [page.wire, page.full].forEach((mesh, solid) => {
         const c = document.createElement('canvas'), x = c.getContext('2d');
         c.width = (w + pad * 2) * dpr; c.height = (h + pad * 2) * dpr; x.scale(dpr, dpr); x.translate(pad, pad);
-        const grad = x.createLinearGradient(0, 0, w, h); grad.addColorStop(0, '#5EBE97'); grad.addColorStop(1, '#2E7D5B');
+        const grad = x.createLinearGradient(0, 0, w, h); grad.addColorStop(0, '#F1F0EE'); grad.addColorStop(1, '#958E83');
         const fills = { frame: 'rgba(16,24,21,.94)', card: 'rgba(255,255,255,.07)', soft: 'rgba(255,255,255,.32)', white: '#fff', accent: grad };
         const box = (bx, by, bw, bh, kind, r) => {
           x.beginPath(); x.roundRect(bx * w, by * h, bw * w, bh * h, r === undefined ? Math.min(bw * w, bh * h) * .22 : r * w);
           if (solid) { x.fillStyle = fills[kind]; x.fill(); }
-          if (!solid || kind === 'frame') { x.strokeStyle = grad; x.lineWidth = kind === 'frame' ? 2 : 1.2; x.shadowColor = '#5EBE97'; x.shadowBlur = 8; x.stroke(); x.shadowBlur = 0; }
+          if (!solid || kind === 'frame') { x.strokeStyle = grad; x.lineWidth = kind === 'frame' ? 2 : 1.2; x.shadowColor = '#F1F0EE'; x.shadowBlur = 8; x.stroke(); x.shadowBlur = 0; }
         };
         const mark = (bx, by, size) => {
           if (!solid) return box(bx, by - .02, page.phone ? .3 : .13, .04, 'card');
           x.font = `700 ${size}px Geist, sans-serif`; x.textBaseline = 'middle';
-          x.fillStyle = '#5EBE97'; x.fillText('_i', bx * w, by * h);
+          x.fillStyle = '#F1F0EE'; x.fillText('_i', bx * w, by * h);
           x.fillStyle = '#fff'; x.fillText('TECH', bx * w + x.measureText('_i').width, by * h);
         };
         if (page.phone) {
@@ -201,25 +201,25 @@ window.itechDrones3d = function (sec) {
       // presents and trunk
       glow('rgba(0,0,0,0)', 0);
       x.fillStyle = '#6B4428'; x.fillRect(cx - w * .055, h * .84, w * .11, h * .09);
-      [[-.3, '#C8323F', .17, .1], [.17, '#174D38', .15, .085], [-.12, '#E8D3A2', .1, .06]].forEach(([dx, col, bw, bh]) => {
+      [[-.3, '#C8323F', .17, .1], [.17, '#2F2B25', .15, .085], [-.12, '#F1F0EE', .1, .06]].forEach(([dx, col, bw, bh]) => {
         const bx = cx + dx * w, by = h * .97 - bh * h; x.fillStyle = col; x.fillRect(bx, by, bw * w, bh * h);
-        x.fillStyle = col === '#E8D3A2' ? '#C8323F' : '#E8D3A2'; x.fillRect(bx + bw * w * .44, by, bw * w * .12, bh * h); x.fillRect(bx, by + bh * h * .4, bw * w, bh * h * .16);
+        x.fillStyle = col === '#F1F0EE' ? '#C8323F' : '#F1F0EE'; x.fillRect(bx + bw * w * .44, by, bw * w * .12, bh * h); x.fillRect(bx, by + bh * h * .4, bw * w, bh * h * .16);
       });
       // four tiers, the lowest first so the upper ones overlap it
       const tiers = [[.56, .88, .48], [.4, .73, .4], [.25, .56, .31], [.11, .38, .21]];
       tiers.forEach(([y0, y1, hw]) => {
-        const g = x.createLinearGradient(0, y0 * h, 0, y1 * h); g.addColorStop(0, '#5EBE97'); g.addColorStop(.55, '#2E7D5B'); g.addColorStop(1, '#174D38');
+        const g = x.createLinearGradient(0, y0 * h, 0, y1 * h); g.addColorStop(0, '#F1F0EE'); g.addColorStop(.55, '#958E83'); g.addColorStop(1, '#2F2B25');
         x.beginPath(); x.moveTo(cx, y0 * h); x.lineTo(cx + hw * w, y1 * h); x.quadraticCurveTo(cx, (y1 + .05) * h, cx - hw * w, y1 * h); x.closePath();
-        glow('rgba(94,190,151,.7)', 14); x.fillStyle = g; x.fill();
-        glow('rgba(0,0,0,0)', 0); x.lineWidth = 1.2; x.strokeStyle = 'rgba(214,247,232,.55)'; x.stroke();
+        glow('rgba(241,240,238,.7)', 14); x.fillStyle = g; x.fill();
+        glow('rgba(0,0,0,0)', 0); x.lineWidth = 1.2; x.strokeStyle = 'rgba(242,241,239,.55)'; x.stroke();
         // gold garland across the tier
-        glow('rgba(232,211,162,.9)', 8); x.lineWidth = Math.max(1.4, w * .012); x.strokeStyle = '#E8D3A2';
+        glow('rgba(241,240,238,.9)', 8); x.lineWidth = Math.max(1.4, w * .012); x.strokeStyle = '#F1F0EE';
         x.beginPath(); x.moveTo(cx - hw * w * .78, (y0 + (y1 - y0) * .62) * h); x.quadraticCurveTo(cx, (y1 - .02) * h, cx + hw * w * .78, (y0 + (y1 - y0) * .62) * h); x.stroke();
       });
       // baubles (red, gold, mint) with a small shine, and warm lights
       const balls = [[-.12, .33], [.1, .3], [-.2, .5], [.05, .47], [.22, .52], [-.3, .67], [-.08, .65], [.14, .68], [.33, .7], [-.38, .84], [-.16, .82], [.08, .84], [.3, .85]];
       balls.forEach(([dx, dy], n) => {
-        const r = w * (.032 + (n % 3) * .006), bx = cx + dx * w, by = dy * h, col = ['#D93A48', '#E8D3A2', '#D6F7E8'][n % 3];
+        const r = w * (.032 + (n % 3) * .006), bx = cx + dx * w, by = dy * h, col = ['#D93A48', '#F1F0EE', '#F9F9F8'][n % 3];
         glow(col, 10); x.fillStyle = col; x.beginPath(); x.arc(bx, by, r, 0, Math.PI * 2); x.fill();
         glow('rgba(0,0,0,0)', 0); x.fillStyle = 'rgba(255,255,255,.75)'; x.beginPath(); x.arc(bx - r * .35, by - r * .35, r * .3, 0, Math.PI * 2); x.fill();
       });
@@ -228,7 +228,7 @@ window.itechDrones3d = function (sec) {
         glow('#FFF1C9', 9); x.fillStyle = '#FFF6DE'; x.beginPath(); x.arc(cx + dx * w, yy * h, w * .011, 0, Math.PI * 2); x.fill();
       }
       // the star on top
-      glow('rgba(232,211,162,1)', 22); x.fillStyle = '#F2E2B6'; x.beginPath();
+      glow('rgba(241,240,238,1)', 22); x.fillStyle = '#F1F0EE'; x.beginPath();
       for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = (k % 2 ? .034 : .085) * w; x.lineTo(cx + Math.cos(a) * r, h * .085 + Math.sin(a) * r); }
       x.closePath(); x.fill(); glow('rgba(0,0,0,0)', 0);
       const data = x.getImageData(0, 0, c.width, c.height).data;   // where the paint is, per row: the laser follows it
@@ -248,7 +248,8 @@ window.itechDrones3d = function (sec) {
       return { holder, i, pos: new THREE.Vector3(), quat: new THREE.Quaternion(), laser: makeLaser(), tip: new THREE.Vector3(), size: i ? 74 : 92, placed: false };
     });
     orbs.slice(2).forEach(el => el.classList.add('is3d'));
-    { const holder = new THREE.Group(); holder.add(model.clone()); scene.add(holder);
+    const treeOn = ((window.ITECH_CONFIG || {}).welcomeConfig || {}).tree !== false;
+    if (treeOn) { const holder = new THREE.Group(); holder.add(model.clone()); scene.add(holder);
       drones.push({ holder, i: 2, pos: new THREE.Vector3(), quat: new THREE.Quaternion(), laser: makeLaser(), tip: new THREE.Vector3(), size: 66, placed: false }); }   // the tree drone
     sec.classList.add('writing');
 
@@ -271,7 +272,7 @@ window.itechDrones3d = function (sec) {
       // the tree: in the middle when the llama film is off (welcomeConfig.film: false), otherwise under the logo
       const foot = -H / 2 + H * .05;
       const th = centred ? Math.min(H * .86, 620, (W / 2 - 40) * .9) : Math.min(lines[0].y - lines[0].h * .5 - 18 - foot, side * 1.15, 460);
-      tree.ok = th >= 130;
+      tree.ok = treeOn && th >= 130;
       if (tree.ok) { paintTree(th * .78, th); tree.x = centred ? 0 : lines[0].x; tree.y = foot + th / 2; }
     };
     ro = new ResizeObserver(resize); ro.observe(sec); resize();
