@@ -101,3 +101,11 @@
 .syx-brand.syx-only-ct{min-height:auto;place-items:center;padding:clamp(72px,11vh,128px) 24px}
 /* footer (owner, 2026-12-03): the contact icons stand where the iTECH hologram film was */
 .syx-fct{display:flex;justify-content:center;padding:clamp(56px,9vh,104px) 24px clamp(8px,2vh,20px)}
+
+/* phone: all contact icons on one row */
+@media (max-width:760px){
+  .syx-fct{padding-inline:12px}
+  .syx-fct .syx-ct{flex-wrap:nowrap;gap:8px;width:100%}
+  .syx-fct .syx-ct li{flex:0 1 56px;min-width:0}
+  .syx-fct .syx-ct li .syx-ico{width:100%}
+}

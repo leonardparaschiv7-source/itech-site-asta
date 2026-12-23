@@ -320,3 +320,5 @@ html.rv-lock{overflow:hidden}
 .rv-modal .rv-consent input{accent-color:#E3C08D}
 .rv-modal .rv-priv{justify-self:start;margin-left:30px;color:#E3C08D;font-size:13px}
 .rv-modal .rv-submit{background:linear-gradient(100deg,#F3DDB5,#D3AC74);color:#140F07;border-radius:6px}
+#testimonials .rv-sum b,#testimonials .rv-sum span{white-space:nowrap}
+@media (max-width:420px){#testimonials .rv-sum{flex-direction:column;gap:2px}}
