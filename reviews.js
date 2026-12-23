@@ -177,7 +177,7 @@ function render(C, helpers, num) {
       <div class="rv-body">
         <form class="rv-form" novalidate>
           <p class="mono rv-k">${e(T.formKicker || tt('Client stories'))}</p>
-          <h3 id="rvFormTitle">${e(T.formTitle || 'Share your experience')}</h3>
+          <h3 id="rvFormTitle">${e(T.formTitle || 'Share your experience').replace(/(\S+\s+\S+)$/, '<em>$1</em>')}</h3>
           <p class="rv-lead">${e(T.formIntro || 'Tell us about your experience working with iTECH.')}</p>
           <div class="rv-grid">
             <div class="rv-f"><label for="rv-name">${e(tt('Name'))} <i>*</i></label><input class="input" id="rv-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="rv-name-e"><p class="rv-e" id="rv-name-e"></p></div>
@@ -195,7 +195,7 @@ function render(C, helpers, num) {
             <div class="rv-under"><p class="rv-e" id="rv-text-e"></p><span class="rv-cc mono" id="rv-text-c">0 / ${max}</span></div></div>
           <div class="rv-f"><label for="rv-url">${e(tt('Project URL'))} <em>${e(tt('optional'))}</em></label><input class="input" id="rv-url" name="projectUrl" type="url" inputmode="url" placeholder="https://" maxlength="200" aria-describedby="rv-url-e"><p class="rv-e" id="rv-url-e"></p></div>
           <div class="rv-hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-          <div class="rv-f rv-consent"><label><input type="checkbox" name="consent" required aria-describedby="rv-consent-e"><span>${e(T.consentText || 'I confirm this review reflects my genuine experience and I allow iTECH to display it publicly after approval.')}</span></label><p class="rv-e" id="rv-consent-e"></p></div>
+          <div class="rv-f rv-consent"><label><input type="checkbox" name="consent" required aria-describedby="rv-consent-e"><span>${e(T.consentText || 'I confirm this review reflects my genuine experience and I allow iTECH to display it publicly after approval.')}</span></label><a class="rv-priv" href="confidentialitate.html" target="_blank" rel="noopener">${e(tt('Privacy Policy'))} ↗</a><p class="rv-e" id="rv-consent-e"></p></div>
           <p class="rv-status" role="status" aria-live="polite"></p>
           <button type="submit" class="btn btn-primary rv-submit"><span>${e(tt('Submit review'))}</span>${ARROW}</button>
           <p class="rv-note">${e(tt('Every review is read by iTECH before it appears. Your email stays private.'))}</p>

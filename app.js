@@ -879,6 +879,7 @@ function footerHTML() {
     </div>
     ${(C.footerConfig || {}).lama ? LAMA(C.footerConfig.lama) : `<p class="foot-mark" aria-hidden="true"><span class="foot-llama"><img src="img/llama-lean.webp" alt="" width="422" height="1040" loading="lazy" decoding="async"></span>${logoName(b.name)}</p>`}
     ${(c => c.length ? `<p class="foot-co">${c.map(esc).join(' · ')}</p>` : '')([F.company?.name, F.company?.cui && 'CUI: ' + F.company.cui, F.company?.regCom && T('Trade Reg. No.') + ': ' + F.company.regCom, F.company?.address && T('Registered office') + ': ' + F.company.address].filter(Boolean))}
+    <a class="foot-anpc" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow"><img src="img/anpc-sal.png" alt="ANPC – Soluționarea alternativă a litigiilor" width="201" height="50" loading="lazy"></a>
     <div class="foot-legal"><span>&copy; ${new Date().getFullYear()} ${esc(F.copyrightName)}. ${esc(T('All rights reserved.'))}</span><nav aria-label="Legal">${F.legal.map(l => l.url ? `<a class="link" href="${esc(l.url)}">${esc(l.label)}</a>` : `<span aria-disabled="true">${esc(l.label)}</span>`).join('')}</nav></div>
   </div></footer>`;
 }

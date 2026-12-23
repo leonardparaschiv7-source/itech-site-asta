@@ -305,3 +305,18 @@ html.rv-lock{overflow:hidden}
   #testimonials .rv-ctrl{grid-column:1/-1;grid-row:1;justify-content:center}
   #testimonials .rv-date{grid-column:2}
 }
+
+/* review form: same black and gold as the section */
+.rv-modal{color-scheme:dark}
+.rv-modal .rv-sheet{background:#000;border-color:rgba(227,192,141,.28);scrollbar-width:thin;scrollbar-color:rgba(227,192,141,.4) transparent}
+.rv-modal:not(.rv-modpanel) .rv-k,.rv-modal .rv-f label i,.rv-modal .rv-f legend i{color:#E3C08D}
+.rv-modal .rv-body h3 em{font-family:var(--f-accent);font-style:italic;font-weight:400;letter-spacing:-.01em;color:#E3C08D}
+.rv-modal .rv-f .input{background:#0C0C0C;border-color:rgba(255,255,255,.12)}
+.rv-modal .rv-f .input:focus{background:#0C0C0C;border-color:rgba(227,192,141,.7);box-shadow:0 0 0 3px rgba(227,192,141,.16)}
+.rv-modal .rv-f select.input option{background:#0C0C0C}
+.rv-modal .rv-starpick label:is(label){transition:color .2s,transform .3s}
+.rv-modal .rv-starpick[data-v="1"] label:nth-of-type(-n+1),.rv-modal .rv-starpick[data-v="2"] label:nth-of-type(-n+2),.rv-modal .rv-starpick[data-v="3"] label:nth-of-type(-n+3),
+.rv-modal .rv-starpick[data-v="4"] label:nth-of-type(-n+4),.rv-modal .rv-starpick[data-v="5"] label:nth-of-type(-n+5){color:#E3C08D;filter:none}
+.rv-modal .rv-consent input{accent-color:#E3C08D}
+.rv-modal .rv-priv{justify-self:start;margin-left:30px;color:#E3C08D;font-size:13px}
+.rv-modal .rv-submit{background:linear-gradient(100deg,#F3DDB5,#D3AC74);color:#140F07;border-radius:6px}

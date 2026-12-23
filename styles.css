@@ -1703,3 +1703,7 @@ select.input option{background:#161319}
 .pkg.featured{box-shadow:0 0 80px -38px rgba(227,192,141,.75)}
 .pkg.featured::after{background:linear-gradient(180deg,rgba(227,192,141,.95),rgba(227,192,141,.35) 55%,rgba(227,192,141,.18))}
 .pkg.featured .pkg-save{border-color:rgba(227,192,141,.55);color:#E3C08D}
+
+/* ANPC SAL badge (required in Romania) */
+.foot-anpc{display:block;width:max-content;max-width:100%;margin:24px auto 0;border-radius:12px}
+.foot-anpc img{display:block;max-width:100%;height:auto}
